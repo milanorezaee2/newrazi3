@@ -205,7 +205,7 @@ const file = {
  * a serverless deploy), then the local file, then a read-only copy baked into the
  * build by `scripts/prepare-deploy.mjs`.
  *
- * The third one is what makes a Netlify deploy show the studio's real content
+ * The third one makes a serverless deploy show the studio's real content
  * instead of an empty seed, while still telling the operator — in the panel —
  * that edits need Redis to stick. See `storeWritable`.
  */
@@ -224,8 +224,8 @@ export function storeBackendName(): "redis" | "file" | "static" {
 }
 
 /**
- * Whether a panel save can actually persist. A read-only host (Netlify's
- * functions, a container without a volume) answers false, and the panel says so
+ * Whether a panel save can actually persist. A read-only serverless runtime or
+ * a container without a volume answers false, and the panel says so
  * instead of pretending the change was published.
  */
 export function storeWritable(): boolean {

@@ -37,15 +37,6 @@ const RETIRED_TO_PORTFOLIO = [
 const stackblitzPreview =
   process.env.ROSIE_STACKBLITZ === "1" && process.env.NODE_ENV !== "production";
 
-/*
- * Netlify builds a standard `.next` and serves it through its Next.js runtime
- * plugin; the self-hosted shape (Docker, VPS, `npm start`) keeps the standalone
- * output in `dist/.next` and its own disk for the content store. Both are the
- * same code — only the output folder changes, and this is the one place that
- * decides it.
- */
-const onNetlify = process.env.NETLIFY === "true" || Boolean(process.env.NETLIFY_BUILD);
-
 const nextConfig: NextConfig = {
   allowedDevOrigins: [
     "*.e2b.app",
@@ -63,7 +54,7 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/**": ["./data/**", "./deploy/**"],
   },
-  distDir: onNetlify ? ".next" : "dist/.next",
+  distDir: "dist/.next",
   async redirects() {
     return [
       // Resolve the short admin URL to the panel; middleware applies the current temporary access mode.

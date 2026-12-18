@@ -88,37 +88,32 @@ test("the panel has its own Social Media tab, in the sidebar and the mobile bar"
   assert.match(manager, /پیش‌نمایش گوشهٔ سایت/, "with a preview of the glass strip");
 });
 
-test("a Netlify deploy builds, boots and says what it can do", () => {
-  const config = read("netlify.toml");
-  assert.match(config, /command = "node scripts\/netlify-build\.mjs"/);
-  assert.match(config, /publish = "\.next"/, "the Next.js runtime plugin serves .next");
-  assert.match(config, /package = "@netlify\/plugin-nextjs"/);
-  assert.match(config, /AUTH_SECRET/, "the required secret is documented where it is used");
+test("self-hosted deployment builds use the standalone runtime and preserve content", () => {
+  const pkg = JSON.parse(read("package.json"));
+  assert.match(pkg.scripts.prebuild, /scripts\/prepare-deploy\.mjs/);
+  assert.match(pkg.scripts.build, /next build/);
+  assert.match(pkg.scripts.postbuild, /sync-standalone/);
 
-  /* The build script runs the Next build only: no standalone sync on Netlify. */
-  const build = read("scripts/netlify-build.mjs");
-  assert.match(build, /prepare-deploy\.mjs/, "the content snapshot is restored first");
-  assert.doesNotMatch(build, /sync-standalone/, "the self-hosted sync is not part of a Netlify build");
-
-  /* The Next config follows the host instead of being edited per deploy. */
   const next = read("next.config.ts");
-  assert.match(next, /const onNetlify = process\.env\.NETLIFY === "true"/);
-  assert.match(next, /distDir: onNetlify \? "\.next" : "dist\/\.next"/);
+  assert.match(next, /output: "standalone"/);
+  assert.match(next, /distDir: "dist\/\.next"/);
 
-  /* Content baked at build time, instead of an empty seed. */
+  const docker = read("Dockerfile");
+  assert.match(docker, /dist\/\.next\/standalone/);
+  assert.match(docker, /npm run build/);
+
   const prepare = read("scripts/prepare-deploy.mjs");
   assert.match(prepare, /deploy\/content\.json/);
+  assert.match(prepare, /process\.env\.NETLIFY/, "builds from the removed host are denied");
   const store = read("src/lib/data/store.ts");
   assert.match(store, /contentOverride\.readable\(\)/, "a read-only deploy still reads real content");
   assert.match(store, /export function storeWritable\(\): boolean/);
   assert.match(store, /if \(!storeWritable\(\)\) throw new Error\("store_read_only"\)/);
 
-  /* Uploads tell the owner the truth instead of accepting a lost file. */
   const media = read("src/lib/media-storage.ts");
   assert.match(media, /export function mediaWritable\(\): boolean/);
   assert.match(media, /throw new Error\("media_read_only"\)/);
 
-  /* The health endpoint reports a read-only deploy. */
   const health = read("src/app/api/health/route.ts");
   assert.match(health, /writable: storeWritable\(\)/);
   assert.match(health, /connect_upstash_to_save_edits/);

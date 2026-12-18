@@ -97,7 +97,7 @@ export function retryAfterSeconds(key: string): number {
   return Math.ceil((b.resetAt - now) / 1000);
 }
 
-/** Best-effort client identity behind a proxy (Netlify/Vercel set x-forwarded-for). */
+/** Best-effort client identity behind a reverse proxy that sets x-forwarded-for. */
 export function clientIp(req: Request): string {
   const fwd = req.headers.get("x-forwarded-for");
   return (fwd?.split(",")[0] ?? "unknown").trim();

@@ -115,7 +115,7 @@ export function rewriteLegacyMediaUrls<T>(value: T): T {
 export function mediaWritable(): boolean {
   if (process.env.MARKETPLACE_S3_BUCKET && process.env.MARKETPLACE_S3_ACCESS_KEY_ID) return true;
   /* A container or VPS keeps its own disk across requests. */
-  return process.env.NETLIFY !== "true" && process.env.AWS_LAMBDA_FUNCTION_NAME === undefined;
+  return process.env.AWS_LAMBDA_FUNCTION_NAME === undefined;
 }
 
 export async function storePublicMedia(buffer: Buffer, claimedType: string): Promise<{ id: string; url: string; mime: string; type: PublicMediaType }> {

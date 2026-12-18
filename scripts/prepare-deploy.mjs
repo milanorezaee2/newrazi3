@@ -4,8 +4,8 @@
  * `data/` is deliberately out of git (it is the live store), which means a
  * fresh clone on a build server has no content at all and every page falls back
  * to the seed. On a host with a persistent disk that is fine — the disk carries
- * the real store. On a serverless host (Netlify functions) there is no disk: the
- * function gets a copy of the build output and nothing else.
+ * the real store. On serverless hosts there is no persistent disk: each function
+ * gets a copy of the build output and nothing else.
  *
  * So this script keeps a *tracked snapshot* of the content next to the code
  * (`deploy/content.json`) and makes sure the build has it:
@@ -19,6 +19,12 @@
  */
 import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+
+// Reject builds launched by the hosting provider removed from this project.
+if (process.env.NETLIFY === "true" || "NETLIFY_BUILD" in process.env) {
+  console.error("Build blocked: this repository does not permit deployment from this host.");
+  process.exit(1);
+}
 
 const root = process.cwd();
 const live = join(root, "data/content.json");

@@ -141,7 +141,7 @@ MARKETPLACE_EMAIL_FROM="Rosie Atelier <no-reply@your-domain.com>"
 می‌گوید «پیکربندی نشده است» و کدی نمایش داده نمی‌شود.
 
 پس از هر تغییر در محیط، سرور را دوباره اجرا کنید (`npm run dev` یا `npm run build && npm start`).
-روی Netlify/Vercel هم متغیرها را در پنل سایت اضافه کنید و **دوباره دیپلوی کنید**
+روی Vercel هم متغیرها را در تنظیمات پروژه اضافه کنید و **دوباره دیپلوی کنید**
 (تغییر متغیرها به‌تنهایی بیلد را تازه نمی‌کند).
 
 ### چرا SPF/DKIM مهم است؟
@@ -151,33 +151,25 @@ MARKETPLACE_EMAIL_FROM="Rosie Atelier <no-reply@your-domain.com>"
 
 ---
 
-## ۲.۲ نسخهٔ سریع: Netlify + Resend (بدون دامنه، حدود ۱۰ دقیقه)
+## ۲.۲ نسخهٔ سریع: Vercel + Resend (بدون دامنهٔ اختصاصی)
 
-۱. **Resend** — در resend.com ثبت‌نام کن (با همان ایمیلی که می‌خواهی اولین تست را ببینی) →
-   **API Keys → Create API Key** → کلید `re_…` را کپی کن (فقط یک‌بار نشان داده می‌شود).
-۲. **Netlify → Site configuration → Environment variables** این متغیرها را اضافه کن:
+۱. در Resend ثبت‌نام کنید و از **API Keys → Create API Key** یک کلید بسازید.
+۲. در تنظیمات پروژهٔ Vercel، متغیرهای زیر را تنظیم کنید:
 
 | متغیر | مقدار |
 | --- | --- |
-| `RESEND_API_KEY` | `re_…` |
+| `RESEND_API_KEY` | کلید `re_…` |
 | `MARKETPLACE_EMAIL_FROM` | `Rosie Atelier <onboarding@resend.dev>` |
-| `NEXT_PUBLIC_SITE_URL` | `https://<your-site>.netlify.app` |
+| `NEXT_PUBLIC_SITE_URL` | `https://<your-project>.vercel.app` یا دامنهٔ خودتان |
 | `AUTH_SECRET` | یک رشتهٔ تصادفی و طولانی |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | حساب مدیر سایت |
-| `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` | از upstash.com (رایگان) |
+| `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` | اتصال Redis پایدار |
 
-> روی Netlify فایل‌سیستم در زمان اجرا خواندنی است؛ بدون Upstash نه کاربران و نه کدهای ورود
-> ذخیره نمی‌شوند و `/api/health` مقدار `persistent: false` می‌دهد. این دو متغیر اجباری‌اند.
+در محیط serverless، فایل‌سیستم پایدار نیست؛ بدون Upstash کاربران و کدهای ورود بین درخواست‌ها
+ذخیره نمی‌شوند. پس از تنظیم متغیرها، یک deployment تازه اجرا کنید.
 
-۳. **Deploys → Trigger deploy → Clear cache and deploy site** (متغیرهای محیطی فقط با دیپلوی جدید اعمال می‌شوند).
-۴. **بررسی:** `/api/health` → `persistent: true` و `configured: true`؛ سپس در `/fa/signup` با ایمیل
-   خودت کد بگیر → باید ایمیل واقعی برسد (پوشهٔ اسپم را هم ببین).
-۵. **برای کاربران واقعی:** در Resend یک دامنه اضافه کن، رکوردهای SPF/DKIM را در DNS بگذار و
-   `MARKETPLACE_EMAIL_FROM` را به آدرس روی همان دامنه تغییر بده → دیپلوی مجدد.
-   بدون دامنهٔ تأییدشده، Resend فقط به ایمیلِ خودِ حساب اجازهٔ ارسال می‌دهد (`onboarding@resend.dev`).
-
-⚠️ Netlify از بعضی شبکه‌های ایران بدون VPN باز نمی‌شود؛ پیش از انتشار عمومی از داخل ایران تست کن
-(راهنمای میزبانی ایران‌دوست در README، بخش «Deploy»).
+۳. `/api/health` را بررسی کنید؛ سپس در `/fa/signup` با ایمیل خود کد بگیرید و تحویل ایمیل را آزمایش کنید.
+۴. برای ارسال به کاربران واقعی، دامنهٔ فرستنده را در Resend تأیید کنید و رکوردهای SPF/DKIM را در DNS ثبت کنید.
 
 ## ۳. تنظیمات اختیاری
 
