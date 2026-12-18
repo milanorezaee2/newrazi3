@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>پیش‌نمایش طرح آیکون‌های شبکه اجتماعی</title>
+<style>
+  :root {
+    --jade: #0f6d61;
+    --gold: #b4703a;
+    --ink: #14232b;
+    --paper: #e8e0cf;
+    --girih: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%230f6d61' stroke-opacity='0.9' stroke-width='0.7'%3E%3Cpath d='M48 4 68 24 48 44 28 24Z'/%3E%3Cpath d='M48 52 68 72 48 92 28 72Z'/%3E%3Cpath d='M4 48 24 68 4 88'/%3E%3Cpath d='M92 48 72 68 92 88'/%3E%3Cpath d='M0 0 12 12 0 24'/%3E%3Cpath d='M96 0 84 12 96 24'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f4f1ea;
+    color: var(--ink);
+    font-family: Tahoma, "Segoe UI", system-ui, sans-serif;
+    padding: 34px 16px 70px;
+  }
+  .page { max-width: 1000px; margin: 0 auto; }
+  h1 { font-size: 23px; letter-spacing: -0.01em; }
+  .sub { color: #5f6c73; font-size: 13px; margin-top: 8px; line-height: 1.9; }
+  .sub b { color: var(--jade); }
+  .grid { display: grid; gap: 26px; margin-top: 30px; }
+
+  .card { background: #fff; border: 1px solid #e7e1d6; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 40px -34px rgba(20,35,43,.35); }
+  .card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 15px 20px; border-bottom: 1px solid #f1ece2; }
+  .num {
+    display: inline-flex; width: 26px; height: 26px; align-items: center; justify-content: center;
+    border-radius: 50%; background: var(--jade); color: #fff; font-size: 12.5px; font-weight: 700;
+  }
+  .card-head h2 { font-size: 16.5px; }
+  .card-head p { width: 100%; color: #5f6c73; font-size: 12.5px; line-height: 1.8; }
+
+  .surfaces { display: grid; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 760px) { .surfaces { grid-template-columns: 1fr; } }
+  .surface { padding: 20px 20px 24px; min-height: 150px; }
+  .surface + .surface { border-right: 1px dashed #e7e1d6; }
+  @media (max-width: 760px) { .surface + .surface { border-right: 0; border-top: 1px dashed #e7e1d6; } }
+  .tag { font-size: 11px; color: #8a8375; letter-spacing: 0.03em; margin-bottom: 14px; }
+
+  .foot { position: relative; background: var(--paper); border-radius: 12px; overflow: hidden; }
+  .foot::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: var(--girih); background-size: 96px 96px; opacity: 0.10; pointer-events: none;
+  }
+  .foot .row { position: relative; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .rail {
+    border-radius: 12px;
+    background: linear-gradient(150deg, #e9efe9 0%, #f7f5ef 55%, #efe9dd 100%);
+    display: flex; align-items: center; justify-content: center; min-height: 150px;
+  }
+  .rail .stack { display: flex; flex-direction: column; gap: 10px; }
+
+  .ico { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none; position: relative; }
+  .ico svg { width: 18px; height: 18px; display: block; }
+
+  /* ── 1 · brand hover ─────────────────────────────────────────── */
+  .s1 {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: rgba(255,255,255,.72);
+    border: 1px solid rgba(255,255,255,.75);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    color: #16212b;
+    box-shadow: 0 10px 26px -14px rgba(22,33,43,.5);
+    transition: transform .2s ease, background .25s ease, color .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .s1:hover {
+    transform: translateY(-3px);
+    background: var(--brand);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 15px 26px -12px var(--brand-solid, rgba(0,0,0,.4));
+  }
+
+  /* ── 2 · label reveal ────────────────────────────────────────── */
+  .s2 {
+    height: 40px; max-width: 46px; padding: 0 14px; border-radius: 999px; overflow: hidden;
+    background: rgba(255,255,255,.78);
+    border: 1px solid rgba(255,255,255,.8);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    color: #16212b;
+    box-shadow: 0 10px 26px -14px rgba(22,33,43,.45);
+    transition: max-width .32s cubic-bezier(.2,.8,.2,1), background .25s, border-color .25s, transform .2s, box-shadow .25s;
+  }
+  .s2 .lbl {
+    font-size: 12.5px; white-space: nowrap; opacity: 0; overflow: hidden;
+    margin-inline-start: 0; transition: opacity .18s ease .06s, margin-inline-start .3s cubic-bezier(.2,.8,.2,1);
+  }
+  .s2:hover {
+    max-width: 210px; background: #fff; transform: translateY(-2px);
+    border-color: rgba(15,109,97,.35);
+    box-shadow: 0 15px 26px -13px rgba(15,109,97,.5);
+  }
+  .s2:hover .lbl { opacity: 1; margin-inline-start: 9px; }
+
+  /* ── 3 · girih tile + gold orbit ─────────────────────────────── */
+  .s3 {
+    width: 46px; height: 46px; border-radius: 15px;
+    background: #f7f3ea var(--girih) 0 0 / 96px 96px;
+    border: 1px solid rgba(20,35,43,.14);
+    color: var(--jade);
+    transition: transform .22s ease, box-shadow .25s ease, color .22s ease;
+  }
+  .s3::before {
+    content: ""; position: absolute; inset: -5px; border-radius: 19px;
+    background: conic-gradient(from 0deg, transparent 0 58%, var(--gold) 78%, #d9a05f 88%, transparent 96%);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.6px), #000 calc(100% - 2.1px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 2.6px), #000 calc(100% - 2.1px));
+    opacity: 0; transition: opacity .25s ease; pointer-events: none;
+  }
+  .s3:hover { transform: translateY(-3px); color: #0b574d; box-shadow: 0 14px 26px -14px rgba(15,109,97,.65); }
+  .s3:hover::before { opacity: 1; animation: orbit-spin 1.15s linear infinite; }
+  @keyframes orbit-spin { to { transform: rotate(360deg); } }
+
+  /* ── 4 · big staggered row ───────────────────────────────────── */
+  .s4wrap { opacity: 0; animation: pop-in .5s cubic-bezier(.2,.85,.3,1.25) forwards; }
+  @keyframes pop-in { from { opacity: 0; transform: translateY(12px) scale(.75); } to { opacity: 1; transform: none; } }
+  .s4 {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(#fdfcf9, #fdfcf9) padding-box,
+                linear-gradient(135deg, var(--jade), var(--gold)) border-box;
+    border: 2px solid transparent;
+    color: var(--ink);
+    box-shadow: 0 10px 24px -15px rgba(22,33,43,.5);
+    transition: transform .2s ease, box-shadow .25s ease, color .2s ease;
+  }
+  .s4 svg { width: 21px; height: 21px; }
+  .s4:hover { transform: translateY(-3px) scale(1.07); color: var(--jade); box-shadow: 0 18px 30px -15px rgba(15,109,97,.6); }
+
+  .rail .s1, .rail .s2 { background: rgba(255,255,255,.8); }
+  .note {
+    margin-top: 30px; padding: 16px 18px; border-radius: 14px;
+    background: #fff; border: 1px solid #e7e1d6; color: #5f6c73;
+    font-size: 13px; line-height: 2;
+  }
+  .note b { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>پیش‌نمایش طرح‌های آیکون شبکه‌های اجتماعی</h1>
+  <p class="sub">چهار طرح، در هر دو جای سایت: <b>فوتر</b> و <b>نوار کناری شیشه‌ای</b>. موس را روی آیکون‌ها ببرید تا هاور واقعی را ببینید.</p>
+
+  <div class="grid">
+
+    <!-- 1 -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">۱</span>
+        <h2>هاور رنگ برند</h2>
+        <p>دایرهٔ شیشه‌ای؛ با هاور، رنگ خود شبکه می‌آید (گرادیان اینستاگرام، آبی تلگرام…)، آیکون سفید می‌شود و کمی بالا می‌آید.</p>
+      </div>
+      <div class="surfaces">
+        <div class="surface">
+          <div class="tag">سطح فوتر</div>
+          <div class="foot"><div class="row">
+            <a class="ico s1" href="#" style="--brand:linear-gradient(45deg,#f58529,#dd2a7b,#8134af);--brand-solid:rgba(221,42,123,.55)" aria-label="اینستاگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1.05" fill="currentColor" stroke="none"/></svg></a>
+            <a class="ico s1" href="#" style="--brand:#229ed9;--brand-solid:rgba(34,158,217,.55)" aria-label="تلگرام"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 4.2 18.5 19c-.23 1.03-.85 1.28-1.72.8l-4.75-3.5-2.3 2.2c-.25.26-.47.47-.95.47l.34-4.83 8.8-7.95c.38-.34-.08-.53-.6-.19L6.5 12.5l-4.66-1.46c-1-.32-1.03-1 .21-1.48L20.2 2.7c.84-.31 1.58.2 1.4 1.5Z"/></svg></a>
+            <a class="ico s1" href="#" style="--brand:#25d366;--brand-solid:rgba(37,211,102,.55)" aria-label="واتساپ"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2.5a9.4 9.4 0 0 0-8 14.3L2.5 21.5l4.84-1.5a9.4 9.4 0 1 0 4.7-17.5Zm0 1.7a7.7 7.7 0 0 1 0 15.4 7.7 7.7 0 0 1-3.9-1.06l-.28-.16-2.86.89.87-2.78-.17-.29a7.7 7.7 0 0 1 6.34-12Zm-3.2 3.7c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.13.16 1.76 2.8 4.27 3.8 2.09.83 2.51.66 2.97.62.46-.04 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.1-.23-.17-.48-.29-.25-.13-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.83-.8 1-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-1.97-1.21 7.4 7.4 0 0 1-1.36-1.7c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.43h-.47Z"/></svg></a>
+            <a class="ico s1" href="#" style="--brand:#ff0000;--brand-solid:rgba(255,0,0,.5)" aria-label="یوتیوب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.85C18.2 5 12 5 12 5s-6.2 0-7.8.35A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.85C5.8 19 12 19 12 19s6.2 0 7.8-.35a2.6 2.6 0 0 0 1.8-1.85A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15.2V8.8l5.3 3.2-5.3 3.2Z"/></svg></a>
+            <a class="ico s1" href="#" style="--brand:#0a66c2;--brand-solid:rgba(10,102,194,.55)" aria-label="لینکدین"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM2.9 9.9h4.16V21H2.9V9.9Zm6.7 0h3.98v1.52h.06a4.37 4.37 0 0 1 3.93-2.16c4.2 0 4.98 2.76 4.98 6.35V21h-4.15v-4.8c0-1.15-.02-2.62-1.6-2.62-1.6 0-1.85 1.25-1.85 2.54V21H9.6V9.9Z"/></svg></a>
+            <a class="ico s1" href="#" style="--brand:#111;--brand-solid:rgba(0,0,0,.5)" aria-label="ایکس"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3.2l-7 8 8.2 10h-6.4l-5-6.1L4.7 21H1.5l7.5-8.6L1.1 3h6.6l4.5 5.6L17.5 3Zm-1.1 16.1h1.8L7.7 4.8H5.8l10.6 14.3Z"/></svg></a>
+          </div></div>
+        </div>
+        <div class="surface">
+          <div class="tag">نوار کناری شیشه‌ای</div>
+          <div class="rail"><div class="stack">
+            <a class="ico s1" href="#" style="--brand:linear-gradient(45deg,#f58529,#dd2a7b,#8134af);--brand-solid:rgba(221,42,123,.55)" aria-label="اینستاگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1.05" fill="currentColor" stroke="none"/></svg></a>
+            <a class="ico s1" href="#" style="--brand:#229ed9;--brand-solid:rgba(34,158,217,.55)" aria-label="تلگرام"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 4.2 18.5 19c-.23 1.03-.85 1.28-1.72.8l-4.75-3.5-2.3 2.2c-.25.26-.47.47-.95.47l.34-4.83 8.8-7.95c.38-.34-.08-.53-.6-.19L6.5 12.5l-4.66-1.46c-1-.32-1.03-1 .21-1.48L20.2 2.7c.84-.31 1.58.2 1.4 1.5Z"/></svg></a>
+            <a class="ico s1" href="#" style="--brand:#25d366;--brand-solid:rgba(37,211,102,.55)" aria-label="واتساپ"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2.5a9.4 9.4 0 0 0-8 14.3L2.5 21.5l4.84-1.5a9.4 9.4 0 1 0 4.7-17.5Zm0 1.7a7.7 7.7 0 0 1 0 15.4 7.7 7.7 0 0 1-3.9-1.06l-.28-.16-2.86.89.87-2.78-.17-.29a7.7 7.7 0 0 1 6.34-12Zm-3.2 3.7c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.13.16 1.76 2.8 4.27 3.8 2.09.83 2.51.66 2.97.62.46-.04 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.1-.23-.17-.48-.29-.25-.13-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.83-.8 1-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-1.97-1.21 7.4 7.4 0 0 1-1.36-1.7c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.43h-.47Z"/></svg></a>
+            <a class="ico s1" href="#" style="--brand:#ff0000;--brand-solid:rgba(255,0,0,.5)" aria-label="یوتیوب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.85C18.2 5 12 5 12 5s-6.2 0-7.8.35A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.85C5.8 19 12 19 12 19s6.2 0 7.8-.35a2.6 2.6 0 0 0 1.8-1.85A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15.2V8.8l5.3 3.2-5.3 3.2Z"/></svg></a>
+            <a class="ico s1" href="#" style="--brand:#0a66c2;--brand-solid:rgba(10,102,194,.55)" aria-label="لینکدین"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM2.9 9.9h4.16V21H2.9V9.9Zm6.7 0h3.98v1.52h.06a4.37 4.37 0 0 1 3.93-2.16c4.2 0 4.98 2.76 4.98 6.35V21h-4.15v-4.8c0-1.15-.02-2.62-1.6-2.62-1.6 0-1.85 1.25-1.85 2.54V21H9.6V9.9Z"/></svg></a>
+            <a class="ico s1" href="#" style="--brand:#111;--brand-solid:rgba(0,0,0,.5)" aria-label="ایکس"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3.2l-7 8 8.2 10h-6.4l-5-6.1L4.7 21H1.5l7.5-8.6L1.1 3h6.6l4.5 5.6L17.5 3Zm-1.1 16.1h1.8L7.7 4.8H5.8l10.6 14.3Z"/></svg></a>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">۲</span>
+        <h2>برچسب بازشو</h2>
+        <p>آیکون در لایهٔ شیشه‌ای؛ با هاور، اسم شبکه کنارش باز می‌شود — هم زیباست هم فهمیدنش ساده است.</p>
+      </div>
+      <div class="surfaces">
+        <div class="surface">
+          <div class="tag">سطح فوتر</div>
+          <div class="foot"><div class="row">
+            <a class="ico s2" href="#" aria-label="اینستاگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1.05" fill="currentColor" stroke="none"/></svg><span class="lbl">اینستاگرام</span></a>
+            <a class="ico s2" href="#" aria-label="تلگرام"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 4.2 18.5 19c-.23 1.03-.85 1.28-1.72.8l-4.75-3.5-2.3 2.2c-.25.26-.47.47-.95.47l.34-4.83 8.8-7.95c.38-.34-.08-.53-.6-.19L6.5 12.5l-4.66-1.46c-1-.32-1.03-1 .21-1.48L20.2 2.7c.84-.31 1.58.2 1.4 1.5Z"/></svg><span class="lbl">تلگرام</span></a>
+            <a class="ico s2" href="#" aria-label="واتساپ"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2.5a9.4 9.4 0 0 0-8 14.3L2.5 21.5l4.84-1.5a9.4 9.4 0 1 0 4.7-17.5Zm0 1.7a7.7 7.7 0 0 1 0 15.4 7.7 7.7 0 0 1-3.9-1.06l-.28-.16-2.86.89.87-2.78-.17-.29a7.7 7.7 0 0 1 6.34-12Zm-3.2 3.7c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.13.16 1.76 2.8 4.27 3.8 2.09.83 2.51.66 2.97.62.46-.04 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.1-.23-.17-.48-.29-.25-.13-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.83-.8 1-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-1.97-1.21 7.4 7.4 0 0 1-1.36-1.7c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.43h-.47Z"/></svg><span class="lbl">واتساپ</span></a>
+            <a class="ico s2" href="#" aria-label="یوتیوب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.85C18.2 5 12 5 12 5s-6.2 0-7.8.35A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.85C5.8 19 12 19 12 19s6.2 0 7.8-.35a2.6 2.6 0 0 0 1.8-1.85A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15.2V8.8l5.3 3.2-5.3 3.2Z"/></svg><span class="lbl">یوتیوب</span></a>
+            <a class="ico s2" href="#" aria-label="لینکدین"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM2.9 9.9h4.16V21H2.9V9.9Zm6.7 0h3.98v1.52h.06a4.37 4.37 0 0 1 3.93-2.16c4.2 0 4.98 2.76 4.98 6.35V21h-4.15v-4.8c0-1.15-.02-2.62-1.6-2.62-1.6 0-1.85 1.25-1.85 2.54V21H9.6V9.9Z"/></svg><span class="lbl">لینکدین</span></a>
+            <a class="ico s2" href="#" aria-label="ایکس"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3.2l-7 8 8.2 10h-6.4l-5-6.1L4.7 21H1.5l7.5-8.6L1.1 3h6.6l4.5 5.6L17.5 3Zm-1.1 16.1h1.8L7.7 4.8H5.8l10.6 14.3Z"/></svg><span class="lbl">ایکس</span></a>
+          </div></div>
+        </div>
+        <div class="surface">
+          <div class="tag">نوار کناری شیشه‌ای</div>
+          <div class="rail"><div class="stack">
+            <a class="ico s2" href="#" aria-label="اینستاگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1.05" fill="currentColor" stroke="none"/></svg><span class="lbl">اینستاگرام</span></a>
+            <a class="ico s2" href="#" aria-label="تلگرام"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 4.2 18.5 19c-.23 1.03-.85 1.28-1.72.8l-4.75-3.5-2.3 2.2c-.25.26-.47.47-.95.47l.34-4.83 8.8-7.95c.38-.34-.08-.53-.6-.19L6.5 12.5l-4.66-1.46c-1-.32-1.03-1 .21-1.48L20.2 2.7c.84-.31 1.58.2 1.4 1.5Z"/></svg><span class="lbl">تلگرام</span></a>
+            <a class="ico s2" href="#" aria-label="واتساپ"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2.5a9.4 9.4 0 0 0-8 14.3L2.5 21.5l4.84-1.5a9.4 9.4 0 1 0 4.7-17.5Zm0 1.7a7.7 7.7 0 0 1 0 15.4 7.7 7.7 0 0 1-3.9-1.06l-.28-.16-2.86.89.87-2.78-.17-.29a7.7 7.7 0 0 1 6.34-12Zm-3.2 3.7c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.13.16 1.76 2.8 4.27 3.8 2.09.83 2.51.66 2.97.62.46-.04 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.1-.23-.17-.48-.29-.25-.13-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.83-.8 1-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-1.97-1.21 7.4 7.4 0 0 1-1.36-1.7c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.43h-.47Z"/></svg><span class="lbl">واتساپ</span></a>
+            <a class="ico s2" href="#" aria-label="یوتیوب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.85C18.2 5 12 5 12 5s-6.2 0-7.8.35A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.85C5.8 19 12 19 12 19s6.2 0 7.8-.35a2.6 2.6 0 0 0 1.8-1.85A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15.2V8.8l5.3 3.2-5.3 3.2Z"/></svg><span class="lbl">یوتیوب</span></a>
+            <a class="ico s2" href="#" aria-label="لینکدین"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM2.9 9.9h4.16V21H2.9V9.9Zm6.7 0h3.98v1.52h.06a4.37 4.37 0 0 1 3.93-2.16c4.2 0 4.98 2.76 4.98 6.35V21h-4.15v-4.8c0-1.15-.02-2.62-1.6-2.62-1.6 0-1.85 1.25-1.85 2.54V21H9.6V9.9Z"/></svg><span class="lbl">لینکدین</span></a>
+            <a class="ico s2" href="#" aria-label="ایکس"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3.2l-7 8 8.2 10h-6.4l-5-6.1L4.7 21H1.5l7.5-8.6L1.1 3h6.6l4.5 5.6L17.5 3Zm-1.1 16.1h1.8L7.7 4.8H5.8l10.6 14.3Z"/></svg><span class="lbl">ایکس</span></a>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">۳</span>
+        <h2>کاشی تزئینی (گره‌چینی + حلقهٔ طلایی)</h2>
+        <p>کاشی گردِ کرم با نقش گره‌چینی ملایم؛ با هاور یک حلقهٔ طلایی دور آیکون می‌چرخد — مثل مدار دور لوگو، کاملاً هماهنگ با برند.</p>
+      </div>
+      <div class="surfaces">
+        <div class="surface">
+          <div class="tag">سطح فوتر</div>
+          <div class="foot"><div class="row">
+            <a class="ico s3" href="#" aria-label="اینستاگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1.05" fill="currentColor" stroke="none"/></svg></a>
+            <a class="ico s3" href="#" aria-label="تلگرام"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 4.2 18.5 19c-.23 1.03-.85 1.28-1.72.8l-4.75-3.5-2.3 2.2c-.25.26-.47.47-.95.47l.34-4.83 8.8-7.95c.38-.34-.08-.53-.6-.19L6.5 12.5l-4.66-1.46c-1-.32-1.03-1 .21-1.48L20.2 2.7c.84-.31 1.58.2 1.4 1.5Z"/></svg></a>
+            <a class="ico s3" href="#" aria-label="واتساپ"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2.5a9.4 9.4 0 0 0-8 14.3L2.5 21.5l4.84-1.5a9.4 9.4 0 1 0 4.7-17.5Zm0 1.7a7.7 7.7 0 0 1 0 15.4 7.7 7.7 0 0 1-3.9-1.06l-.28-.16-2.86.89.87-2.78-.17-.29a7.7 7.7 0 0 1 6.34-12Zm-3.2 3.7c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.13.16 1.76 2.8 4.27 3.8 2.09.83 2.51.66 2.97.62.46-.04 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.1-.23-.17-.48-.29-.25-.13-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.83-.8 1-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-1.97-1.21 7.4 7.4 0 0 1-1.36-1.7c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.43h-.47Z"/></svg></a>
+            <a class="ico s3" href="#" aria-label="یوتیوب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.85C18.2 5 12 5 12 5s-6.2 0-7.8.35A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.85C5.8 19 12 19 12 19s6.2 0 7.8-.35a2.6 2.6 0 0 0 1.8-1.85A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15.2V8.8l5.3 3.2-5.3 3.2Z"/></svg></a>
+            <a class="ico s3" href="#" aria-label="لینکدین"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM2.9 9.9h4.16V21H2.9V9.9Zm6.7 0h3.98v1.52h.06a4.37 4.37 0 0 1 3.93-2.16c4.2 0 4.98 2.76 4.98 6.35V21h-4.15v-4.8c0-1.15-.02-2.62-1.6-2.62-1.6 0-1.85 1.25-1.85 2.54V21H9.6V9.9Z"/></svg></a>
+            <a class="ico s3" href="#" aria-label="ایکس"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3.2l-7 8 8.2 10h-6.4l-5-6.1L4.7 21H1.5l7.5-8.6L1.1 3h6.6l4.5 5.6L17.5 3Zm-1.1 16.1h1.8L7.7 4.8H5.8l10.6 14.3Z"/></svg></a>
+          </div></div>
+        </div>
+        <div class="surface">
+          <div class="tag">نوار کناری شیشه‌ای</div>
+          <div class="rail"><div class="stack">
+            <a class="ico s3" href="#" aria-label="اینستاگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1.05" fill="currentColor" stroke="none"/></svg></a>
+            <a class="ico s3" href="#" aria-label="تلگرام"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 4.2 18.5 19c-.23 1.03-.85 1.28-1.72.8l-4.75-3.5-2.3 2.2c-.25.26-.47.47-.95.47l.34-4.83 8.8-7.95c.38-.34-.08-.53-.6-.19L6.5 12.5l-4.66-1.46c-1-.32-1.03-1 .21-1.48L20.2 2.7c.84-.31 1.58.2 1.4 1.5Z"/></svg></a>
+            <a class="ico s3" href="#" aria-label="واتساپ"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2.5a9.4 9.4 0 0 0-8 14.3L2.5 21.5l4.84-1.5a9.4 9.4 0 1 0 4.7-17.5Zm0 1.7a7.7 7.7 0 0 1 0 15.4 7.7 7.7 0 0 1-3.9-1.06l-.28-.16-2.86.89.87-2.78-.17-.29a7.7 7.7 0 0 1 6.34-12Zm-3.2 3.7c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.13.16 1.76 2.8 4.27 3.8 2.09.83 2.51.66 2.97.62.46-.04 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.1-.23-.17-.48-.29-.25-.13-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.83-.8 1-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-1.97-1.21 7.4 7.4 0 0 1-1.36-1.7c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.43h-.47Z"/></svg></a>
+            <a class="ico s3" href="#" aria-label="یوتیوب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.85C18.2 5 12 5 12 5s-6.2 0-7.8.35A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.85C5.8 19 12 19 12 19s6.2 0 7.8-.35a2.6 2.6 0 0 0 1.8-1.85A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15.2V8.8l5.3 3.2-5.3 3.2Z"/></svg></a>
+            <a class="ico s3" href="#" aria-label="لینکدین"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM2.9 9.9h4.16V21H2.9V9.9Zm6.7 0h3.98v1.52h.06a4.37 4.37 0 0 1 3.93-2.16c4.2 0 4.98 2.76 4.98 6.35V21h-4.15v-4.8c0-1.15-.02-2.62-1.6-2.62-1.6 0-1.85 1.25-1.85 2.54V21H9.6V9.9Z"/></svg></a>
+            <a class="ico s3" href="#" aria-label="ایکس"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3.2l-7 8 8.2 10h-6.4l-5-6.1L4.7 21H1.5l7.5-8.6L1.1 3h6.6l4.5 5.6L17.5 3Zm-1.1 16.1h1.8L7.7 4.8H5.8l10.6 14.3Z"/></svg></a>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">۴</span>
+        <h2>ردیف بزرگ متحرک</h2>
+        <p>آیکون‌های بزرگ‌تر با لبهٔ گرادیانی سبز-طلایی؛ هنگام باز شدن صفحه پلکانی بالا می‌آیند و در هاور کمی بزرگ می‌شوند.</p>
+      </div>
+      <div class="surfaces">
+        <div class="surface">
+          <div class="tag">سطح فوتر</div>
+          <div class="foot"><div class="row">
+            <li class="s4wrap" style="animation-delay:.05s; list-style:none"><a class="ico s4" href="#" aria-label="اینستاگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1.05" fill="currentColor" stroke="none"/></svg></a></li>
+            <li class="s4wrap" style="animation-delay:.12s; list-style:none"><a class="ico s4" href="#" aria-label="تلگرام"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 4.2 18.5 19c-.23 1.03-.85 1.28-1.72.8l-4.75-3.5-2.3 2.2c-.25.26-.47.47-.95.47l.34-4.83 8.8-7.95c.38-.34-.08-.53-.6-.19L6.5 12.5l-4.66-1.46c-1-.32-1.03-1 .21-1.48L20.2 2.7c.84-.31 1.58.2 1.4 1.5Z"/></svg></a></li>
+            <li class="s4wrap" style="animation-delay:.19s; list-style:none"><a class="ico s4" href="#" aria-label="واتساپ"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2.5a9.4 9.4 0 0 0-8 14.3L2.5 21.5l4.84-1.5a9.4 9.4 0 1 0 4.7-17.5Zm0 1.7a7.7 7.7 0 0 1 0 15.4 7.7 7.7 0 0 1-3.9-1.06l-.28-.16-2.86.89.87-2.78-.17-.29a7.7 7.7 0 0 1 6.34-12Zm-3.2 3.7c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.13.16 1.76 2.8 4.27 3.8 2.09.83 2.51.66 2.97.62.46-.04 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.1-.23-.17-.48-.29-.25-.13-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.83-.8 1-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-1.97-1.21 7.4 7.4 0 0 1-1.36-1.7c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.43h-.47Z"/></svg></a></li>
+            <li class="s4wrap" style="animation-delay:.26s; list-style:none"><a class="ico s4" href="#" aria-label="یوتیوب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.85C18.2 5 12 5 12 5s-6.2 0-7.8.35A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.85C5.8 19 12 19 12 19s6.2 0 7.8-.35a2.6 2.6 0 0 0 1.8-1.85A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15.2V8.8l5.3 3.2-5.3 3.2Z"/></svg></a></li>
+            <li class="s4wrap" style="animation-delay:.33s; list-style:none"><a class="ico s4" href="#" aria-label="لینکدین"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM2.9 9.9h4.16V21H2.9V9.9Zm6.7 0h3.98v1.52h.06a4.37 4.37 0 0 1 3.93-2.16c4.2 0 4.98 2.76 4.98 6.35V21h-4.15v-4.8c0-1.15-.02-2.62-1.6-2.62-1.6 0-1.85 1.25-1.85 2.54V21H9.6V9.9Z"/></svg></a></li>
+            <li class="s4wrap" style="animation-delay:.40s; list-style:none"><a class="ico s4" href="#" aria-label="ایکس"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3.2l-7 8 8.2 10h-6.4l-5-6.1L4.7 21H1.5l7.5-8.6L1.1 3h6.6l4.5 5.6L17.5 3Zm-1.1 16.1h1.8L7.7 4.8H5.8l10.6 14.3Z"/></svg></a></li>
+          </div></div>
+        </div>
+        <div class="surface">
+          <div class="tag">نوار کناری شیشه‌ای</div>
+          <div class="rail"><div class="stack">
+            <li class="s4wrap" style="animation-delay:.05s; list-style:none"><a class="ico s4" href="#" aria-label="اینستاگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1.05" fill="currentColor" stroke="none"/></svg></a></li>
+            <li class="s4wrap" style="animation-delay:.12s; list-style:none"><a class="ico s4" href="#" aria-label="تلگرام"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 4.2 18.5 19c-.23 1.03-.85 1.28-1.72.8l-4.75-3.5-2.3 2.2c-.25.26-.47.47-.95.47l.34-4.83 8.8-7.95c.38-.34-.08-.53-.6-.19L6.5 12.5l-4.66-1.46c-1-.32-1.03-1 .21-1.48L20.2 2.7c.84-.31 1.58.2 1.4 1.5Z"/></svg></a></li>
+            <li class="s4wrap" style="animation-delay:.19s; list-style:none"><a class="ico s4" href="#" aria-label="واتساپ"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2.5a9.4 9.4 0 0 0-8 14.3L2.5 21.5l4.84-1.5a9.4 9.4 0 1 0 4.7-17.5Zm0 1.7a7.7 7.7 0 0 1 0 15.4 7.7 7.7 0 0 1-3.9-1.06l-.28-.16-2.86.89.87-2.78-.17-.29a7.7 7.7 0 0 1 6.34-12Zm-3.2 3.7c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.13.16 1.76 2.8 4.27 3.8 2.09.83 2.51.66 2.97.62.46-.04 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.1-.23-.17-.48-.29-.25-.13-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.83-.8 1-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-1.97-1.21 7.4 7.4 0 0 1-1.36-1.7c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.43h-.47Z"/></svg></a></li>
+            <li class="s4wrap" style="animation-delay:.26s; list-style:none"><a class="ico s4" href="#" aria-label="یوتیوب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.85C18.2 5 12 5 12 5s-6.2 0-7.8.35A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.85C5.8 19 12 19 12 19s6.2 0 7.8-.35a2.6 2.6 0 0 0 1.8-1.85A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15.2V8.8l5.3 3.2-5.3 3.2Z"/></svg></a></li>
+            <li class="s4wrap" style="animation-delay:.33s; list-style:none"><a class="ico s4" href="#" aria-label="لینکدین"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM2.9 9.9h4.16V21H2.9V9.9Zm6.7 0h3.98v1.52h.06a4.37 4.37 0 0 1 3.93-2.16c4.2 0 4.98 2.76 4.98 6.35V21h-4.15v-4.8c0-1.15-.02-2.62-1.6-2.62-1.6 0-1.85 1.25-1.85 2.54V21H9.6V9.9Z"/></svg></a></li>
+            <li class="s4wrap" style="animation-delay:.40s; list-style:none"><a class="ico s4" href="#" aria-label="ایکس"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3.2l-7 8 8.2 10h-6.4l-5-6.1L4.7 21H1.5l7.5-8.6L1.1 3h6.6l4.5 5.6L17.5 3Zm-1.1 16.1h1.8L7.7 4.8H5.8l10.6 14.3Z"/></svg></a></li>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <p class="note"><b>نکته:</b> طرح انتخابی هم در نوار کناری شیشه‌ای و هم در فوتر اعمال می‌شود (طبق انتخاب شما: هر دو). بعد از اعمال، برای نمایش واقعی آیکون‌ها کافی است در پنل «ارتباط با ما» لینک هر شبکه را بگذارید و آن را فعال کنید.</p>
+</div>
+</body>
+</html>

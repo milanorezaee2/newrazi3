@@ -1,0 +1,46 @@
+name: GitHub Pages static preview
+
+on:
+  push:
+    branches: [main, 'arena/f956a0a9-newrazi']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+      - name: Generate a read-only snapshot
+        run: |
+          npm run dev -- --hostname 127.0.0.1 --port 3100 > /tmp/site.log 2>&1 &
+          for i in $(seq 1 120); do
+            if curl --silent --fail http://127.0.0.1:3100/api/health > /dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/pages/snapshot.mjs || { cat /tmp/site.log; exit 1; }
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages-output
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

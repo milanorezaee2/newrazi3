@@ -1,0 +1,64 @@
+# ── Netlify ───────────────────────────────────────────────────────────────────
+#
+# The site is a Next.js 15 app with server routes (auth, admin content, media),
+# so it deploys through Netlify's official Next.js runtime rather than as a
+# static export.
+#
+# What you must set in Netlify → Site settings → Environment variables:
+#
+#   AUTH_SECRET                 ≥ 32 characters; the app refuses to boot in
+#                               production without it.
+#   UPSTASH_REDIS_REST_URL      The panel's saves need a durable store. Without
+#   UPSTASH_REDIS_REST_TOKEN    these two, the deploy is read-only: the site
+#                               shows the content baked in at build time and the
+#                               panel reports that edits cannot be saved.
+#   ROSIE_ADMIN_EMAIL           Optional: the first admin account.
+#   ROSIE_ADMIN_PASSWORD        Optional: its password.
+#
+# Uploaded images and course videos also need an S3-compatible bucket
+# (MARKETPLACE_S3_*); a serverless function has no disk to keep them on.
+#
+# Every push to `main` builds and publishes automatically. Pull requests get
+# their own deploy previews.
+
+[build]
+  command = "node scripts/netlify-build.mjs"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# The Next.js runtime handles routing; keep the security headers the app also
+# sets in middleware, so a CDN-cached response carries them too.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(self), microphone=(self), display-capture=(self), geolocation=()"
+
+# Hashed build assets never change under the same name.
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# The studio's own images and fonts.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[dev]
+  command = "npm run dev"
+  targetPort = 3000
