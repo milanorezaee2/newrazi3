@@ -189,7 +189,7 @@ export async function PUT(req: NextRequest) {
       );
     }
     /*
-     * A read-only host (a Netlify function without a database) says so in the
+     * A read-only serverless host without a database says so in the
      * panel's own words instead of a generic storage error.
      */
     if (e instanceof Error && e.message === "store_read_only") {

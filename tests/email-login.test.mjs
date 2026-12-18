@@ -147,7 +147,7 @@ test("a Linux host can install the project and send real e-mail", () => {
   // The SMTP client must ship with the app: a real host should need no extra install.
   assert.ok(pkg.dependencies.nodemailer, "nodemailer should be a dependency");
   // A Windows-only SWC binary listed as a *dependency* makes `npm ci` fail with EBADPLATFORM
-  // on Linux — i.e. on Docker/Netlify/Vercel/any VPS. Next pulls the right binary itself.
+  // on Linux — i.e. on Docker/Vercel/any VPS. Next pulls the right binary itself.
   assert.ok(!("@next/swc-win32-x64-msvc" in pkg.dependencies), "no platform-locked dependency");
   assert.ok(!("@next/swc-win32-x64-msvc" in (pkg.optionalDependencies ?? {})), "not an optional one either");
 

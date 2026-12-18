@@ -7,8 +7,8 @@ import path from "node:path";
  *
  * A panel save needs somewhere durable to land. On a host with a persistent
  * disk (a VPS, a container with a volume) that is `data/content.json`; on a
- * serverless host it is Upstash Redis. Neither exists on a plain Netlify deploy
- * — the function's filesystem is a fresh copy of the build output for every
+ * serverless host it is Upstash Redis. Without it, a serverless function's
+ * filesystem is a fresh copy of the build output for every
  * request.
  *
  * So the build bakes the repository's content into the bundle as

@@ -8,8 +8,7 @@ on:
     inputs:
       site_url:
         description: "Production HTTPS origin used by the Rosie Admin APK"
-        required: false
-        default: "https://shiny-melomakarona-ee3003.netlify.app"
+        required: true
         type: string
 
 permissions:
@@ -60,7 +59,7 @@ jobs:
             exit "$build_status"
           fi
         env:
-          CAPACITOR_SERVER_URL: ${{ inputs.site_url || 'https://shiny-melomakarona-ee3003.netlify.app' }}
+          CAPACITOR_SERVER_URL: ${{ inputs.site_url }}
 
       - name: Upload Android build diagnostics
         if: failure()

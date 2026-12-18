@@ -50,7 +50,7 @@ export async function report() {
     console.error("[StackBlitz check]   1. Real Node runtime: the project's live Arena preview, or GitHub Codespaces:");
     console.error("[StackBlitz check]      open milpardi42-max/raziye1 -> Codespace on branch arena/01a0f283-raziye1,");
     console.error("[StackBlitz check]      then: npm install && npm run dev  (forward port 3000).");
-    console.error("[StackBlitz check]   2. Deploy: one-click Netlify or Vercel (README.md, section \"Live / Deploy\").");
+    console.error("[StackBlitz check]   2. Deploy: one-click Vercel (README.md, section \"Live / Deploy\").");
     console.error("[StackBlitz check]   3. Keep this WebContainer as a code editor only: edits are saved locally;");
     console.error("[StackBlitz check]      run and test the app in a real Node environment.");
     console.error("");
@@ -59,7 +59,7 @@ export async function report() {
     console.error("[StackBlitz check] هیچ تغییری داخل پروژه برطرف نمی‌شود. راه‌های کارکردن:");
     console.error("[StackBlitz check]   ۱) محیط Node واقعی: پیش‌نمایش زندهٔ همین پروژه یا GitHub Codespaces");
     console.error("[StackBlitz check]      (npm install && npm run dev و فوروارد پورت 3000)");
-    console.error("[StackBlitz check]   ۲) دیپلوی رایگان روی Netlify یا Vercel (بخش Live / Deploy در README)");
+    console.error("[StackBlitz check]   ۲) دیپلوی روی Vercel (بخش Live / Deploy در README)");
     console.error("[StackBlitz check]   ۳) این WebContainer را فقط برای ویرایش کد نگه دارید و اجرا/تست را در Node واقعی انجام دهید.");
     return false;
   }
