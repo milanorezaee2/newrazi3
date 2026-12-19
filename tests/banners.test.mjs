@@ -120,6 +120,9 @@ test("only published banners, richest first, capped per surface", () => {
 test("a sign-up call to action works without the admin writing a link", () => {
   const signup = normalizeBanner({ ...base, href: "", cta: { kind: "signup" } });
   assert.equal(bannerCtaHref(signup), "/signup");
+  /* A stale record-level href must not hijack the sign-up button. */
+  const stale = normalizeBanner({ ...base, href: "/academy", cta: { kind: "signup" } });
+  assert.equal(bannerCtaHref(stale), "/signup");
   assert.equal(bannerCtaLabel(signup).fa, "ثبت‌نام رایگان");
   const custom = normalizeBanner({ ...base, cta: { kind: "signup", label: { fa: "بپیوندید", en: "Join" } } });
   assert.equal(bannerCtaLabel(custom).fa, "بپیوندید");

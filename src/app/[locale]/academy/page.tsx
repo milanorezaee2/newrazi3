@@ -564,6 +564,7 @@ export default async function AcademyPage({
       {/* The main catalogue is the first substantive section after the hero: webinars, then workshops, then recorded courses. */}
       {show("catalogue") && <div id="courses" className="scroll-mt-[calc(var(--header-h)+1rem)]">
       <PagePopups banners={banners} locale={locale} section="catalogue" />
+      <PagePopups banners={banners} locale={locale} section="categories" />
       <AcademyClient
         items={clientItems}
         liveEvent={liveEvent}
@@ -689,6 +690,7 @@ export default async function AcademyPage({
       {/* ── Bridge to the portfolio ───────────────────────────── */}
       {show("portfolio") && worksPreview.length > 0 && (
         <section data-plate className="section-plate container-x px-5 py-16 sm:px-8 md:px-10">
+          <PagePopups banners={banners} locale={locale} section="portfolio" />
           <SectionHeader
             eyebrow={localizedCopy(copy("portfolio"), "eyebrow", locale, isFA ? "پورتفولیوی آتلیه" : "Studio portfolio")}
             title={localizedCopy(copy("portfolio"), "title", locale, isFA ? "نتیجه‌ی این آموزش‌ها در آثار واقعی" : "Where this training ends up — real work")}

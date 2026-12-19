@@ -42,6 +42,12 @@ export const RAZIEH_PROFILE = {
     "Razieh Kheiripour's worktable — boteh sketches, a watercolour palette and fabric swatches",
   ),
 
+  /** Photo caption under the portrait, magazine-style. */
+  portraitCaption: L(
+    "از میز کار تا دیوار — آتلیه رزی، تهران",
+    "From the worktable to the wall — Rosie Atelier, Tehran",
+  ),
+
   since: L("از سال ۱۳۸۸", "Studio practice since 2009"),
 
   /** The complete introduction, in order. */
@@ -68,7 +74,15 @@ export const RAZIEH_PROFILE = {
     ),
   ] as Localized[],
 
+  /** One line pulled out of the biography and set as a display quote. */
+  pullQuote: L(
+    "نقش‌مایه وقتی زنده است که بی‌درز تکرار شود؛ از اسکچ روی کاغذ تا دیوار.",
+    "A motif lives only when it repeats without a seam — from the sketch on paper to the wall.",
+  ),
+
   /** Small chips under the role line. */
+  expertiseLabel: L("حوزه‌های تخصص", "Fields of expertise"),
+
   disciplines: [
     L("پترن", "Pattern"),
     L("کاغذدیواری", "Wallpaper"),
@@ -82,7 +96,7 @@ export const RAZIEH_PROFILE = {
     { value: L("+۱۵", "15+"), label: L("سال تجربه‌ی طراحی", "Years of design practice") },
     { value: L("+۲۰۰", "200+"), label: L("پترن و طرح خلق‌شده", "Patterns and surface designs") },
     { value: L("۱۲", "12"), label: L("نمایشگاه داخلی و بین‌المللی", "National & international exhibitions") },
-    { value: L("+۱٫۲k", "1.2k+"), label: L("دانشجو و همراه آکادمی", "Students and academy members") },
+    { value: L("۱۲۰۰+", "1,200+"), label: L("دانشجو و همراه آکادمی", "Students and academy members") },
   ] as ProfileStat[],
 
   timelineTitle: L("مسیر حرفه‌ای", "Professional path"),
@@ -133,7 +147,7 @@ export const RAZIEH_PROFILE = {
   monogram: "R.K",
 
   ctaWorks: L("آثار و پروژه‌های اجراشده", "Works & realised projects"),
-  ctaPersonal: L("پورتفولیوی شخصی راضیه", "Razieh's personal portfolio"),
+  ctaStart: L("شروع همکاری و سفارش", "Start a project"),
 
   collaboration: {
     title: L("همکاری، سفارش سازمانی یا کارگاه", "Collaboration, commissions or workshops"),
@@ -148,10 +162,10 @@ export const RAZIEH_PROFILE = {
     ] as { label: Localized; path: string }[],
   },
 
-  /** Where the introduction goes on to. */
+  /** Where the introduction goes on to — the works gallery on this same page. */
   personalPortfolio: {
     label: L("پورتفولیوی شخصی", "Personal portfolio"),
-    href: "/portfolio",
+    href: "#works",
     note: L(
       "آثار، فلسفه‌ی طراحی و مسیر حرفه‌ای راضیه در همین صفحه‌ی پورتفولیو روایت شده است.",
       "Razieh's works, design philosophy and professional path are told on this portfolio page.",

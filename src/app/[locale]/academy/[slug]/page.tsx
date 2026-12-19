@@ -13,6 +13,7 @@ import { Testimonials } from "@/components/academy/Testimonials";
 import { StickyCta } from "@/components/ui/StickyCta";
 import { EnrollForm } from "@/components/academy/EnrollForm";
 import { SiteBanner } from "@/components/site/SiteBanner";
+import { PagePopups } from "@/components/site/PagePopups";
 import { activeBanners } from "@/lib/banners";
 import { PortfolioCard } from "@/components/cards/PortfolioCard";
 import { isPublishedPortfolio } from "@/lib/artist/portfolio";
@@ -312,6 +313,8 @@ export default async function EducationDetail({ params }: Props) {
         </div>
       </section>
 
+      <PagePopups banners={site.banners ?? []} locale={locale} section="hero" />
+
       {/* Main content + sidebar */}
       <section data-plate className="section-plate container-x my-8 px-5 py-12 sm:px-8 md:px-10">
         <div className="grid gap-12 lg:grid-cols-12">
@@ -323,6 +326,8 @@ export default async function EducationDetail({ params }: Props) {
             <Reveal className="prose-ra mt-10" delay={80}>
               {paragraphs.map((p, i) => <p key={i}>{p}</p>)}
             </Reveal>
+
+            <PagePopups banners={site.banners ?? []} locale={locale} section="curriculum" />
           </div>
 
           {/* Sticky sidebar */}
@@ -359,6 +364,8 @@ export default async function EducationDetail({ params }: Props) {
                   compact
                 />
               </div>
+
+              <PagePopups banners={site.banners ?? []} locale={locale} section="enroll" />
 
               {stats?.capacity ? (
                 <p className="text-caption text-foreground-secondary tabular">

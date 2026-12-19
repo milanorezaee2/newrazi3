@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SignupShell } from "@/components/profile/SignupShell";
 import { SiteBanner } from "@/components/site/SiteBanner";
+import { PagePopups } from "@/components/site/PagePopups";
 import { activeBanners } from "@/lib/banners";
 import { getSite } from "@/lib/data/queries";
 import { dictionaries } from "@/lib/i18n/dictionary";
@@ -27,6 +28,7 @@ export default async function SignupPage({ params }: { params: Promise<{ locale:
       {banners.filter((banner) => (banner.layout ?? "bar") !== "modal").map((banner) => (
         <SiteBanner key={banner.id} banner={banner} locale={locale} surface={banner.layout === "card" ? "card" : "bar"} />
       ))}
+      <PagePopups banners={site.banners ?? []} locale={locale} section="any" />
       <SignupShell
         locale={locale}
         image={image}
