@@ -620,9 +620,10 @@ export function popupTemplate(banner: Banner): BannerTemplate {
 
 /** CTA destination for a banner, falling back to the sign-up page. */
 export function bannerCtaHref(banner: Banner): string {
-  const explicit = banner.cta?.href?.trim() || banner.href?.trim();
-  if (explicit) return explicit;
-  return banner.cta?.kind === "signup" ? "/signup" : "";
+  /* A «ثبت‌نام» button always means the sign-up page: a stale record-level
+     `href` (left over from another CTA kind) must never hijack it. */
+  if (banner.cta?.kind === "signup") return banner.cta.href?.trim() || "/signup";
+  return banner.cta?.href?.trim() || banner.href?.trim() || "";
 }
 
 /**

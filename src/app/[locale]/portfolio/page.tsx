@@ -169,6 +169,7 @@ export default async function PortfolioPage({
               <PagePopups banners={banners} locale={locale} section="works" />
 
               {showTrust && <TrustBar works={items} locale={locale} />}
+              {showTrust && <PagePopups banners={banners} locale={locale} section="trust" />}
 
               <section data-plate className="section-plate container-x px-5 pb-20 pt-10 sm:px-8 md:px-10">
                 <Suspense>
