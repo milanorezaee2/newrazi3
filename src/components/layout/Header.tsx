@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, LayoutDashboard, Menu, User, X } from "lucide-react";
+import { ChevronDown, Menu, User, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useAuth, useLocale } from "@/components/providers/AppProviders";
 import { SignOutButton } from "@/components/profile/SignOutButton";
@@ -227,19 +227,7 @@ export function Header() {
                       <p className="truncate text-sm font-medium">{user.name}</p>
                       <p className="truncate text-caption text-foreground-secondary" dir="ltr">{user.email}</p>
                     </div>
-                    {user.role === "admin" && (
-                      <nav className="py-1.5">
-                        <a
-                          href={`/admin/${locale}`}
-                          role="menuitem"
-                          onClick={() => setAccountMenu(false)}
-                          className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm text-foreground-secondary transition hover:bg-background-secondary hover:text-foreground"
-                        >
-                          <LayoutDashboard className="h-4 w-4" />
-                          {fa ? "پنل مدیریت" : "Admin panel"}
-                        </a>
-                      </nav>
-                    )}
+                    {/* The panel is intentionally not linked from the public UI; reach it by URL only. */}
                     <div className="border-t border-border pt-1.5">
                       <SignOutButton variant="menu" label={fa ? "خروج از حساب" : "Sign out"} />
                     </div>
@@ -332,13 +320,6 @@ function MobileMenu({ open, onClose, links }: {
               </div>
               <SignOutButton size="sm" />
             </div>
-          )}
-
-          {user?.role === "admin" && (
-            <a href={`/admin/${locale}`} className="mt-4 flex h-12 items-center justify-center gap-2 rounded-md bg-foreground text-background font-semibold">
-              <LayoutDashboard className="h-4 w-4" />
-              {fa ? "پنل مدیریت" : "Admin panel"}
-            </a>
           )}
 
         </div>
