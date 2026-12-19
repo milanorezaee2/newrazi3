@@ -63,6 +63,12 @@ export function PortfolioHeroVideo({
           controls={started && !failed}
           playsInline
           preload="metadata"
+          /*
+           * Browser extensions tag media elements (e.g. `jm_neat`) before React
+           * hydrates; without this, React 19 reports a permanent hydration
+           * mismatch against attributes the app never rendered.
+           */
+          suppressHydrationWarning
           aria-label={
             fa ? "ویدئوی پیش‌نمایش آتلیه رزی" : "Rosie Atelier preview video"
           }
