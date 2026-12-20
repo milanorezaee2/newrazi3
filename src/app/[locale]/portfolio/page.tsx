@@ -1,5 +1,7 @@
 import { isStudioPortfolio, isPublishedPortfolio } from "@/lib/artist/portfolio";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { Fragment, Suspense } from "react";
 import { PortfolioHero } from "@/components/portfolio/PortfolioHero";
 import { SiteBanner } from "@/components/site/SiteBanner";
@@ -8,7 +10,6 @@ import { activeBanners } from "@/lib/banners";
 import { PortfolioGrid } from "@/components/portfolio/PortfolioGrid";
 import { TrustBar } from "@/components/portfolio/TrustBar";
 import { PortfolioCollaboration, PortfolioIntro } from "@/components/portfolio/PortfolioIntro";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { EducationCard } from "@/components/cards/EducationCard";
 import { publicEducationItems } from "@/lib/academy/publication";
@@ -196,39 +197,61 @@ export default async function PortfolioPage({
         if (id === "academy") {
           if (!academyItems.length) return null;
           return (
-            <section key="academy" data-plate className="relative isolate overflow-hidden border-y border-border bg-background-secondary">
-              {/* A quiet editorial frame: fine rules and a soft radial wash, no new copy. */}
-              <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 end-0 w-1/2 bg-[radial-gradient(ellipse_at_top_right,rgba(15,109,97,0.08),transparent_68%)]" />
-              <div className="container-x relative section-y">
+            <Fragment key="academy">
+              {/* Academy follows the works section's flat editorial masthead and quiet card plate. */}
+              <section id="academy" data-plate className="container-x relative scroll-mt-[calc(var(--header-h)+1rem)] px-5 pb-12 pt-16 sm:px-8 md:px-10">
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute top-[5.5rem] start-[-1rem] hidden select-none text-[10rem] leading-none text-transparent lg:block"
+                  style={{ fontFamily: "var(--font-serif)", WebkitTextStroke: "1.5px rgba(15,109,97,0.20)" }}
+                >
+                  {locale === "fa" ? "۰۵" : "05"}
+                </span>
+
                 <PagePopups banners={banners} locale={locale} section="academy" />
-                <div className="relative border-t border-border pt-7 sm:pt-9">
-                  <span aria-hidden="true" className="pointer-events-none absolute end-0 top-0 h-px w-24 bg-accent/70" />
-                  <SectionHeader
-                    eyebrow={localizedCopy(copy("academy"), "eyebrow", locale, locale === "fa" ? "آکادمی آتلیه رزی" : "Rosie Atelier Academy")}
-                    title={localizedCopy(copy("academy"), "title", locale, locale === "fa" ? "این تکنیک‌ها را در آکادمی یاد بگیرید" : "Learn these techniques at the academy")}
-                    description={localizedCopy(
-                      copy("academy"),
-                      "description",
-                      locale,
-                      locale === "fa"
-                        ? "همان روش‌هایی که پشت این آثار است — از طراحی موتیف و تکرار بی‌درز تا رنگ و مقیاس برای کاغذدیواری و پارچه — در قالب دوره، کارگاه و رویداد زنده."
-                        : "The same methods behind these works — motif design, seamless repeats, colour and scale for wallpaper and textile — as courses, workshops and live events.",
-                    )}
-                    href={`${href(locale, "/academy")}?from=portfolio`}
-                    hrefLabel={locale === "fa" ? "همه دوره‌های آکادمی" : "All academy courses"}
-                    size="lg"
-                    className="lg:gap-14"
-                  />
+                <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
+                  <p className="flex items-center gap-3 text-label text-accent">
+                    <span className="inline-block h-px w-6 bg-accent/60" />
+                    {localizedCopy(copy("academy"), "eyebrow", locale, locale === "fa" ? "آکادمی آتلیه رزی" : "Rosie Atelier Academy")}
+                  </p>
+                  <p className="hidden text-label text-muted sm:block" dir={locale === "fa" ? "ltr" : "rtl"}>
+                    {localizedCopy(copy("academy"), "eyebrow", locale === "fa" ? "en" : "fa", locale === "fa" ? "Rosie Atelier Academy" : "آکادمی آتلیه رزی")}
+                  </p>
                 </div>
-                <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+
+                <div className="relative z-10 mt-9 grid gap-7 lg:grid-cols-12 lg:gap-12">
+                  <h2 className="font-display text-balance text-[clamp(2rem,4.6vw,4.25rem)] leading-[1.15] lg:col-span-7">
+                    {localizedCopy(copy("academy"), "title", locale, locale === "fa" ? "این تکنیک‌ها را در آکادمی یاد بگیرید" : "Learn these techniques at the academy")}
+                  </h2>
+                  <div className="max-w-2xl text-body-lg leading-relaxed text-foreground-secondary lg:col-span-5 lg:max-w-none lg:self-end lg:border-s lg:border-border lg:ps-8">
+                    <p>
+                      {localizedCopy(
+                        copy("academy"),
+                        "description",
+                        locale,
+                        locale === "fa"
+                          ? "همان روش‌هایی که پشت این آثار است — از طراحی موتیف و تکرار بی‌درز تا رنگ و مقیاس برای کاغذدیواری و پارچه — در قالب دوره، کارگاه و رویداد زنده."
+                          : "The same methods behind these works — motif design, seamless repeats, colour and scale for wallpaper and textile — as courses, workshops and live events.",
+                      )}
+                    </p>
+                    <Link href={`${href(locale, "/academy")}?from=portfolio`} className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors hover:text-accent">
+                      {locale === "fa" ? "همه دوره‌های آکادمی" : "All academy courses"}
+                      <ArrowUpRight className="h-4 w-4 rtl-flip" />
+                    </Link>
+                  </div>
+                </div>
+              </section>
+
+              <section data-plate className="section-plate container-x px-5 pb-20 pt-10 sm:px-8 md:px-10">
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
                   {academyItems.map((item, index) => (
                     <Reveal key={item.id} delay={index * 70}>
-                      <EducationCard item={item} variant={index === 0 ? "large" : "default"} />
+                      <EducationCard item={item} />
                     </Reveal>
                   ))}
                 </div>
-              </div>
-            </section>
+              </section>
+            </Fragment>
           );
         }
 
