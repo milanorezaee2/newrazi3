@@ -2,12 +2,15 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
+  ArrowDown,
+  ArrowUpRight,
   ChevronDown,
   ChevronUp,
   Film,
   Image as ImageIcon,
   Loader2,
   Plus,
+  RotateCcw,
   Search,
   Trash2,
   X,
@@ -16,8 +19,13 @@ import { Button } from "@/components/ui/Button";
 import { Field, Input, Select } from "@/components/ui/Input";
 import { MediaUploadControl } from "@/components/admin/MediaUploadControl";
 import { HeroFilmEditor, FilmSourceBadge, type FilmDraft } from "@/components/admin/HeroFilmEditor";
-import { HERO_TEXT_EFFECTS } from "@/lib/page-settings";
+import { HERO_TEXT_EFFECTS, heroTextEffect } from "@/lib/page-settings";
+import { AdminAcademyHeroPreview } from "@/components/admin/AdminAcademyHeroPreview";
+import { PortfolioHeroVideo } from "@/components/portfolio/PortfolioHeroVideo";
+import { CinematicBackdrop } from "@/components/ui/CinematicBackdrop";
+import { useLocale } from "@/components/providers/AppProviders";
 import type { PageHeroFilm, PageHeroSettings, PageHeroSlide, ResolvedHeroFilm } from "@/lib/page-settings";
+import type { PortfolioHeroSettings } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const INTERVAL_OPTIONS = [
@@ -156,6 +164,7 @@ export function PageHeroManager({
   onChange,
   page,
   liveFilm,
+  portfolioSettings,
   filmOptions,
 }: {
   hero: PageHeroSettings;
@@ -163,9 +172,12 @@ export function PageHeroManager({
   page: "portfolio" | "academy";
   /** The clip this hero actually plays when nothing is chosen. */
   liveFilm?: ResolvedHeroFilm;
+  /** Typography and film framing already configured in the portfolio style tab. */
+  portfolioSettings?: PortfolioHeroSettings;
   /** Other films already in the page's library, offered as one-click presets. */
   filmOptions?: { id: string; title: string; src: string; poster?: string }[];
 }) {
+  const { locale, dir } = useLocale();
   const [picking, setPicking] = useState<number | null>(null);
   const [preview, setPreview] = useState(0);
   const [advanced, setAdvanced] = useState(true);
@@ -177,8 +189,15 @@ export function PageHeroManager({
   };
 
   const removeSlide = (index: number) => {
-    patch({ slides: hero.slides.filter((_, i) => i !== index) });
-    setPreview(0);
+    if (page === "portfolio" && !window.confirm(`فریم ${index + 1} حذف شود؟ این کار از CMS ذخیره‌شده پس از زدن «ذخیره تغییرات» اعمال می‌شود.`)) return;
+    const nextSlides = hero.slides.filter((_, i) => i !== index);
+    patch({ slides: nextSlides });
+    setPreview((current) => {
+      if (!nextSlides.length) return 0;
+      if (current > index) return current - 1;
+      if (current === index) return Math.min(index, nextSlides.length - 1);
+      return current;
+    });
   };
 
   const moveSlide = (index: number, direction: -1 | 1) => {
@@ -187,19 +206,63 @@ export function PageHeroManager({
     const next = [...hero.slides];
     [next[index], next[target]] = [next[target], next[index]];
     patch({ slides: next });
+    setPreview((current) => current === index ? target : current === target ? index : current);
   };
 
   const addSlide = (src = "") => {
+    const nextIndex = hero.slides.length;
     patch({
       slides: [
         ...hero.slides,
-        { id: `slide-${Date.now().toString(36)}`, src, captionFa: "", captionEn: "" },
+        { id: `slide-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`, src, captionFa: "", captionEn: "" },
       ],
     });
+    setPreview(nextIndex);
   };
 
   const active = hero.slides[Math.min(preview, Math.max(0, hero.slides.length - 1))];
   const scrimAlpha = (Math.min(90, Math.max(0, hero.scrim)) / 100).toFixed(2);
+  const textEffect = heroTextEffect(hero.textEffect);
+  const academyFilmSrc = hero.film?.src || liveFilm?.src || "/videos/academy/preview.mp4";
+  const academyFilmPoster = hero.film?.poster || liveFilm?.poster || active?.src || "";
+  const portfolioFilmSrc = hero.film?.src || liveFilm?.src || "/videos/academy/preview.mp4";
+  const portfolioFilmPoster = hero.film?.poster || liveFilm?.poster || active?.src || "/images/portfolios/pf-process.jpg";
+  const portfolioEyebrow = (locale === "fa" ? hero.eyebrowFa : hero.eyebrowEn) || (locale === "fa" ? portfolioSettings?.eyebrowFa : portfolioSettings?.eyebrowEn) || "";
+  const portfolioTitleLine1 = (locale === "fa" ? hero.titleFa : hero.titleEn) || (locale === "fa" ? portfolioSettings?.titleLine1Fa : portfolioSettings?.titleLine1En) || "";
+  const portfolioTitleLine2 = (locale === "fa" ? hero.titleLine2Fa : hero.titleLine2En) || (locale === "fa" ? portfolioSettings?.titleLine2Fa : portfolioSettings?.titleLine2En) || "";
+  const portfolioSubtitle = (locale === "fa" ? hero.subtitleFa : hero.subtitleEn) || (locale === "fa" ? portfolioSettings?.descFa : portfolioSettings?.descEn) || "";
+  const portfolioSlides = hero.slides.filter((slide) => slide.src).map((slide) => ({
+    src: slide.src,
+    caption: (locale === "fa" ? slide.captionFa : slide.captionEn) || slide.captionFa || slide.captionEn,
+  }));
+  const portfolioSlideIndexes = hero.slides.flatMap((slide, index) => slide.src ? [index] : []);
+  const selectedPortfolioSlideIndex = portfolioSlideIndexes.findIndex((index) => index >= preview);
+  const portfolioPreviewFrameIndex = selectedPortfolioSlideIndex < 0
+    ? Math.max(0, portfolioSlideIndexes.length - 1)
+    : selectedPortfolioSlideIndex;
+  const portfolioTextField = (
+    label: string,
+    value: string | undefined,
+    onValue: (next: string) => void,
+    placeholder: string,
+  ) => (
+    <Field label={label}>
+      <div className="flex min-w-0 items-center gap-1.5">
+        <Input value={value ?? ""} onChange={(event) => onValue(event.target.value)} placeholder={placeholder} />
+        <button
+          type="button"
+          onClick={() => onValue("")}
+          disabled={!value}
+          aria-label={`پاک‌کردن ${label} و بازگشت به پیش‌فرض`}
+          title="حذف متن سفارشی و بازگشت به پیش‌فرض"
+          className="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-border px-2 text-[10px] text-muted transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-35"
+        >
+          <RotateCcw className="h-3 w-3" />
+          پاک‌کردن
+        </button>
+      </div>
+    </Field>
+  );
 
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -210,7 +273,7 @@ export function PageHeroManager({
             <div>
               <h3 className="text-sm font-semibold text-foreground">توالی سینمایی هیرو</h3>
               <p className="mt-1 text-xs text-muted">
-                {hero.slides.length} فریم — با کراس‌فید و حرکت آهسته نمایش داده می‌شوند. اگر خالی باشد، تصویر ثابت قبلی استفاده می‌شود.
+                {hero.slides.length.toLocaleString("fa-IR")} فریم — با کراس‌فید و حرکت آهسته نمایش داده می‌شوند. اگر خالی باشد، تصویر ثابت پیش‌فرض صفحه می‌ماند؛ حذف فریم، فایل اصلی کتابخانه را پاک نمی‌کند.
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -224,9 +287,15 @@ export function PageHeroManager({
           </div>
 
           {hero.slides.length === 0 ? (
-            <p className="mt-4 rounded-lg border border-dashed border-border py-8 text-center text-xs text-muted">
-              هیچ فریمی ثبت نشده — هیرو با تصویر ثابت پیش‌فرض نمایش داده می‌شود.
-            </p>
+            <div className="mt-4 rounded-xl border border-dashed border-border bg-[#fbfcfd] px-4 py-7 text-center">
+              <span className="mx-auto grid h-10 w-10 place-items-center rounded-full bg-white text-accent shadow-sm"><ImageIcon className="h-5 w-5" /></span>
+              <p className="mt-3 text-sm font-medium text-foreground">توالی تصویر هنوز ساخته نشده</p>
+              <p className="mx-auto mt-1 max-w-sm text-[11px] leading-5 text-muted">یک تصویر از کتابخانه انتخاب یا آپلود کنید، یا ابتدا یک فریم خالی بسازید و بعد تصویرش را تعیین کنید. تا آن زمان تصویر پیش‌فرض صفحه نمایش داده می‌شود.</p>
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                <Button variant="outline" onClick={() => setPicking(-1)} className="flex items-center gap-1.5"><ImageIcon className="h-3.5 w-3.5" />افزودن تصویر</Button>
+                <Button onClick={() => addSlide()} className="flex items-center gap-1.5"><Plus className="h-3.5 w-3.5" />ساخت فریم خالی</Button>
+              </div>
+            </div>
           ) : (
             <ul className="mt-4 space-y-2">
               {hero.slides.map((slide, index) => (
@@ -241,7 +310,9 @@ export function PageHeroManager({
                     type="button"
                     onClick={() => setPreview(index)}
                     className="relative h-14 w-20 shrink-0 overflow-hidden rounded-md bg-background-secondary"
-                    aria-label={`پیش‌نمایش فریم ${index + 1}`}
+                    aria-label={`نمایش فریم ${index + 1} در پیش‌نمایش`}
+                    aria-pressed={index === preview}
+                    title={`نمایش فریم ${index + 1} در پیش‌نمایش زنده`}
                   >
                     {slide.src ? (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -256,9 +327,12 @@ export function PageHeroManager({
 
                   <div className="min-w-0 flex-1">
                     {/* آدرس دستی حذف شد؛ تصویر فریم فقط از دکمهٔ «انتخاب» می‌آید. */}
-                    <p className="truncate text-[11px] text-foreground-secondary" dir="ltr">
-                      {slide.src || "بدون تصویر"}
-                    </p>
+                    <div className="flex min-w-0 items-center gap-2">
+                      <p className="truncate text-[11px] text-foreground-secondary" dir="ltr">
+                        {slide.src || "تصویری برای این فریم انتخاب نشده"}
+                      </p>
+                      {index === preview && <span className="shrink-0 rounded-full bg-accent-soft px-2 py-0.5 text-[9px] font-medium text-accent">در پیش‌نمایش</span>}
+                    </div>
                     {page === "academy" && (
                       <div className="mt-1.5">
                         <Input
@@ -275,9 +349,10 @@ export function PageHeroManager({
                     <button
                       type="button"
                       onClick={() => setPicking(index)}
+                      title={slide.src ? "جایگزینی تصویر این فریم" : "انتخاب تصویر برای این فریم"}
                       className="rounded-md border border-border px-2 py-1 text-[11px] text-muted hover:border-accent hover:text-accent"
                     >
-                      انتخاب
+                      {slide.src ? "جایگزینی تصویر" : "انتخاب تصویر"}
                     </button>
                     <button
                       type="button"
@@ -301,7 +376,8 @@ export function PageHeroManager({
                       type="button"
                       onClick={() => removeSlide(index)}
                       className="rounded-md border border-red-200 p-1 text-red-600 hover:bg-red-50"
-                      aria-label="حذف"
+                      aria-label={`حذف فریم ${index + 1}`}
+                      title="حذف این فریم از توالی"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -434,28 +510,53 @@ export function PageHeroManager({
             <ChevronDown className={cn("h-4 w-4 text-muted transition-transform", advanced && "rotate-180")} />
           </button>
           {advanced && (
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <Field label="برچسب بالا">
-                <Input value={hero.eyebrowFa ?? ""} onChange={(event) => patch({ eyebrowFa: event.target.value })} placeholder="مقدار پیش‌فرض" />
-              </Field>
-              <Field label="تیتر — خط اول">
-                <Input value={hero.titleFa ?? ""} onChange={(event) => patch({ titleFa: event.target.value })} placeholder="مقدار پیش‌فرض" />
-              </Field>
-              {page === "portfolio" && (
-                <>
-                  <Field label="تیتر — خط دوم طلایی">
-                    <Input value={hero.titleLine2Fa ?? ""} onChange={(event) => patch({ titleLine2Fa: event.target.value })} placeholder="خط دوم پیش‌فرض صفحهٔ زنده" />
+            <>
+            {page === "portfolio" ? (
+              <div className="mt-4 space-y-3">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {portfolioTextField("برچسب بالا", hero.eyebrowFa, (value) => patch({ eyebrowFa: value }), portfolioSettings?.eyebrowFa || "روایت یک نگاه، از نقش تا فضا")}
+                  {portfolioTextField("تیتر — خط اول", hero.titleFa, (value) => patch({ titleFa: value }), portfolioSettings?.titleLine1Fa || "از یک نقش،")}
+                  <Field label="تیتر — خط دوم سبزآبی">
+                    <div className="flex min-w-0 items-center gap-1.5">
+                      <Input value={hero.titleLine2Fa ?? ""} onChange={(event) => patch({ titleLine2Fa: event.target.value })} placeholder={portfolioSettings?.titleLine2Fa || "به یک جهان."} />
+                      <button type="button" onClick={() => patch({ titleLine2Fa: "" })} disabled={!hero.titleLine2Fa} aria-label="پاک‌کردن خط دوم و بازگشت به پیش‌فرض" title="حذف متن سفارشی و بازگشت به پیش‌فرض" className="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-border px-2 text-[10px] text-muted transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-35">
+                        <RotateCcw className="h-3 w-3" />پاک‌کردن
+                      </button>
+                    </div>
                   </Field>
-                </>
-              )}
-              <Field label="زیرتیتر">
-                <Input value={hero.subtitleFa ?? ""} onChange={(event) => patch({ subtitleFa: event.target.value })} placeholder="مقدار پیش‌فرض" />
-              </Field>
-              <p className="text-[10.5px] leading-relaxed text-muted sm:col-span-2">
-                فیلد خالی = همان متن فعلی سایت. این ویرایشگر روی متن هیروی صفحه اثر می‌گذارد و
-                جای تنظیمات ظاهر (کارت مدرس و کادر فیلم) در تب «ظاهر و مدرس» است.
-              </p>
+                  {portfolioTextField("زیرتیتر", hero.subtitleFa, (value) => patch({ subtitleFa: value }), portfolioSettings?.descFa || "توضیح کوتاه هیرو")}
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#f7f8fa] px-3 py-2">
+                  <p className="text-[10.5px] leading-relaxed text-muted">فیلد خالی یعنی استفاده از متن پیش‌فرض فعلی. پاک‌کردن، محتوای اصلی را حذف نمی‌کند؛ فقط بازنویسی سفارشی را برمی‌گرداند.</p>
+                  <button type="button" onClick={() => patch({ eyebrowFa: "", titleFa: "", titleLine2Fa: "", subtitleFa: "" })} className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-medium text-accent hover:bg-white">
+                    <RotateCcw className="h-3 w-3" />بازنشانی همهٔ متن‌ها
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <Field label="برچسب بالا">
+                  <Input value={hero.eyebrowFa ?? ""} onChange={(event) => patch({ eyebrowFa: event.target.value })} placeholder="مقدار پیش‌فرض" />
+                </Field>
+                <Field label="تیتر — خط اول">
+                  <Input value={hero.titleFa ?? ""} onChange={(event) => patch({ titleFa: event.target.value })} placeholder="مقدار پیش‌فرض" />
+                </Field>
+                <Field label="تیتر — خط دوم برجسته">
+                  <div className="flex min-w-0 items-center gap-1.5">
+                    <Input value={hero.titleLine2Fa ?? ""} onChange={(event) => patch({ titleLine2Fa: event.target.value })} placeholder="یاد بگیر، بساز، بفروش." />
+                    <button type="button" onClick={() => patch({ titleLine2Fa: "" })} disabled={!hero.titleLine2Fa} aria-label="بازگشت خط دوم تیتر به متن پیش‌فرض" className="inline-flex h-9 shrink-0 items-center rounded-lg border border-border px-2 text-[10px] text-muted hover:border-accent hover:text-accent disabled:opacity-35"><RotateCcw className="h-3 w-3" /></button>
+                  </div>
+                </Field>
+                <Field label="زیرتیتر">
+                  <Input value={hero.subtitleFa ?? ""} onChange={(event) => patch({ subtitleFa: event.target.value })} placeholder="مقدار پیش‌فرض" />
+                </Field>
+                <p className="text-[10.5px] leading-relaxed text-muted sm:col-span-2">
+                  فیلد خالی = همان متن فعلی سایت. ویرایشگر روی متن هیروی صفحه اثر می‌گذارد.
+                </p>
+              </div>
+            )}
 
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {/* نمایش متن — six entrances, one choice. */}
               <div className="rounded-lg border border-border bg-[#fbfcfd] p-3 sm:col-span-2">
                 <p className="mb-2 text-[12px] font-medium text-foreground">افکت نمایش متن هیرو</p>
@@ -505,10 +606,15 @@ export function PageHeroManager({
                   patch(which === "primary" ? { primaryCta: value } : { secondaryCta: value });
                 return (
                   <div key={which} className="grid gap-3 rounded-lg border border-border bg-[#fbfcfd] p-3 sm:col-span-2 sm:grid-cols-3">
-                    <p className="text-[11px] font-semibold text-foreground sm:col-span-3">
-                      {which === "primary" ? "دکمهٔ اصلی" : "دکمهٔ دوم"}
-                      <span className="ms-1 font-normal text-muted">— خالی = متن و مقصد پیش‌فرض</span>
-                    </p>
+                    <div className="flex items-center justify-between gap-2 sm:col-span-3">
+                      <p className="text-[11px] font-semibold text-foreground">
+                        {which === "primary" ? "دکمهٔ اصلی" : "دکمهٔ دوم"}
+                        <span className="ms-1 font-normal text-muted">— خالی = متن و مقصد پیش‌فرض</span>
+                      </p>
+                      <button type="button" onClick={() => setCta({ ...cta, labelFa: "", href: "" })} disabled={!cta?.labelFa && !cta?.href} className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-[10px] text-muted hover:bg-white hover:text-accent disabled:opacity-35">
+                        <RotateCcw className="h-3 w-3" />بازنشانی
+                      </button>
+                    </div>
                     <Field label="نام دکمه">
                       <Input
                         value={cta?.labelFa ?? ""}
@@ -532,7 +638,8 @@ export function PageHeroManager({
                   </div>
                 );
               })}
-            </div>
+              </div>
+            </>
           )}
         </div>
       </div>
@@ -540,40 +647,118 @@ export function PageHeroManager({
       {/* Live preview */}
       <div className="lg:sticky lg:top-4 lg:self-start">
         <div className="overflow-hidden rounded-xl border border-border bg-[#0d1512]">
-          <div className="relative aspect-[4/5] sm:aspect-[16/10] lg:aspect-[4/5]">
-            {active?.src ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={active.src} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: `${hero.focusX}% ${hero.focusY}%` }} />
-            ) : (
-              <div className="absolute inset-0 grid place-items-center text-xs text-white/40">بدون فریم</div>
-            )}
-            {liveFilm?.src && (
-              <span className="absolute inset-x-2 top-2 flex items-center gap-1.5 rounded-md bg-black/55 px-2 py-1 text-[9px] text-white/70 backdrop-blur-sm">
-                <Film className="h-2.5 w-2.5 text-[#e4cba4]" />
-                کادر فیلم: <span className="truncate font-mono" dir="ltr">{liveFilm.src}</span>
-              </span>
-            )}
-            <div className="absolute inset-0" style={{ backgroundColor: `rgba(13,21,18,${scrimAlpha})` }} />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0d1512] via-transparent to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-              <p className="text-[9px] tracking-[0.2em] text-[#e4cba4]" dir="ltr">
-                {page === "portfolio" ? "PORTFOLIO" : "ACADEMY"}
-              </p>
-              <p className="mt-1 text-sm font-semibold">
-                {hero.titleFa || (page === "portfolio" ? "تیتر هیرو" : "آکادمی آتلیه رزی")}
-              </p>
-              <p className="mt-1 text-[10px] text-white/60">
-                {hero.subtitleFa || "متن توضیح هیرو"}
-              </p>
-              <div className="mt-3 flex gap-1">
-                {hero.slides.map((slide, index) => (
-                  <span
-                    key={slide.id}
-                    className={cn("h-px", index === preview ? "w-8 bg-[#e4cba4]" : "w-4 bg-white/30")}
+          <div className="relative aspect-[4/5] overflow-hidden sm:aspect-[16/10]">
+            {page === "portfolio" ? (
+              <>
+                <CinematicBackdrop
+                  slides={portfolioSlides.length ? portfolioSlides : [{ src: "/images/hero/hero-back.webp" }]}
+                  selectedIndex={portfolioPreviewFrameIndex}
+                  onSelect={(frameIndex) => {
+                    const slideIndex = portfolioSlideIndexes[frameIndex];
+                    if (slideIndex !== undefined) setPreview(slideIndex);
+                  }}
+                  interval={hero.intervalMs}
+                  scrim="light"
+                  tint={hero.scrim}
+                  focusX={hero.focusX}
+                  focusY={hero.focusY}
+                />
+                {hero.glow !== false && (
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-y-0 start-0 z-[1] w-[70%] bg-[radial-gradient(60%_55%_at_25%_45%,rgba(143,208,196,0.16)_0%,rgba(13,21,18,0)_70%)]"
                   />
-                ))}
-              </div>
-            </div>
+                )}
+                <div className="pointer-events-none relative z-10 grid h-full grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] items-center gap-2 p-3 text-white sm:gap-3 sm:p-4" dir={dir}>
+                  <div className={cn("min-w-0", textEffect.wrapper)}>
+                    <div className="flex items-center gap-2">
+                      <span className="h-px w-5 shrink-0 bg-[#8fd0c4]/70" aria-hidden />
+                      <p className="text-[7px] font-semibold uppercase tracking-[0.12em] text-[#8fd0c4] sm:text-[8px]">
+                        {portfolioEyebrow}
+                      </p>
+                    </div>
+                    <h1 className="mt-2 font-display text-[clamp(13px,2.6vw,21px)] leading-[1.2] tracking-tight">
+                      <span className={cn("block", textEffect.line(0).className)} style={textEffect.line(0).style}>{portfolioTitleLine1}</span>
+                      {portfolioTitleLine2 && (
+                        <span className={cn("mt-0.5 block text-[#8fd0c4]", textEffect.line(1).className)} style={textEffect.line(1).style}>
+                          {portfolioTitleLine2}
+                        </span>
+                      )}
+                    </h1>
+                    <p className={cn("mt-2 line-clamp-3 text-[7px] leading-[1.6] text-white/70 sm:text-[8px]", textEffect.line(2).className)} style={textEffect.line(2).style}>
+                      {portfolioSubtitle}
+                    </p>
+                    <div className="mt-2 flex flex-wrap items-center gap-1.5 sm:mt-3">
+                      <span className="inline-flex min-h-6 items-center justify-center gap-1 rounded-full bg-[#0f6d61] px-2 text-[7px] font-semibold text-white shadow-sm">
+                        {((locale === "fa" ? hero.primaryCta?.labelFa : hero.primaryCta?.labelEn) || (locale === "fa" ? "کشف آثار و پروژه‌ها" : "Explore the work"))}
+                        <ArrowUpRight className="h-2.5 w-2.5 rtl-flip" aria-hidden />
+                      </span>
+                      <span className="inline-flex min-h-6 items-center justify-center gap-1 rounded-full border border-white/25 px-2 text-[7px] text-white/85">
+                        {((locale === "fa" ? hero.secondaryCta?.labelFa : hero.secondaryCta?.labelEn) || (locale === "fa" ? "آشنایی با مدرس" : "Meet the instructor"))}
+                        <ArrowDown className="h-2.5 w-2.5" aria-hidden />
+                      </span>
+                    </div>
+                  </div>
+                  <div className="pointer-events-auto mx-auto w-full min-w-0">
+                    <PortfolioHeroVideo
+                      src={portfolioFilmSrc}
+                      poster={portfolioFilmPoster}
+                      locale={locale}
+                      offsetLeft={portfolioSettings?.videoOffsetLeft ?? 0}
+                    />
+                  </div>
+                </div>
+              </>
+            ) : (
+              <>
+                {active?.src ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={active.src} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: `${hero.focusX}% ${hero.focusY}%` }} />
+                ) : (
+                  <div className="absolute inset-0 grid place-items-center text-xs text-white/40">بدون فریم</div>
+                )}
+                <div className="absolute inset-0" style={{ backgroundColor: `rgba(13,21,18,${scrimAlpha})` }} />
+                {hero.glow !== false && (
+                  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(75%_55%_at_80%_0%,rgba(201,162,39,0.16)_0%,transparent_60%)]" />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0d1512]/75 via-transparent to-transparent" />
+                <div className="relative grid h-full grid-cols-[1.05fr_.95fr] items-center gap-2.5 p-3 text-white sm:gap-4 sm:p-5" dir="rtl">
+                  <div className={cn("min-w-0", textEffect.wrapper)}>
+                    <p className="text-[8px] font-semibold text-[#8fd0c4] sm:text-[9px]">
+                      {hero.eyebrowFa || "آکادمی"}
+                    </p>
+                    <h1 className={cn("mt-2 text-balance text-[clamp(14px,2.1vw,22px)] font-bold leading-[1.35]", textEffect.line(0).className)} style={textEffect.line(0).style}>
+                      <><span className="block">{hero.titleFa || "آکادمی آتلیه رزی"}</span><span className="mt-0.5 block text-[#e4cba4]">{hero.titleLine2Fa || "یاد بگیر، بساز، بفروش."}</span></>
+                    </h1>
+                    <p className={cn("mt-2 line-clamp-3 text-[8px] leading-[1.8] text-white/75 sm:text-[9px]", textEffect.line(1).className)} style={textEffect.line(1).style}>
+                      {hero.subtitleFa || "دوره‌های تخصصی طراحی پترن، ورکشاپ‌های زنده و وبینارهای حرفه‌ای — از مبانی تا عرضه بین‌المللی."}
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      <span className="rounded-full bg-[#0f6d61] px-2.5 py-1 text-[8px] font-semibold text-white">
+                        {hero.primaryCta?.labelFa || "شروع یادگیری"}
+                      </span>
+                      <span className="rounded-full border border-white/30 bg-white/[0.04] px-2.5 py-1 text-[8px] text-white/90">
+                        {hero.secondaryCta?.labelFa || "دورهٔ شاخص"}
+                      </span>
+                    </div>
+                  </div>
+                  <AdminAcademyHeroPreview
+                    src={academyFilmSrc}
+                    poster={academyFilmPoster}
+                    className="aspect-[4/3] min-h-0 rounded-lg shadow-none sm:rounded-xl"
+                  />
+                </div>
+                {hero.slides.length > 1 && (
+                  <div className="absolute inset-x-3 bottom-2 z-30 flex items-center gap-1.5" dir="ltr">
+                    {hero.slides.map((slide, index) => (
+                      <button key={slide.id} type="button" onClick={() => setPreview(index)} aria-label={`پیش‌نمایش فریم ${index + 1}`} className="flex h-4 items-center">
+                        <span className={cn("h-px transition-all", index === preview ? "w-7 bg-[#8fd0c4]" : "w-3 bg-white/45")} />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
           </div>
         </div>
         <p className="mt-2 text-center text-[11px] text-muted">
@@ -586,7 +771,10 @@ export function PageHeroManager({
         onClose={() => setPicking(null)}
         onPick={(src) => {
           if (picking === -1) addSlide(src);
-          else if (picking !== null) updateSlide(picking, { src });
+          else if (picking !== null) {
+            updateSlide(picking, { src });
+            setPreview(picking);
+          }
           setPicking(null);
         }}
       />

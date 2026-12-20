@@ -142,6 +142,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
                 <Footer
                   key="footer"
                   contact={site.contact}
+                  settings={site.footerContent}
                   portfolioCategories={footerPortfolioCategories}
                   academyCategories={footerAcademyCategories}
                 />

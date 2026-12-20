@@ -2,6 +2,7 @@ import type { Locale } from "@/lib/i18n/types";
 import type { Testimonial } from "@/lib/types";
 import { localizedCopy, type PageSectionCopy } from "@/lib/page-settings";
 import { Star } from "lucide-react";
+import { EditorialSectionHeading } from "@/components/ui/EditorialSectionHeading";
 
 function label(value: { fa: string; en: string } | undefined, locale: Locale): string {
   if (!value) return "";
@@ -37,20 +38,17 @@ export function Testimonials({
   if (!list.length) return null;
 
   return (
-    <section data-plate className={`section-plate container-x my-8 px-5 py-12 sm:px-8 md:px-10 ${className ?? ""}`}>
-      <p className="text-label flex items-center gap-3 text-accent">
-        <span className="inline-block h-px w-6 bg-accent/60" />
-        {localizedCopy(copy, "eyebrow", locale, fa ? "از زبان هنرجویان" : "In their words")}
-      </p>
-      <h2 className="mt-4 font-display text-h2 text-balance">
-        {localizedCopy(copy, "title", locale, fa ? "نتیجه‌ی واقعی، از زبان کسانی که گذراندند" : "Real outcomes, from the people who took it")}
-      </h2>
-      {localizedCopy(copy, "description", locale, "") && (
-        <p className="mt-3 max-w-2xl text-body-sm text-foreground-secondary">
-          {localizedCopy(copy, "description", locale, "")}
-        </p>
-      )}
-      <div className="mt-8 grid gap-5 md:grid-cols-3">
+    <>
+      <EditorialSectionHeading
+        locale={locale}
+        index={6}
+        eyebrow={localizedCopy(copy, "eyebrow", locale, fa ? "از زبان هنرجویان" : "In their words")}
+        secondaryEyebrow={localizedCopy(copy, "eyebrow", fa ? "en" : "fa", fa ? "In their words" : "از زبان هنرجویان")}
+        title={localizedCopy(copy, "title", locale, fa ? "نتیجه‌ی واقعی، از زبان کسانی که گذراندند" : "Real outcomes, from the people who took it")}
+        description={localizedCopy(copy, "description", locale, "")}
+      />
+      <section data-plate className={`section-plate container-x px-5 pb-20 pt-10 sm:px-8 md:px-10 ${className ?? ""}`}>
+      <div className="grid gap-5 md:grid-cols-3">
         {list.map((item) => (
           <figure key={item.id} className="flex h-full flex-col rounded-xl border border-border bg-surface p-5">
             {typeof item.rating === "number" && item.rating > 0 && (
@@ -73,6 +71,7 @@ export function Testimonials({
           </figure>
         ))}
       </div>
-    </section>
+      </section>
+    </>
   );
 }

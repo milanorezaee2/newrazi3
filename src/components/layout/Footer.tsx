@@ -16,6 +16,7 @@ import {
 import { useLocale } from "@/components/providers/AppProviders";
 import { isoToJalali } from "@/lib/jalali";
 import { href } from "@/lib/utils";
+import { DEFAULT_FOOTER_CONTENT, portfolioContentHref, type FooterContent } from "@/lib/portfolio-page-content";
 
 /**
  * The site's closing page.
@@ -48,14 +49,18 @@ export function Footer({
   portfolioCategories = [],
   academyCategories = [],
   contact,
+  settings,
 }: {
   portfolioCategories?: FooterCategory[];
   academyCategories?: FooterCategory[];
   /** Channels chosen in the panel's «ارتباط با ما» tab; empty falls back to email. */
   contact?: ContactSettings;
+  /** Editorial strings/logo configured from Page management → Portfolio → Sections. */
+  settings?: FooterContent;
 } = {}) {
   const { locale, dict } = useLocale();
   const fa = locale === "fa";
+  const footerCopy = settings ?? DEFAULT_FOOTER_CONTENT;
   const year = new Date().getFullYear();
   const jalaliYear = isoToJalali(new Date().toISOString())?.jy ?? 1404;
 
@@ -94,34 +99,34 @@ export function Footer({
   const columns: { index: string; title: string; doors: Door[] }[] = [
     {
       index: "۰۱",
-      title: fa ? "آتلیه" : "Studio",
+      title: footerCopy.studioColumnTitle[locale],
       doors: [
-        { label: fa ? "پورتفولیو" : "Portfolio", href: href(locale, "/portfolio") },
-        { label: fa ? "شروع همکاری" : "Start a project", href: href(locale, "/start") },
-        { label: fa ? "ورود / ثبت‌نام" : "Sign in", href: href(locale, "/login") },
+        { label: footerCopy.studioPortfolioLabel[locale], href: href(locale, "/portfolio") },
+        { label: footerCopy.studioStartLabel[locale], href: href(locale, "/start") },
+        { label: footerCopy.signInLabel[locale], href: href(locale, "/login") },
       ],
     },
     {
       index: "۰۲",
-      title: fa ? "آثار" : "Works",
+      title: footerCopy.worksColumnTitle[locale],
       doors: [
-        { label: fa ? "همهٔ پروژه‌ها" : "All projects", href: href(locale, "/portfolio") },
+        { label: footerCopy.allWorksLabel[locale], href: href(locale, "/portfolio") },
         ...categoryDoors("/portfolio", portfolioCategories),
       ],
     },
     {
       index: "۰۳",
-      title: fa ? "آکادمی" : "Academy",
+      title: footerCopy.academyColumnTitle[locale],
       doors: [
-        { label: fa ? "همهٔ دوره‌ها" : "All courses", href: href(locale, "/academy") },
+        { label: footerCopy.allCoursesLabel[locale], href: href(locale, "/academy") },
         ...(academyCategories.length
           ? categoryDoors("/academy", academyCategories)
-          : [{ label: fa ? "کارگاه‌ها و وبینارها" : "Workshops & webinars", href: `${href(locale, "/academy")}#courses` }]),
+          : [{ label: footerCopy.eventsLabel[locale], href: `${href(locale, "/academy")}#courses` }]),
       ],
     },
     {
       index: "۰۴",
-      title: fa ? "ارتباط" : "Contact",
+      title: footerCopy.contactColumnTitle[locale],
       doors: contactDoors,
     },
   ];
@@ -138,25 +143,23 @@ export function Footer({
           <div className="site-footer__invite-copy">
             <p className="site-footer__eyebrow">
               <span aria-hidden="true" />
-              {fa ? "آتلیه · آکادمی" : "Studio · Academy"}
+              {footerCopy.invitationEyebrow[locale]}
             </p>
             <h2 className="site-footer__title">
-              {fa ? "بیایید یک سطح تازه بسازیم." : "Let's make a new surface."}
+              {footerCopy.invitationTitle[locale]}
             </h2>
             <p className="site-footer__lede">
-              {fa
-                ? "طرح سفارشی، همکاری با برند، یا یادگیری طراحی پترن — یک پیام کافی است."
-                : "A bespoke design, a brand collaboration, or learning pattern design — one message is enough."}
+              {footerCopy.invitationText[locale]}
             </p>
           </div>
 
           <div className="site-footer__actions">
-            <Link href={href(locale, "/start")} className="site-footer__cta">
-              <span>{fa ? "شروع همکاری" : "Start a project"}</span>
+            <Link href={portfolioContentHref(locale, footerCopy.primaryHref, "/start")} className="site-footer__cta">
+              <span>{footerCopy.primaryLabel[locale]}</span>
               <ArrowUpRight className="h-4 w-4 rtl-flip" aria-hidden="true" />
             </Link>
-            <Link href={href(locale, "/academy")} className="site-footer__ghost">
-              <span>{fa ? "دیدن آکادمی" : "Visit the academy"}</span>
+            <Link href={portfolioContentHref(locale, footerCopy.secondaryHref, "/academy")} className="site-footer__ghost">
+              <span>{footerCopy.secondaryLabel[locale]}</span>
             </Link>
           </div>
         </div>
@@ -165,13 +168,9 @@ export function Footer({
         <div className="site-footer__grid">
           <div className="site-footer__brand">
             <Link href={href(locale, "/")} className="site-footer__brand-link" aria-label={dict.brand}>
-              <SiteImage src="/images/brand/rosy-atelier-lockup-filled.png" alt="" width={127} height={34} className="site-footer__logo-image" />
+              <SiteImage src={footerCopy.logoSrc} alt="" width={127} height={34} className="site-footer__logo-image" />
             </Link>
-            <p className="site-footer__about">
-              {fa
-                ? "آتلیه و آکادمی رزی — طراحی پترن و پارچه، اجرا روی سطح، و آموزش آن؛ از اسکیس تا انتشار."
-                : "The Rosie studio and academy — pattern and textile design, realised on surfaces, and the teaching of it, from sketch to publication."}
-            </p>
+            <p className="site-footer__about">{footerCopy.brandDescription[locale]}</p>
             <div className="site-footer__social-row">
               {socials.map((s, index) => (
                 <a
@@ -212,9 +211,9 @@ export function Footer({
         </div>
 
         {/* Official trust marks and licences are intentionally empty slots until real credentials are supplied. */}
-        <section className="site-footer__trust" aria-label={fa ? "نمادها و مجوزها" : "Trust marks and licences"}>
+        <section className="site-footer__trust" aria-label={footerCopy.trustHeading[locale]}>
           <div className="site-footer__trust-heading">
-            <h3>{fa ? "نمادها و مجوزها" : "Trust marks & licences"}</h3>
+            <h3>{footerCopy.trustHeading[locale]}</h3>
             <span aria-hidden="true" />
           </div>
           <div className="site-footer__trust-grid">
@@ -223,8 +222,8 @@ export function Footer({
                 <Shield className="h-6 w-6" />
               </span>
               <span className="site-footer__trust-copy">
-                <strong>{fa ? "نماد اعتماد الکترونیکی · اینماد" : "eNAMAD electronic trust mark"}</strong>
-                <small>{fa ? "محل درج نماد و شناسهٔ رسمی" : "Official badge and verification ID placement"}</small>
+                <strong>{footerCopy.trustMarkTitle[locale]}</strong>
+                <small>{footerCopy.trustMarkDescription[locale]}</small>
               </span>
               <span className="site-footer__trust-corner" aria-hidden="true" />
             </div>
@@ -233,8 +232,8 @@ export function Footer({
                 <Files className="h-6 w-6" />
               </span>
               <span className="site-footer__trust-copy">
-                <strong>{fa ? "مجوزها و گواهی‌های دیگر" : "Other permits & certificates"}</strong>
-                <small>{fa ? "محل نمایش مدارک رسمی کسب‌وکار" : "Business permit display area"}</small>
+                <strong>{footerCopy.permitsTitle[locale]}</strong>
+                <small>{footerCopy.permitsDescription[locale]}</small>
               </span>
               <span className="site-footer__trust-corner" aria-hidden="true" />
             </div>
@@ -243,16 +242,14 @@ export function Footer({
 
         {/* ── The engraving: the name, drawn wide ── */}
         <div className="site-footer__wordmark" aria-hidden="true">
-          <span>Rosy Atelie</span>
+          <span>{footerCopy.wordmark}</span>
         </div>
 
         {/* ── Signature, controls, small print ── */}
         <div className="site-footer__bottom">
           <div className="site-footer__signature">
-            <p className="site-footer__signature-name">{fa ? "راضیه خیری‌پور" : "Razieh Kheiripour"}</p>
-            <p className="site-footer__signature-role">
-              {fa ? "بنیان‌گذار آتلیه رزی · طراح پترن" : "Founder, Rosie Atelier · Pattern designer"}
-            </p>
+            <p className="site-footer__signature-name">{footerCopy.signatureName[locale]}</p>
+            <p className="site-footer__signature-role">{footerCopy.signatureRole[locale]}</p>
           </div>
 
           <div className="site-footer__controls">
@@ -268,7 +265,7 @@ export function Footer({
             © {year}
             {fa && <> · {jalaliYear.toLocaleString("fa-IR")}</>} {dict.brand} — {dict.footer.rights}
           </p>
-          <p>{fa ? "تهران · ساخت آتلیه رزی" : "Tehran · Made at Rosie Atelier"}</p>
+          <p>{footerCopy.location[locale]}</p>
         </div>
       </div>
     </footer>

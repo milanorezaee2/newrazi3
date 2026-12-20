@@ -34,6 +34,8 @@ export function CinematicBackdrop({
   focusX = 50,
   focusY = 50,
   priority,
+  selectedIndex,
+  onSelect,
 }: {
   slides: CinematicSlide[];
   interval?: number;
@@ -43,9 +45,13 @@ export function CinematicBackdrop({
   focusX?: number;
   focusY?: number;
   priority?: boolean;
+  /** Optional controlled frame selection, used by the admin preview only. */
+  selectedIndex?: number;
+  onSelect?: (index: number) => void;
 }) {
   const frames = slides.filter((slide) => slide.src);
   const [index, setIndex] = useState(0);
+  const activeIndex = Math.min(Math.max(0, selectedIndex ?? index), Math.max(0, frames.length - 1));
   const [playing, setPlaying] = useState(true);
   const [reduced, setReduced] = useState(false);
   const timer = useRef<number | null>(null);
@@ -57,9 +63,11 @@ export function CinematicBackdrop({
   const go = useCallback(
     (next: number) => {
       if (!frames.length) return;
-      setIndex(((next % frames.length) + frames.length) % frames.length);
+      const nextIndex = ((next % frames.length) + frames.length) % frames.length;
+      if (onSelect) onSelect(nextIndex);
+      else setIndex(nextIndex);
     },
-    [frames.length],
+    [frames.length, onSelect],
   );
 
   useEffect(() => {
@@ -68,25 +76,25 @@ export function CinematicBackdrop({
       timer.current = null;
       return;
     }
-    timer.current = window.setTimeout(() => go(index + 1), interval);
+    timer.current = window.setTimeout(() => go(activeIndex + 1), interval);
     return () => {
       if (timer.current) window.clearTimeout(timer.current);
     };
-  }, [frames.length, go, index, interval, playing, reduced]);
+  }, [activeIndex, frames.length, go, interval, playing, reduced]);
 
   if (!frames.length) return null;
 
-  const current = frames[index];
+  const current = frames[activeIndex];
 
   return (
     <div className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}>
       {frames.map((frame, frameIndex) => (
         <div
           key={frame.src}
-          aria-hidden={frameIndex !== index}
+          aria-hidden={frameIndex !== activeIndex}
           className={cn(
             "absolute inset-0 transition-opacity duration-[1400ms] ease-out",
-            frameIndex === index ? "opacity-100" : "opacity-0",
+            frameIndex === activeIndex ? "opacity-100" : "opacity-0",
           )}
         >
           <Image
@@ -140,13 +148,13 @@ export function CinematicBackdrop({
                     type="button"
                     onClick={() => go(frameIndex)}
                     aria-label={frame.caption ?? frame.alt ?? `Frame ${frameIndex + 1}`}
-                    aria-current={frameIndex === index}
+                    aria-current={frameIndex === activeIndex}
                     className="group flex h-6 items-center"
                   >
                     <span
                       className={cn(
                         "block h-px transition-all duration-500",
-                        frameIndex === index
+                        frameIndex === activeIndex
                           ? "w-10 bg-[#e4cba4] sm:w-14"
                           : "w-5 bg-white/30 group-hover:bg-white/60 sm:w-7",
                       )}
@@ -157,7 +165,7 @@ export function CinematicBackdrop({
             </ol>
             <div className="flex items-center gap-3">
               <span className="hidden text-[10px] tabular-nums tracking-[0.28em] text-white/40 sm:block" dir="ltr">
-                {String(index + 1).padStart(2, "0")} / {String(frames.length).padStart(2, "0")}
+                {String(activeIndex + 1).padStart(2, "0")} / {String(frames.length).padStart(2, "0")}
               </span>
               {interval > 0 && (
                 <button

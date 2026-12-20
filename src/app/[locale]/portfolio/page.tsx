@@ -18,6 +18,7 @@ import { dictionaries } from "@/lib/i18n/dictionary";
 import type { Locale } from "@/lib/i18n/types";
 import { getUsedPortfolioCategories } from "@/lib/portfolio-categories";
 import { getEditableRouteMetadata } from "@/lib/site-seo";
+import { DEFAULT_PORTFOLIO_PROFILE, portfolioContentHref } from "@/lib/portfolio-page-content";
 import { StickyCta } from "@/components/ui/StickyCta";
 import { href } from "@/lib/utils";
 import {
@@ -46,6 +47,7 @@ export default async function PortfolioPage({
   const { locale } = await params;
   const { discipline } = await searchParams;
   const content = await getSite();
+  const portfolioProfile = content.portfolioProfile ?? DEFAULT_PORTFOLIO_PROFILE;
   const site = { ...content, portfolios: content.portfolios.filter(p => isStudioPortfolio(p) && isPublishedPortfolio(p)) };
   /* The portfolio placement shows one card under the hero. */
   const heroBanners = activeBanners(site.banners, { scope: "page", path: "/portfolio" }, { limit: 1 });
@@ -129,7 +131,7 @@ export default async function PortfolioPage({
         if (id === "intro") {
           return (
             <Fragment key="intro">
-              <PortfolioIntro locale={locale} copy={copy("intro")} />
+              <PortfolioIntro locale={locale} copy={copy("intro")} profile={portfolioProfile} />
               <PagePopups banners={banners} locale={locale} section="intro" />
             </Fragment>
           );
@@ -258,7 +260,7 @@ export default async function PortfolioPage({
         if (id === "collaboration") {
           return (
             <Fragment key="collaboration">
-              <PortfolioCollaboration locale={locale} copy={copy("collaboration")} />
+              <PortfolioCollaboration locale={locale} copy={copy("collaboration")} profile={portfolioProfile} />
               <PagePopups banners={banners} locale={locale} section="collaboration" />
             </Fragment>
           );
@@ -267,16 +269,16 @@ export default async function PortfolioPage({
       })}
 
       <StickyCta
-        label={locale === "fa" ? "از دیدن آثار به یادگیری برسید" : "From the work to the craft"}
+        label={portfolioProfile.stickyCta.label[locale]}
         primary={{
-          label: locale === "fa" ? "دوره‌های آکادمی" : "Academy courses",
-          href: `${href(locale, "/academy")}?from=portfolio`,
+          label: portfolioProfile.stickyCta.primaryLabel[locale],
+          href: portfolioContentHref(locale, portfolioProfile.stickyCta.primaryHref, "/academy?from=portfolio"),
         }}
         secondary={{
-          label: locale === "fa" ? "درخواست همکاری" : "Start a project",
-          href: `${href(locale, "/start")}?from=portfolio`,
+          label: portfolioProfile.stickyCta.secondaryLabel[locale],
+          href: portfolioContentHref(locale, portfolioProfile.stickyCta.secondaryHref, "/start?from=portfolio"),
         }}
-        watchId="works"
+        watchId={portfolioProfile.stickyCta.watchId}
       />
     </>
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Image from "@/components/ui/SiteImage";
 import Link from "next/link";
 import {
@@ -10,7 +11,7 @@ import {
   Layers,
   CheckCircle2,
 } from "lucide-react";
-import { SectionHeader } from "@/components/ui/SectionHeader";
+import { EditorialSectionHeading } from "@/components/ui/EditorialSectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { enrichEducation, getSite } from "@/lib/data/queries";
 import { getAllReservations } from "@/lib/data/reservations";
@@ -81,10 +82,37 @@ export default async function AcademyPage({
   const show = (id: string) => isSectionVisible(pages, "academy", id);
   /** Heading copy for a section: the admin's text, else the shipped line. */
   const copy = (id: string) => sectionCopy(pages, "academy", id);
+  const editorialHeading = (
+    id: string,
+    index: number,
+    defaults: { eyebrowFa: string; eyebrowEn: string; titleFa: string; titleEn: string; descriptionFa?: string; descriptionEn?: string },
+    action?: { href: string; labelFa: string; labelEn: string },
+  ) => {
+    const block = copy(id);
+    const otherLocale = isFA ? "en" : "fa";
+    return {
+      locale,
+      index,
+      eyebrow: localizedCopy(block, "eyebrow", locale, isFA ? defaults.eyebrowFa : defaults.eyebrowEn),
+      secondaryEyebrow: localizedCopy(block, "eyebrow", otherLocale, isFA ? defaults.eyebrowEn : defaults.eyebrowFa),
+      title: localizedCopy(block, "title", locale, isFA ? defaults.titleFa : defaults.titleEn),
+      description: localizedCopy(block, "description", locale, isFA ? defaults.descriptionFa ?? "" : defaults.descriptionEn ?? ""),
+      href: action?.href,
+      hrefLabel: action ? (isFA ? action.labelFa : action.labelEn) : undefined,
+    };
+  };
   /* Copy overrides from the panel; empty values keep the built-in headline. */
   const heroEyebrowOverride = (locale === "fa" ? pages.academy.hero.eyebrowFa : pages.academy.hero.eyebrowEn) ?? "";
   const heroTitleOverride = (locale === "fa" ? pages.academy.hero.titleFa : pages.academy.hero.titleEn) ?? "";
+  const heroTitleLine2Override = (locale === "fa" ? pages.academy.hero.titleLine2Fa : pages.academy.hero.titleLine2En) ?? "";
   const heroSubtitleOverride = (locale === "fa" ? pages.academy.hero.subtitleFa : pages.academy.hero.subtitleEn) ?? "";
+  const heroTitleLine1 = heroTitleOverride || (isFA ? "آکادمی آتلیه رزی" : "Rosie Atelier Academy");
+  const heroTitleLine2 = heroTitleLine2Override || (isFA ? "یاد بگیر، بساز، بفروش." : "Learn, Build, Publish.");
+  const academyHeroHeight: CSSProperties = {
+    ...(heroHeightStyle(pages.academy.hero) ?? {}),
+    "--hero-min-height-mobile": pages.academy.hero.minHeightMobile ? `${pages.academy.hero.minHeightMobile}px` : "100svh",
+    "--hero-min-height-desktop": pages.academy.hero.minHeightDesktop ? `${pages.academy.hero.minHeightDesktop}px` : "100svh",
+  } as CSSProperties;
   const heroGlow = pages.academy.hero.glow !== false;
   /* Button labels and targets from the panel; empty keeps the shipped ones. */
   const heroCta = (which: "primary" | "secondary") => {
@@ -382,7 +410,7 @@ export default async function AcademyPage({
     <>
       <script nonce={nonce} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* ── Hero ──────────────────────────────────────────────── */}
-      <section data-hero className="hero-managed-height relative isolate overflow-hidden bg-[#0c1018] text-white" style={heroHeightStyle(pages.academy.hero)}>
+      <section data-hero className="hero-managed-height relative isolate flex flex-col justify-center overflow-hidden bg-[#0c1018] text-white" style={academyHeroHeight}>
         {/* Four frames from the school's own material: ornament, the making,
             a repeat study, and a finished colourway. */}
         <CinematicBackdrop
@@ -396,38 +424,30 @@ export default async function AcademyPage({
         />
         {/* هاله — the panel can switch it off; on is the shipped look. */}
         {heroGlow && (
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(75%_55%_at_80%_0%,rgba(201,162,39,0.16)_0%,rgba(12,16,24,0)_60%)]" />
+          <>
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(68%_60%_at_82%_12%,rgba(201,162,39,0.17)_0%,rgba(12,16,24,0)_62%)]" />
+            <div className="pointer-events-none absolute inset-y-0 start-0 w-[48%] bg-[radial-gradient(60%_55%_at_24%_48%,rgba(143,208,196,0.10)_0%,rgba(12,16,24,0)_74%)]" />
+          </>
         )}
 
-        <div className="container-x relative z-10 pb-[30px] pt-[calc(var(--header-h-mobile)+1.5rem)] md:pb-[46px] md:pt-[calc(var(--header-h)+2.25rem)]">
+        <div className="container-x relative z-10 flex flex-1 flex-col justify-center pb-[22px] pt-[calc(var(--header-h-mobile)+1rem)] md:pb-[32px] md:pt-[calc(var(--header-h)+1.5rem)]">
           {/* Rail */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-4 text-[10px] tracking-[0.26em] text-white/40" dir="ltr">
             <span>ROSIE ATELIER — ACADEMY</span>
             <span className="text-[#8fd0c4]/90">01 / SCHOOL</span>
           </div>
 
-          <div className="grid scale-[0.97] gap-10 py-[8px] md:py-[20px] lg:grid-cols-12 lg:items-center lg:gap-14">
+          <div className="grid flex-1 items-center gap-8 py-7 md:py-9 lg:grid-cols-12 lg:gap-12">
             {/* Copy */}
-            <div className={`min-w-0 lg:col-span-5 ${textEffect.wrapper}`}>
-              <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8fd0c4]">
-                <GraduationCap className="h-3.5 w-3.5" />
+            <div className={`relative min-w-0 lg:col-span-5 ${textEffect.wrapper}`}>
+              <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#e4cba4]">
+                <GraduationCap className="h-4 w-4" />
                 {heroEyebrowOverride || d.nav.education}
               </span>
 
-              <h1 className={`mt-5 font-display text-[clamp(2rem,6.6vw,4.1rem)] leading-[1.16] text-white ${textEffect.line(0).className}`} style={textEffect.line(0).style}>
-                {heroTitleOverride ? (
-                  heroTitleOverride
-                ) : isFA ? (
-                  <>
-                    آکادمی آتلیه رزی
-                    <span className="mt-1 block text-[#8fd0c4]">یاد بگیر، بساز، بفروش.</span>
-                  </>
-                ) : (
-                  <>
-                    Rosie Atelier Academy
-                    <span className="mt-1 block text-[#8fd0c4]">Learn, Build, Publish.</span>
-                  </>
-                )}
+              <h1 className={`mt-5 text-balance font-display text-[clamp(2.15rem,6.4vw,5rem)] leading-[1.13] tracking-tight text-white ${textEffect.line(0).className}`} style={textEffect.line(0).style}>
+                <span className="block">{heroTitleLine1}</span>
+                {heroTitleLine2 && <span className="mt-2 block text-[#e4cba4]">{heroTitleLine2}</span>}
               </h1>
 
               <p
@@ -471,8 +491,10 @@ export default async function AcademyPage({
 
             {/* Featured preview plate */}
             {featured && (
-              <div className="min-w-0 lg:col-span-7">
-                <div className="relative rounded-[26px] border border-white/12 bg-white/[0.04] p-2.5 shadow-[0_40px_90px_-50px_rgba(0,0,0,0.95)] backdrop-blur-[2px]">
+              <div className="relative min-w-0 lg:col-span-7">
+                <span aria-hidden className="pointer-events-none absolute -top-8 end-5 z-10 hidden font-display text-[clamp(3rem,7vw,6rem)] leading-none text-white/[0.08] lg:block">01</span>
+                <div className="relative rounded-[28px] border border-[#e4cba4]/25 bg-white/[0.035] p-2.5 shadow-[0_42px_100px_-52px_rgba(0,0,0,0.95)] backdrop-blur-[2px] sm:rounded-[32px] sm:p-3">
+                  <span aria-hidden className="pointer-events-none absolute -inset-1 -z-10 rounded-[30px] border border-white/[0.07] sm:rounded-[34px]" />
                   <AcademyHeroPreview src={heroVideo} poster={heroVideoPoster}>
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0f6d61] px-3 py-1 text-[11px] font-semibold text-white">
@@ -532,11 +554,11 @@ export default async function AcademyPage({
           </div>
 
           {/* Slim fact rail — replaces the chip grid the hero used to carry */}
-          <ul className="mt-2 grid gap-x-8 gap-y-3 border-t border-white/12 pt-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-3 grid gap-x-8 gap-y-3 border-t border-[#e4cba4]/20 pt-4 sm:grid-cols-2 lg:grid-cols-4">
             {perks.map(({ icon: Icon, label, desc }) => (
               <li key={label} className="flex items-start gap-2.5">
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5">
-                  <Icon className="h-3.5 w-3.5 text-[#8fd0c4]" />
+                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#e4cba4]/20 bg-[#e4cba4]/[0.06]">
+                  <Icon className="h-3.5 w-3.5 text-[#e4cba4]" />
                 </span>
                 <span className="min-w-0">
                   <span className="block text-[13px] font-medium text-white/90">{label}</span>
@@ -549,52 +571,70 @@ export default async function AcademyPage({
       </section>
 
       {/* ── What you get trust bar — only what the academy actually provides ── */}
-      {show("trust") && trustRows.length > 0 && <div className="bg-accent text-white">
-        <div className="container-x">
-          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-3 py-4 text-sm">
-            {trustRows.map((row) => (
-              <span key={row.id} className="font-medium">
-                ✓ {locale === "fa" ? row.titleFa : row.titleEn || row.titleFa}
-              </span>
-            ))}
+      {show("trust") && trustRows.length > 0 && (
+        <section data-plate className="border-y border-border bg-background-secondary/60" aria-label={isFA ? "نوار تضمین‌های آکادمی" : "Academy guarantees"}>
+          <div className="container-x py-5">
+            <div className="flex items-center gap-5">
+              <span className="shrink-0 text-label text-accent">{isFA ? "نوار تضمین‌ها" : "Guarantees"}</span>
+              <div className="relative flex-1 overflow-hidden">
+                <div className="flex w-max animate-[works-marquee_70s_linear_infinite] motion-reduce:animate-none">
+                  {Array.from({ length: 8 }, (_, copyIndex) => (
+                    <ul key={copyIndex} aria-hidden={copyIndex > 0 || undefined} className="flex">
+                      {trustRows.map((row) => (
+                        <li key={`${copyIndex}-${row.id}`} className="flex items-center gap-5 whitespace-nowrap pe-5 text-caption text-foreground-secondary">
+                          {locale === "fa" ? row.titleFa : row.titleEn || row.titleFa}
+                          <span aria-hidden className="h-1.5 w-1.5 shrink-0 rotate-45 bg-accent/50" />
+                        </li>
+                      ))}
+                    </ul>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>}
+        </section>
+      )}
 
       {/* The main catalogue is the first substantive section after the hero: webinars, then workshops, then recorded courses. */}
       {show("catalogue") && <div id="courses" className="scroll-mt-[calc(var(--header-h)+1rem)]">
-      <PagePopups banners={banners} locale={locale} section="catalogue" />
-      <PagePopups banners={banners} locale={locale} section="categories" />
-      <AcademyClient
-        items={clientItems}
-        liveEvent={liveEvent}
-        categories={cats}
-        initialCategory={initialCategory}
-        showCategories={show("categories")}
-        stats={{ courses: stats.courses, lessons: stats.lessons, minutes: stats.minutes, instructors: stats.instructors, enrollments: stats.enrollments, students: stats.students }}
-        itemStats={stats.bySlug}
-        instructorStats={stats.instructorStats}
-        books={books}
-      />
+        <EditorialSectionHeading
+          {...editorialHeading("catalogue", 1, {
+            eyebrowFa: "آکادمی آتلیه رزی",
+            eyebrowEn: "Rosie Atelier Academy",
+            titleFa: "فهرست دوره‌ها",
+            titleEn: "Course catalogue",
+          })}
+        />
+        <PagePopups banners={banners} locale={locale} section="catalogue" />
+        <PagePopups banners={banners} locale={locale} section="categories" />
+        <AcademyClient
+          items={clientItems}
+          liveEvent={liveEvent}
+          categories={cats}
+          initialCategory={initialCategory}
+          showCategories={show("categories")}
+          stats={{ courses: stats.courses, lessons: stats.lessons, minutes: stats.minutes, instructors: stats.instructors, enrollments: stats.enrollments, students: stats.students }}
+          itemStats={stats.bySlug}
+          instructorStats={stats.instructorStats}
+          books={books}
+        />
       </div>}
 
       {/* ── What you'll learn (3-col feature cards) ───────────── */}
-      {show("learn") && learnRows.length > 0 && <section data-plate className="section-plate container-x px-5 py-16 sm:px-8 md:px-10">
+      {show("learn") && learnRows.length > 0 && <>
         <PagePopups banners={banners} locale={locale} section="learn" />
-        <SectionHeader
-          eyebrow={localizedCopy(copy("learn"), "eyebrow", locale, isFA ? "چرا آکادمی آتلیه رزی" : "Why Rosie Atelier Academy")}
-          title={localizedCopy(copy("learn"), "title", locale, isFA ? "هر آنچه نیاز داری در یک جا" : "Everything you need in one place")}
-          description={localizedCopy(
-            copy("learn"),
-            "description",
-            locale,
-            isFA
-              ? "از آموزش‌های کوتاه ویدیویی تا دوره‌های جامع حرفه‌ای و رویدادهای زنده — ما هر سطحی را پوشش می‌دهیم."
-              : "From short video tutorials to comprehensive professional courses and live events — we cover every level.",
-          )}
-          align="center"
+        <EditorialSectionHeading
+          {...editorialHeading("learn", 2, {
+            eyebrowFa: "چرا آکادمی آتلیه رزی",
+            eyebrowEn: "Why Rosie Atelier Academy",
+            titleFa: "هر آنچه نیاز داری در یک جا",
+            titleEn: "Everything you need in one place",
+            descriptionFa: "از آموزش‌های کوتاه ویدیویی تا دوره‌های جامع حرفه‌ای و رویدادهای زنده — ما هر سطحی را پوشش می‌دهیم.",
+            descriptionEn: "From short video tutorials to comprehensive professional courses and live events — we cover every level.",
+          })}
         />
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <section data-plate className="section-plate container-x px-5 pb-20 pt-10 sm:px-8 md:px-10">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {learnRows.map((card, i) => {
             const title = locale === "fa" ? card.titleFa : card.titleEn || card.titleFa;
             const desc = locale === "fa" ? card.textFa : card.textEn || card.textFa;
@@ -617,26 +657,29 @@ export default async function AcademyPage({
             );
           })}
         </div>
-      </section>}
+        </section>
+      </>}
 
       {/* ── Featured course curriculum (real lesson list from the panel) ── */}
       {show("curriculum") && featured && featuredLessons.length > 0 && (
-        <section data-plate className="section-plate mx-auto my-10 max-w-[min(100%-2rem,1200px)] px-5 py-12 sm:px-8">
-          <div className="container-x py-16">
-            <PagePopups banners={banners} locale={locale} section="curriculum" />
-            {/*
-              Only the eyebrow belongs to this section. The title and description
-              are the featured course's own name and excerpt — one source of
-              truth, edited in «آکادمی → دوره‌ها», never silently overridden here.
-            */}
-            <SectionHeader
-              eyebrow={localizedCopy(copy("curriculum"), "eyebrow", locale, isFA ? "برنامه دوره منتخب" : "Featured curriculum")}
-              title={t(featured.title, locale)}
-              description={t(featured.excerpt, locale)}
-              href={href(locale, `/academy/${featured.slug}`)}
-              hrefLabel={isFA ? "صفحه دوره" : "Course page"}
-            />
-            <div className="mt-10 grid gap-3 sm:grid-cols-2">
+        <>
+          <PagePopups banners={banners} locale={locale} section="curriculum" />
+          <EditorialSectionHeading
+            {...editorialHeading("curriculum", 3, {
+              eyebrowFa: "برنامه دوره منتخب",
+              eyebrowEn: "Featured curriculum",
+              titleFa: t(featured.title, "fa"),
+              titleEn: t(featured.title, "en"),
+              descriptionFa: t(featured.excerpt, "fa"),
+              descriptionEn: t(featured.excerpt, "en"),
+            }, {
+              href: href(locale, `/academy/${featured.slug}`),
+              labelFa: "صفحه دوره",
+              labelEn: "Course page",
+            })}
+          />
+          <section data-plate className="section-plate container-x px-5 pb-20 pt-10 sm:px-8 md:px-10">
+          <div className="grid gap-3 sm:grid-cols-2">
               {featuredLessons.map((lesson, index) => (
                 <Reveal key={lesson.id} delay={index * 40}>
                   <div className="flex items-center gap-4 rounded-xl border border-border bg-surface px-4 py-3">
@@ -663,49 +706,50 @@ export default async function AcademyPage({
                 ? `${n(featuredLessons.length)} درس نخست از ${n(featuredStats?.lessons ?? 0)} درس — مجموع ${formatDuration(lessonMinutes(featured), locale, d.common)}`
                 : `First ${n(featuredLessons.length)} of ${n(featuredStats?.lessons ?? 0)} lessons — ${formatDuration(lessonMinutes(featured), locale, d.common)} total`}
             </p>
-          </div>
-        </section>
+          </section>
+        </>
       )}
 
       {/* ── Lesson videos uploaded in the panel ───────────────── */}
       {show("videos") && galleryEntries.length > 0 && (
-        <section data-plate className="section-plate container-x px-5 py-16 sm:px-8 md:px-10">
+        <>
           <PagePopups banners={banners} locale={locale} section="videos" />
-          <SectionHeader
-            eyebrow={localizedCopy(copy("videos"), "eyebrow", locale, isFA ? "ویدیوهای آکادمی" : "Academy videos")}
-            title={localizedCopy(copy("videos"), "title", locale, isFA ? "پیش‌نمایش درس‌ها را ببین" : "Watch the lesson previews")}
-            description={localizedCopy(
-              copy("videos"),
-              "description",
-              locale,
-              isFA
-                ? "ویدیوهای آپلودشده در پنل آکادمی؛ هر ویدیوی رایگان همین‌جا پخش می‌شود."
-                : "Videos uploaded in the academy panel — every free preview plays right here.",
-            )}
+          <EditorialSectionHeading
+            {...editorialHeading("videos", 4, {
+              eyebrowFa: "ویدیوهای آکادمی",
+              eyebrowEn: "Academy videos",
+              titleFa: "پیش‌نمایش درس‌ها را ببین",
+              titleEn: "Watch the lesson previews",
+              descriptionFa: "ویدیوهای آپلودشده در پنل آکادمی؛ هر ویدیوی رایگان همین‌جا پخش می‌شود.",
+              descriptionEn: "Videos uploaded in the academy panel — every free preview plays right here.",
+            })}
           />
-          <VideoGrid entries={galleryEntries} poster={featured?.image} />
-        </section>
+          <section data-plate className="section-plate container-x px-5 pb-20 pt-10 sm:px-8 md:px-10">
+            <VideoGrid entries={galleryEntries} poster={featured?.image} />
+          </section>
+        </>
       )}
 
       {/* ── Bridge to the portfolio ───────────────────────────── */}
       {show("portfolio") && worksPreview.length > 0 && (
-        <section data-plate className="section-plate container-x px-5 py-16 sm:px-8 md:px-10">
+        <>
           <PagePopups banners={banners} locale={locale} section="portfolio" />
-          <SectionHeader
-            eyebrow={localizedCopy(copy("portfolio"), "eyebrow", locale, isFA ? "پورتفولیوی آتلیه" : "Studio portfolio")}
-            title={localizedCopy(copy("portfolio"), "title", locale, isFA ? "نتیجه‌ی این آموزش‌ها در آثار واقعی" : "Where this training ends up — real work")}
-            description={localizedCopy(
-              copy("portfolio"),
-              "description",
-              locale,
-              isFA
-                ? "پروژه‌های اجراشده‌ی آتلیه: طراحی پترن، ساخت پارچه، ترکیب رنگ و فضاهایی که با همین روش‌ها ساخته شده‌اند."
-                : "Realised studio projects: pattern design, textile making, colour and spaces built with these very methods.",
-            )}
-            href={`${href(locale, "/portfolio")}?from=academy`}
-            hrefLabel={isFA ? "دیدن همه آثار" : "See all works"}
+          <EditorialSectionHeading
+            {...editorialHeading("portfolio", 5, {
+              eyebrowFa: "پورتفولیوی آتلیه",
+              eyebrowEn: "Studio portfolio",
+              titleFa: "نتیجه‌ی این آموزش‌ها در آثار واقعی",
+              titleEn: "Where this training ends up — real work",
+              descriptionFa: "پروژه‌های اجراشده‌ی آتلیه: طراحی پترن، ساخت پارچه، ترکیب رنگ و فضاهایی که با همین روش‌ها ساخته شده‌اند.",
+              descriptionEn: "Realised studio projects: pattern design, textile making, colour and spaces built with these very methods.",
+            }, {
+              href: `${href(locale, "/portfolio")}?from=academy`,
+              labelFa: "دیدن همه آثار",
+              labelEn: "See all works",
+            })}
           />
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <section data-plate className="section-plate container-x px-5 pb-20 pt-10 sm:px-8 md:px-10">
+          <div className="grid gap-5 md:grid-cols-3">
             {worksPreview.map((work, index) => (
               <Reveal key={work.id} delay={index * 70}>
                 <div className="aspect-[4/3]">
@@ -714,7 +758,8 @@ export default async function AcademyPage({
               </Reveal>
             ))}
           </div>
-        </section>
+          </section>
+        </>
       )}
 
       {/* ── Student quotes (admin-managed; hidden until real ones exist) ── */}
@@ -724,22 +769,24 @@ export default async function AcademyPage({
           <Testimonials
             testimonials={site.testimonials}
             locale={locale}
-            className="container-x py-16"
             copy={copy("testimonials")}
           />
         </>
       )}
 
       {/* ── Process steps ─────────────────────────────────────── */}
-      {show("process") && processRows.length > 0 && <section data-plate className="section-plate mx-auto my-10 max-w-[min(100%-2rem,1200px)] px-5 py-12 sm:px-8">
-        <div className="container-x py-16">
-          <PagePopups banners={banners} locale={locale} section="process" />
-          <SectionHeader
-            eyebrow={localizedCopy(copy("process"), "eyebrow", locale, isFA ? "چطور کار می‌کند" : "How it works")}
-            title={localizedCopy(copy("process"), "title", locale, isFA ? "شروع تنها ۳ قدم فاصله دارد" : "Just 3 steps away from learning")}
-            description={localizedCopy(copy("process"), "description", locale, "")}
-          />
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
+      {show("process") && processRows.length > 0 && <>
+        <PagePopups banners={banners} locale={locale} section="process" />
+        <EditorialSectionHeading
+          {...editorialHeading("process", 7, {
+            eyebrowFa: "چطور کار می‌کند",
+            eyebrowEn: "How it works",
+            titleFa: "شروع تنها ۳ قدم فاصله دارد",
+            titleEn: "Just 3 steps away from learning",
+          })}
+        />
+        <section data-plate className="section-plate container-x px-5 pb-20 pt-10 sm:px-8 md:px-10">
+          <div className="grid gap-8 md:grid-cols-3">
             {processRows.map((row, i) => (
               <Reveal key={row.id} delay={i * 100}>
                 <div className="flex gap-5">
@@ -762,8 +809,8 @@ export default async function AcademyPage({
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>}
+        </section>
+      </>}
 
       <StickyCta
         label={isFA ? "از آموزش به آثار واقعی" : "From the course to real work"}

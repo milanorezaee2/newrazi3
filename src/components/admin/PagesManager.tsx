@@ -22,6 +22,7 @@ import { PortfolioHeroManager } from "@/components/admin/PortfolioHeroManager";
 import { PagePreviewFilmsEditor } from "@/components/admin/PagePreviewFilmsEditor";
 import { FilmSourceBadge, HeroFilmEditor } from "@/components/admin/HeroFilmEditor";
 import { PageSectionsEditor } from "@/components/admin/PageSectionsEditor";
+import { PortfolioEditorialManager } from "@/components/admin/PortfolioEditorialManager";
 import { LibraryManager } from "@/components/admin/LibraryManager";
 import {
   resolveHeroFilm,
@@ -35,8 +36,10 @@ import {
   type ResolvedHeroFilm,
 } from "@/lib/page-settings";
 import { publicEducationItems } from "@/lib/academy/publication";
+import { isPublishedPortfolio, isStudioPortfolio } from "@/lib/artist/portfolio";
 import type { PortfolioHeroSettings, SiteContent } from "@/lib/types";
 import { portfolioHero as defaultPortfolioHero } from "@/lib/data/seed";
+import { DEFAULT_FOOTER_CONTENT, DEFAULT_PORTFOLIO_PROFILE } from "@/lib/portfolio-page-content";
 import { cn } from "@/lib/utils";
 
 /**
@@ -91,9 +94,11 @@ export function PagesManager({
   update,
   save,
   saveErrorMessage,
+  openAdminSection,
 }: {
   data: SiteContent;
   update: (patch: Partial<SiteContent>) => void;
+  openAdminSection?: (section: "portfolios" | "education" | "contact") => void;
   /** The panel's own save — the book shelf writes through it like every tab. */
   save: () => Promise<void>;
   saveErrorMessage?: string | null;
@@ -406,6 +411,7 @@ export function PagesManager({
                 onChange={writeHero}
                 page={page}
                 liveFilm={liveFilm}
+                portfolioSettings={data.portfolioHero ?? defaultPortfolioHero}
                 filmOptions={(pages[page].previewFilms ?? [])
                   .filter((film) => film.enabled !== false && film.src)
                   .map((film) => ({ id: film.id, title: film.titleFa, src: film.src, poster: film.poster }))}
@@ -464,20 +470,36 @@ export function PagesManager({
 
             {/* بخش‌ها — محتوای کامل هر بخش */}
             {tab === "sections" && (
-              <PageSectionsEditor
-                page={page}
-                sections={pages[page].sections}
-                {...(page === "academy"
-                  ? {
-                      /* The catalogue toggle removes this many live cards. */
-                      impacts: {
-                        catalogue: publicEducationItems(data.education ?? []).length,
-                      },
-                    }
-                  : {})}
-                onChange={writeSections}
-                onShowAll={() => writeSections(pages[page].sections.map((section) => ({ ...section, visible: true })))}
-              />
+              <>
+                <PageSectionsEditor
+                  page={page}
+                  sections={pages[page].sections}
+                  {...(page === "academy"
+                    ? {
+                        /* The catalogue toggle removes this many live cards. */
+                        impacts: {
+                          catalogue: publicEducationItems(data.education ?? []).length,
+                        },
+                      }
+                    : {})}
+                  onChange={writeSections}
+                  onShowAll={() => writeSections(pages[page].sections.map((section) => ({ ...section, visible: true })))}
+                />
+                {page === "portfolio" && (
+                  <PortfolioEditorialManager
+                    profile={data.portfolioProfile ?? DEFAULT_PORTFOLIO_PROFILE}
+                    footer={data.footerContent ?? DEFAULT_FOOTER_CONTENT}
+                    onProfileChange={(portfolioProfile) => update({ portfolioProfile })}
+                    onFooterChange={(footerContent) => update({ footerContent })}
+                    onOpenManager={openAdminSection}
+                    sourceCounts={{
+                      works: data.portfolios.filter((work) => isStudioPortfolio(work) && isPublishedPortfolio(work)).length,
+                      academy: publicEducationItems(data.education ?? []).length,
+                      contact: data.contact?.channels?.filter((channel) => channel.enabled).length ?? 0,
+                    }}
+                  />
+                )}
+              </>
             )}
 
             {/* ظاهر و مدرس — فقط پورتفولیو */}

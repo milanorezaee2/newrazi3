@@ -2,9 +2,9 @@ import Image from "@/components/ui/SiteImage";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { StatCounter } from "@/components/ui/StatCounter";
-import { RAZIEH_PROFILE } from "@/lib/razieh-profile";
+import { DEFAULT_PORTFOLIO_PROFILE, portfolioContentHref, type PortfolioProfileContent } from "@/lib/portfolio-page-content";
 import type { Locale } from "@/lib/i18n/types";
-import { cn, href, t } from "@/lib/utils";
+import { cn, t } from "@/lib/utils";
 import { localizedCopy, type PageSectionCopy } from "@/lib/page-settings";
 import { Quote } from "lucide-react";
 
@@ -49,8 +49,9 @@ const LATTICE =
 /** Deep teal wash behind the manifesto: gradient, glow, lattice — layered. */
 const MANIFESTO_BG = `${LATTICE}, radial-gradient(55% 75% at 78% 25%, rgba(143,208,196,0.18), rgba(143,208,196,0) 70%), linear-gradient(135deg, #0e5b52 0%, #0a423c 55%, #062b28 100%)`;
 
-export function PortfolioIntro({ locale, copy = {} }: { locale: Locale; copy?: PageSectionCopy }) {
-  const p = RAZIEH_PROFILE;
+export function PortfolioIntro({ locale, copy = {}, profile }: { locale: Locale; copy?: PageSectionCopy; profile?: PortfolioProfileContent }) {
+  const p = profile ?? DEFAULT_PORTFOLIO_PROFILE;
+  const bio = p.bio.length ? p.bio : DEFAULT_PORTFOLIO_PROFILE.bio;
   const fa = locale === "fa";
   /* The panel can override the founder's headline and one-line role. */
   const name = localizedCopy(copy, "title", locale, t(p.name, locale));
@@ -62,11 +63,11 @@ export function PortfolioIntro({ locale, copy = {} }: { locale: Locale; copy?: P
   const nameLine1 = nameCut > 0 ? name.slice(0, nameCut) : name;
   const nameLine2 = nameCut > 0 ? name.slice(nameCut + 1) : "";
   /* The lead's opening word floats, set large in jade. */
-  const lead = t(p.bio[0], locale);
+  const lead = t(bio[0], locale);
   const leadCut = lead.indexOf(" ");
   const leadOpening = leadCut > 0 ? lead.slice(0, leadCut) : lead;
   const leadRest = leadCut > 0 ? lead.slice(leadCut) : "";
-  const academyHref = href(locale, p.academyBridge.href);
+  const academyHref = portfolioContentHref(locale, p.academyBridge.href, "/academy");
 
   return (
     <>
@@ -158,7 +159,7 @@ export function PortfolioIntro({ locale, copy = {} }: { locale: Locale; copy?: P
               <figure className="max-w-[360px] lg:max-w-none">
                 <div className="relative aspect-[3/3.9] overflow-hidden rounded-b-[18px] rounded-t-[140px] border border-border bg-background-secondary shadow-soft lg:rounded-t-[170px]">
                   <Image
-                    src="/images/portraits/razieh-founder.jpg"
+                    src={p.portraitSrc}
                     alt={t(p.portraitAlt, locale)}
                     fill
                     priority
@@ -199,7 +200,7 @@ export function PortfolioIntro({ locale, copy = {} }: { locale: Locale; copy?: P
                 className="text-xs uppercase tracking-[0.22em] text-muted"
                 style={{ fontFamily: "var(--font-serif)" }}
               >
-                {p.latin} — Pattern Designer
+                {p.latin} — {t(p.latinRole, locale)}
               </p>
             </div>
           </Reveal>
@@ -253,7 +254,7 @@ export function PortfolioIntro({ locale, copy = {} }: { locale: Locale; copy?: P
 
           <div className="relative z-10 mt-6 grid gap-12 lg:grid-cols-[minmax(0,640px)_minmax(0,1fr)] lg:gap-16">
             <div className="min-w-0">
-              <Chapter index={fa ? "۰۱" : "01"} title={fa ? "دربارهٔ راضیه" : "About Razieh"} />
+              <Chapter index={fa ? "۰۱" : "01"} title={t(p.aboutTitle, locale)} />
 
               {/* lead — the opening word floats, set large in jade */}
               <Reveal>
@@ -268,12 +269,14 @@ export function PortfolioIntro({ locale, copy = {} }: { locale: Locale; copy?: P
                 </p>
               </Reveal>
 
-              {/* the method */}
-              <Reveal delay={80}>
-                <p className="mt-6 text-justify text-[1.0625rem] leading-[2.05] text-foreground-secondary">
-                  {t(p.bio[1], locale)}
-                </p>
-              </Reveal>
+              {/* the method — later paragraphs remain editable as a list in the panel */}
+              {bio[1] && (
+                <Reveal delay={80}>
+                  <p className="mt-6 text-justify text-[1.0625rem] leading-[2.05] text-foreground-secondary">
+                    {t(bio[1], locale)}
+                  </p>
+                </Reveal>
+              )}
 
               {/* the founder's own voice */}
               <Reveal delay={80}>
@@ -289,19 +292,21 @@ export function PortfolioIntro({ locale, copy = {} }: { locale: Locale; copy?: P
                 </figure>
               </Reveal>
 
-              {/* teaching and the academy */}
-              <Reveal delay={80}>
-                <p className="mt-6 text-justify text-[1.0625rem] leading-[2.05] text-foreground-secondary">
-                  {t(p.bio[2], locale)}
-                </p>
-              </Reveal>
+              {/* additional biography paragraphs */}
+              {bio.slice(2).map((paragraph, index) => (
+                <Reveal key={`bio-${index + 2}`} delay={80 + index * 40}>
+                  <p className="mt-6 text-justify text-[1.0625rem] leading-[2.05] text-foreground-secondary">
+                    {t(paragraph, locale)}
+                  </p>
+                </Reveal>
+              ))}
 
               {/* the three actions */}
               <Reveal delay={120} className="mt-9 flex flex-wrap items-center gap-3">
                 <Button href="#works" variant="accent">
                   {t(p.ctaWorks, locale)}
                 </Button>
-                <Button href={href(locale, "/start")} variant="outline">
+                <Button href={portfolioContentHref(locale, p.ctaStartHref, "/start")} variant="outline">
                   {t(p.ctaStart, locale)}
                 </Button>
                 <a
@@ -446,8 +451,8 @@ export function PortfolioIntro({ locale, copy = {} }: { locale: Locale; copy?: P
 }
 
 /** Closing band: how to work with the atelier and its founder. */
-export function PortfolioCollaboration({ locale, copy = {} }: { locale: Locale; copy?: PageSectionCopy }) {
-  const c = RAZIEH_PROFILE.collaboration;
+export function PortfolioCollaboration({ locale, copy = {}, profile }: { locale: Locale; copy?: PageSectionCopy; profile?: PortfolioProfileContent }) {
+  const c = (profile ?? DEFAULT_PORTFOLIO_PROFILE).collaboration;
   const title = localizedCopy(copy, "title", locale, t(c.title, locale));
   const text = localizedCopy(copy, "description", locale, t(c.text, locale));
 
@@ -463,13 +468,13 @@ export function PortfolioCollaboration({ locale, copy = {} }: { locale: Locale; 
             link.path.startsWith("mailto:") ? (
               <a
                 key={link.path}
-                href={link.path}
+                href={portfolioContentHref(locale, link.path, "/start", true)}
                 className="inline-flex items-center justify-center rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:border-foreground"
               >
                 {t(link.label, locale)}
               </a>
             ) : (
-              <Button key={link.path} href={href(locale, link.path)} variant="outline" size="sm">
+              <Button key={link.path} href={portfolioContentHref(locale, link.path, "/start", true)} variant="outline" size="sm">
                 {t(link.label, locale)}
               </Button>
             ),

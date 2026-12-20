@@ -779,6 +779,7 @@ export function AdminApp({ loginDisabled = false }: { loginDisabled?: boolean } 
                   update={update}
                   save={save}
                   saveErrorMessage={saveError}
+                  openAdminSection={setSection}
                 />
               )}
               {section === "portfolios" && (
