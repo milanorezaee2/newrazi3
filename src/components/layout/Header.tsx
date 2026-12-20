@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, User, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useAuth, useLocale } from "@/components/providers/AppProviders";
+import SiteImage from "@/components/ui/SiteImage";
 import { SignOutButton } from "@/components/profile/SignOutButton";
 import { cn, href } from "@/lib/utils";
 import { Logo } from "./Logo";
@@ -165,14 +166,20 @@ export function Header() {
           )}
         >
           <Link href={href(locale, "/portfolio")} className="flex items-center shrink-0 group" aria-label={dict.brand}>
-            <Logo
-              tone={overPhoto ? "photo" : "paper"}
-              className={cn(
-                "text-[17px] transition-opacity duration-300 group-hover:opacity-75",
-                /* The lockup swaps tone with the bar: white on the photo, ink on paper. */
-                overPhoto ? "text-white" : "text-foreground",
-              )}
-            />
+            {overPhoto ? (
+              <SiteImage
+                src="/images/brand/rosy-atelier-lockup-filled.png"
+                alt=""
+                width={127}
+                height={34}
+                className="site-header__hero-logo transition-opacity duration-300 group-hover:opacity-75"
+              />
+            ) : (
+              <Logo
+                tone="paper"
+                className="text-[17px] transition-opacity duration-300 text-foreground group-hover:opacity-75"
+              />
+            )}
           </Link>
 
           <nav aria-label="Primary" className="hidden lg:flex items-center gap-1">
@@ -235,17 +242,20 @@ export function Header() {
                 )}
               </div>
             ) : (
-              <Link
-                href={href(locale, "/login")}
+              <button
+                type="button"
+                disabled
                 aria-label={dict.nav.login}
+                aria-disabled="true"
+                title={fa ? "ورود از اینجا غیرفعال است" : "Sign-in is disabled here"}
                 className={cn(
-                  "hidden sm:flex h-10 items-center gap-1.5 rounded-md px-2.5 text-sm transition-colors",
-                  overPhoto ? "text-white/80 hover:bg-white/10 hover:text-white" : "text-foreground-secondary hover:bg-background-secondary hover:text-foreground",
+                  "hidden sm:flex h-10 cursor-not-allowed items-center gap-1.5 rounded-md px-2.5 text-sm opacity-45",
+                  overPhoto ? "text-white/80" : "text-foreground-secondary",
                 )}
               >
                 <User className="h-[18px] w-[18px]" />
                 <span className="hidden md:inline">{dict.nav.login}</span>
-              </Link>
+              </button>
             )}
 
             <button
@@ -307,9 +317,15 @@ function MobileMenu({ open, onClose, links }: {
                 <span className="text-muted text-caption tabular">0{i + 1}</span>
               </Link>
             ))}
-            <Link onClick={onClose} href={href(locale, user ? "/academy" : "/login")} className="flex items-center justify-between border-b border-border py-4 font-display text-h2 text-foreground">
-              {user ? (fa ? "پنل حساب" : "My account") : dict.nav.login}
-            </Link>
+            {user ? (
+              <Link onClick={onClose} href={href(locale, "/academy")} className="flex items-center justify-between border-b border-border py-4 font-display text-h2 text-foreground">
+                {fa ? "پنل حساب" : "My account"}
+              </Link>
+            ) : (
+              <button type="button" disabled aria-disabled="true" title={fa ? "ورود از اینجا غیرفعال است" : "Sign-in is disabled here"} className="flex w-full cursor-not-allowed items-center justify-between border-b border-border py-4 text-start font-display text-h2 text-foreground opacity-45">
+                {dict.nav.login}
+              </button>
+            )}
           </nav>
 
           {user && (

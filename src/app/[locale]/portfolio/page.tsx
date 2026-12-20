@@ -1,15 +1,15 @@
 import { isStudioPortfolio, isPublishedPortfolio } from "@/lib/artist/portfolio";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { Fragment, Suspense } from "react";
 import { PortfolioHero } from "@/components/portfolio/PortfolioHero";
 import { SiteBanner } from "@/components/site/SiteBanner";
 import { PagePopups } from "@/components/site/PagePopups";
 import { activeBanners } from "@/lib/banners";
-import { RAZIEH_PROFILE } from "@/lib/razieh-profile";
 import { PortfolioGrid } from "@/components/portfolio/PortfolioGrid";
 import { TrustBar } from "@/components/portfolio/TrustBar";
 import { PortfolioCollaboration, PortfolioIntro } from "@/components/portfolio/PortfolioIntro";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { EducationCard } from "@/components/cards/EducationCard";
 import { publicEducationItems } from "@/lib/academy/publication";
@@ -18,6 +18,7 @@ import { dictionaries } from "@/lib/i18n/dictionary";
 import type { Locale } from "@/lib/i18n/types";
 import { getUsedPortfolioCategories } from "@/lib/portfolio-categories";
 import { getEditableRouteMetadata } from "@/lib/site-seo";
+import { DEFAULT_PORTFOLIO_PROFILE, portfolioContentHref } from "@/lib/portfolio-page-content";
 import { StickyCta } from "@/components/ui/StickyCta";
 import { href } from "@/lib/utils";
 import {
@@ -46,6 +47,7 @@ export default async function PortfolioPage({
   const { locale } = await params;
   const { discipline } = await searchParams;
   const content = await getSite();
+  const portfolioProfile = content.portfolioProfile ?? DEFAULT_PORTFOLIO_PROFILE;
   const site = { ...content, portfolios: content.portfolios.filter(p => isStudioPortfolio(p) && isPublishedPortfolio(p)) };
   /* The portfolio placement shows one card under the hero. */
   const heroBanners = activeBanners(site.banners, { scope: "page", path: "/portfolio" }, { limit: 1 });
@@ -77,9 +79,6 @@ export default async function PortfolioPage({
     ...education.filter((item) => !item.featured && item.popular),
     ...education.filter((item) => !item.featured && !item.popular),
   ].slice(0, 3);
-
-  // Studio-specific media; never use an artist portfolio's first item as the hero.
-  const instructor = site.artists.find(artist => artist.id === "artist-razieh-khairipour");
 
   return (
     <>
@@ -116,11 +115,6 @@ export default async function PortfolioPage({
           src: heroFilm.src,
           poster: heroFilm.poster,
         }}
-        instructor={{
-          name: instructor?.name ?? RAZIEH_PROFILE.name,
-          profession: instructor?.profession ?? RAZIEH_PROFILE.role,
-          avatar: instructor?.avatar,
-        }}
         settings={content.portfolioHero}
       />
 
@@ -137,7 +131,7 @@ export default async function PortfolioPage({
         if (id === "intro") {
           return (
             <Fragment key="intro">
-              <PortfolioIntro locale={locale} copy={copy("intro")} />
+              <PortfolioIntro locale={locale} copy={copy("intro")} profile={portfolioProfile} />
               <PagePopups banners={banners} locale={locale} section="intro" />
             </Fragment>
           );
@@ -146,24 +140,46 @@ export default async function PortfolioPage({
         if (id === "works") {
           return (
             <Fragment key="works">
-              <section id="works" data-plate className="section-plate container-x scroll-mt-[calc(var(--header-h)+1rem)] px-5 pb-12 pt-16 sm:px-8 md:px-10">
-                <p className="text-label flex items-center gap-3 text-accent">
-                  <span className="inline-block h-px w-6 bg-accent/60" />
-                  {localizedCopy(copy("works"), "eyebrow", locale, locale === "fa" ? "آثار و پروژه‌ها" : "Works & projects")}
-                </p>
-                <h2 className="mt-4 font-display text-h2 text-balance">
-                  {localizedCopy(copy("works"), "title", locale, locale === "fa" ? "آثار منتخب و روایت‌های طراحی" : "Selected works & design stories")}
-                </h2>
-                <p className="mt-3 max-w-2xl text-body-lg text-foreground-secondary">
-                  {localizedCopy(
-                    copy("works"),
-                    "description",
-                    locale,
-                    locale === "fa"
-                      ? "نگاهی به طراحی پترن، ساخت پارچه، ترکیب رنگ و پروژه‌های پوشیدنی و فضایی."
-                      : "A look at pattern design, textile making, colour, and wearable or spatial work.",
-                  )}
-                </p>
+              {/* masthead: eyebrow on a rule, giant title beside a ruled note */}
+              <section id="works" data-plate className="container-x relative scroll-mt-[calc(var(--header-h)+1rem)] px-5 pb-12 pt-16 sm:px-8 md:px-10">
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute top-[5.5rem] start-[-1rem] hidden select-none text-[10rem] leading-none text-transparent lg:block"
+                  style={{ fontFamily: "var(--font-serif)", WebkitTextStroke: "1.5px rgba(15,109,97,0.20)" }}
+                >
+                  {locale === "fa" ? "۰۴" : "04"}
+                </span>
+
+                <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
+                  <p className="flex items-center gap-3 text-label text-accent">
+                    <span className="inline-block h-px w-6 bg-accent/60" />
+                    {localizedCopy(copy("works"), "eyebrow", locale, locale === "fa" ? "آثار و پروژه‌ها" : "Works & projects")}
+                  </p>
+                  <p className="hidden text-label text-muted sm:block" dir={locale === "fa" ? "ltr" : "rtl"}>
+                    {localizedCopy(
+                      copy("works"),
+                      "eyebrow",
+                      locale === "fa" ? "en" : "fa",
+                      locale === "fa" ? "Works & projects" : "آثار و پروژه‌ها",
+                    )}
+                  </p>
+                </div>
+
+                <div className="relative z-10 mt-9 grid gap-7 lg:grid-cols-12 lg:gap-12">
+                  <h2 className="font-display text-balance text-[clamp(2rem,4.6vw,4.25rem)] leading-[1.15] lg:col-span-7">
+                    {localizedCopy(copy("works"), "title", locale, locale === "fa" ? "آثار منتخب و روایت‌های طراحی" : "Selected works & design stories")}
+                  </h2>
+                  <p className="max-w-2xl text-body-lg leading-relaxed text-foreground-secondary lg:col-span-5 lg:max-w-none lg:self-end lg:border-s lg:border-border lg:ps-8">
+                    {localizedCopy(
+                      copy("works"),
+                      "description",
+                      locale,
+                      locale === "fa"
+                        ? "نگاهی به طراحی پترن، ساخت پارچه، ترکیب رنگ و پروژه‌های پوشیدنی و فضایی."
+                        : "A look at pattern design, textile making, colour, and wearable or spatial work.",
+                    )}
+                  </p>
+                </div>
               </section>
 
               <PagePopups banners={banners} locale={locale} section="works" />
@@ -183,39 +199,68 @@ export default async function PortfolioPage({
         if (id === "academy") {
           if (!academyItems.length) return null;
           return (
-            <section key="academy" className="bg-background-secondary">
-              <div className="container-x section-y">
+            <Fragment key="academy">
+              {/* Academy follows the works section's flat editorial masthead and quiet card plate. */}
+              <section id="academy" data-plate className="container-x relative scroll-mt-[calc(var(--header-h)+1rem)] px-5 pb-12 pt-16 sm:px-8 md:px-10">
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute top-[5.5rem] start-[-1rem] hidden select-none text-[10rem] leading-none text-transparent lg:block"
+                  style={{ fontFamily: "var(--font-serif)", WebkitTextStroke: "1.5px rgba(15,109,97,0.20)" }}
+                >
+                  {locale === "fa" ? "۰۵" : "05"}
+                </span>
+
                 <PagePopups banners={banners} locale={locale} section="academy" />
-                <SectionHeader
-                  eyebrow={localizedCopy(copy("academy"), "eyebrow", locale, locale === "fa" ? "آکادمی آتلیه رزی" : "Rosie Atelier Academy")}
-                  title={localizedCopy(copy("academy"), "title", locale, locale === "fa" ? "این تکنیک‌ها را در آکادمی یاد بگیرید" : "Learn these techniques at the academy")}
-                  description={localizedCopy(
-                    copy("academy"),
-                    "description",
-                    locale,
-                    locale === "fa"
-                      ? "همان روش‌هایی که پشت این آثار است — از طراحی موتیف و تکرار بی‌درز تا رنگ و مقیاس برای کاغذدیواری و پارچه — در قالب دوره، کارگاه و رویداد زنده."
-                      : "The same methods behind these works — motif design, seamless repeats, colour and scale for wallpaper and textile — as courses, workshops and live events.",
-                  )}
-                  href={`${href(locale, "/academy")}?from=portfolio`}
-                  hrefLabel={locale === "fa" ? "همه دوره‌های آکادمی" : "All academy courses"}
-                />
-                <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
+                  <p className="flex items-center gap-3 text-label text-accent">
+                    <span className="inline-block h-px w-6 bg-accent/60" />
+                    {localizedCopy(copy("academy"), "eyebrow", locale, locale === "fa" ? "آکادمی آتلیه رزی" : "Rosie Atelier Academy")}
+                  </p>
+                  <p className="hidden text-label text-muted sm:block" dir={locale === "fa" ? "ltr" : "rtl"}>
+                    {localizedCopy(copy("academy"), "eyebrow", locale === "fa" ? "en" : "fa", locale === "fa" ? "Rosie Atelier Academy" : "آکادمی آتلیه رزی")}
+                  </p>
+                </div>
+
+                <div className="relative z-10 mt-9 grid gap-7 lg:grid-cols-12 lg:gap-12">
+                  <h2 className="font-display text-balance text-[clamp(2rem,4.6vw,4.25rem)] leading-[1.15] lg:col-span-7">
+                    {localizedCopy(copy("academy"), "title", locale, locale === "fa" ? "این تکنیک‌ها را در آکادمی یاد بگیرید" : "Learn these techniques at the academy")}
+                  </h2>
+                  <div className="max-w-2xl text-body-lg leading-relaxed text-foreground-secondary lg:col-span-5 lg:max-w-none lg:self-end lg:border-s lg:border-border lg:ps-8">
+                    <p>
+                      {localizedCopy(
+                        copy("academy"),
+                        "description",
+                        locale,
+                        locale === "fa"
+                          ? "همان روش‌هایی که پشت این آثار است — از طراحی موتیف و تکرار بی‌درز تا رنگ و مقیاس برای کاغذدیواری و پارچه — در قالب دوره، کارگاه و رویداد زنده."
+                          : "The same methods behind these works — motif design, seamless repeats, colour and scale for wallpaper and textile — as courses, workshops and live events.",
+                      )}
+                    </p>
+                    <Link href={`${href(locale, "/academy")}?from=portfolio`} className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors hover:text-accent">
+                      {locale === "fa" ? "همه دوره‌های آکادمی" : "All academy courses"}
+                      <ArrowUpRight className="h-4 w-4 rtl-flip" />
+                    </Link>
+                  </div>
+                </div>
+              </section>
+
+              <section data-plate className="section-plate container-x px-5 pb-20 pt-10 sm:px-8 md:px-10">
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
                   {academyItems.map((item, index) => (
                     <Reveal key={item.id} delay={index * 70}>
                       <EducationCard item={item} />
                     </Reveal>
                   ))}
                 </div>
-              </div>
-            </section>
+              </section>
+            </Fragment>
           );
         }
 
         if (id === "collaboration") {
           return (
             <Fragment key="collaboration">
-              <PortfolioCollaboration locale={locale} copy={copy("collaboration")} />
+              <PortfolioCollaboration locale={locale} copy={copy("collaboration")} profile={portfolioProfile} />
               <PagePopups banners={banners} locale={locale} section="collaboration" />
             </Fragment>
           );
@@ -224,16 +269,16 @@ export default async function PortfolioPage({
       })}
 
       <StickyCta
-        label={locale === "fa" ? "از دیدن آثار به یادگیری برسید" : "From the work to the craft"}
+        label={portfolioProfile.stickyCta.label[locale]}
         primary={{
-          label: locale === "fa" ? "دوره‌های آکادمی" : "Academy courses",
-          href: `${href(locale, "/academy")}?from=portfolio`,
+          label: portfolioProfile.stickyCta.primaryLabel[locale],
+          href: portfolioContentHref(locale, portfolioProfile.stickyCta.primaryHref, "/academy?from=portfolio"),
         }}
         secondary={{
-          label: locale === "fa" ? "درخواست همکاری" : "Start a project",
-          href: `${href(locale, "/start")}?from=portfolio`,
+          label: portfolioProfile.stickyCta.secondaryLabel[locale],
+          href: portfolioContentHref(locale, portfolioProfile.stickyCta.secondaryHref, "/start?from=portfolio"),
         }}
-        watchId="works"
+        watchId={portfolioProfile.stickyCta.watchId}
       />
     </>
   );

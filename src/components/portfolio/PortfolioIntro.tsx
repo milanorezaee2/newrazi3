@@ -2,26 +2,28 @@ import Image from "@/components/ui/SiteImage";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { StatCounter } from "@/components/ui/StatCounter";
-import { RAZIEH_PROFILE } from "@/lib/razieh-profile";
+import { DEFAULT_PORTFOLIO_PROFILE, portfolioContentHref, type PortfolioProfileContent } from "@/lib/portfolio-page-content";
 import type { Locale } from "@/lib/i18n/types";
-import { cn, href, t } from "@/lib/utils";
+import { cn, t } from "@/lib/utils";
 import { localizedCopy, type PageSectionCopy } from "@/lib/page-settings";
 import { Quote } from "lucide-react";
 
 /**
- * The founder's dossier — four acts instead of one long column:
+ * The founder's introduction — an editorial spread:
  *
- *   stage     a full-bleed ink band right after the breath: the eyebrow, the
- *             oversized name over its outlined counterpart, the byline, the
- *             manifesto set on ink, the portrait, and the counters ticking
- *             along the stage floor
- *   ۰۱ درباره  the biography as a reading column — drop-capped lead, justified
- *             body — beside a sticky dossier rail carrying the disciplines and
- *             the signature, closed by the two actions
- *   ۰۲ مسیر   the professional path as nodes on a single line (vertical on
- *             mobile, a horizontal rail on desktop)
- *   ۰۳ نگاه   the facts as editorial rows — label left, value right — and the
- *             wide jade bridge back to the gallery
+ *   breath    the separator between the hero and the dossier (kept)
+ *   hero      the eyebrow row, the oversized two-line name beside an arch
+ *             portrait (the outlined name slides out from behind it), the
+ *             byline rule, and a vertical latin rail on the reading edge
+ *   quote     a full-bleed ink strip carrying the manifesto over a faint
+ *             lattice pattern — the motif the studio works in
+ *   ۰۱ درباره  the biography as a reading column — drop-capped lead, method
+ *             paragraph, the founder's own voice, the academy paragraph and
+ *             the three actions — beside marginal notes (Field / Method /
+ *             Practice / Studio)
+ *   stats     one baseline row of counters between two strong rules
+ *   ۰۲ مسیر   the professional path: outlined periods over nodes on a line
+ *   ۰۳ نگاه   the facts as editorial rows, closed by the jade academy bridge
  *
  * Server-rendered (the copy is plain data in `@/lib/razieh-profile`), so every
  * line of the introduction is present in the first HTML response.
@@ -40,17 +42,32 @@ function Chapter({ index, title, className }: { index: string; title: string; cl
   );
 }
 
-export function PortfolioIntro({ locale, copy = {} }: { locale: Locale; copy?: PageSectionCopy }) {
-  const p = RAZIEH_PROFILE;
+/** The faint lattice the studio repeats — inline so no extra request is made. */
+const LATTICE =
+  `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M36 6 66 36 36 66 6 36Z' fill='none' stroke='%238fd0c4' stroke-opacity='0.18'/%3E%3Ccircle cx='36' cy='36' r='3.5' fill='%238fd0c4' fill-opacity='0.18'/%3E%3Cpath d='M0 0 10 10M72 0 62 10M0 72 10 62M72 72 62 62' stroke='%238fd0c4' stroke-opacity='0.13'/%3E%3C/svg%3E")`;
+
+/** Deep teal wash behind the manifesto: gradient, glow, lattice — layered. */
+const MANIFESTO_BG = `${LATTICE}, radial-gradient(55% 75% at 78% 25%, rgba(143,208,196,0.18), rgba(143,208,196,0) 70%), linear-gradient(135deg, #0e5b52 0%, #0a423c 55%, #062b28 100%)`;
+
+export function PortfolioIntro({ locale, copy = {}, profile }: { locale: Locale; copy?: PageSectionCopy; profile?: PortfolioProfileContent }) {
+  const p = profile ?? DEFAULT_PORTFOLIO_PROFILE;
+  const bio = p.bio.length ? p.bio : DEFAULT_PORTFOLIO_PROFILE.bio;
   const fa = locale === "fa";
   /* The panel can override the founder's headline and one-line role. */
   const name = localizedCopy(copy, "title", locale, t(p.name, locale));
   const role = localizedCopy(copy, "description", locale, t(p.role, locale));
   /* The outlined line under the name is the same name in the other script. */
   const ghost = fa ? p.latin : p.name.fa;
-  const personalHref = p.personalPortfolio.href.startsWith("#")
-    ? p.personalPortfolio.href
-    : href(locale, p.personalPortfolio.href);
+  /* The name breaks after its first word — the editorial stagger of the spread. */
+  const nameCut = name.indexOf(" ");
+  const nameLine1 = nameCut > 0 ? name.slice(0, nameCut) : name;
+  const nameLine2 = nameCut > 0 ? name.slice(nameCut + 1) : "";
+  /* The lead's opening word floats, set large in jade. */
+  const lead = t(bio[0], locale);
+  const leadCut = lead.indexOf(" ");
+  const leadOpening = leadCut > 0 ? lead.slice(0, leadCut) : lead;
+  const leadRest = leadCut > 0 ? lead.slice(leadCut) : "";
+  const academyHref = portfolioContentHref(locale, p.academyBridge.href, "/academy");
 
   return (
     <>
@@ -67,227 +84,299 @@ export function PortfolioIntro({ locale, copy = {} }: { locale: Locale; copy?: P
         <span className="h-px flex-1 bg-gradient-to-l from-transparent to-border" />
       </div>
 
-      {/* ================= act I — the ink stage ================= */}
+      {/* ================= the editorial hero ================= */}
       <section
         id="about"
-        data-plate
-        className="relative isolate overflow-hidden scroll-mt-[calc(var(--header-h)+1rem)] bg-primary text-white"
+        className="relative scroll-mt-[calc(var(--header-h)+1rem)]"
       >
-        {/* a jade wash echoing the hero, and a hairline down the far edge */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(58%_65%_at_80%_30%,rgba(143,208,196,0.14)_0%,rgba(19,41,59,0)_72%)]"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-y-0 end-[6%] hidden w-px bg-gradient-to-b from-transparent via-white/20 to-transparent lg:block"
-        />
+        <div className="container-x relative px-5 pb-4 pt-6 sm:px-8 md:px-10">
+          {/* the vertical rail on the reading edge */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute top-32 start-0 hidden flex-col items-center gap-4 lg:flex"
+          >
+            <span
+              className="text-[11.5px] uppercase tracking-[0.28em] text-[#8b949d]"
+              style={{ writingMode: "vertical-rl", transform: "rotate(180deg)", fontFamily: "var(--font-serif)" }}
+            >
+              Atelier Rosie · Founder
+            </span>
+            <span className="h-[150px] w-px bg-gradient-to-b from-accent to-transparent" />
+            <span
+              className="text-[11.5px] uppercase tracking-[0.28em] text-[#8b949d]"
+              style={{ writingMode: "vertical-rl", transform: "rotate(180deg)", fontFamily: "var(--font-serif)" }}
+            >
+              {fa ? "Since ۱۳۸۸" : "Since 2009"}
+            </span>
+          </div>
 
-        <div className="container-x relative px-5 pt-12 sm:px-8 md:px-10 md:pt-16">
+          {/* eyebrow row — bilingual, as everywhere on the site */}
           <Reveal>
-            <div className="flex items-center justify-between gap-4 border-b border-white/15 pb-4">
-              <p className="flex items-center gap-3 text-label text-[#8fd0c4]">
-                <span className="inline-block h-px w-6 bg-[#8fd0c4]/60" />
+            <div className="flex items-center justify-between gap-4 border-b border-border pb-4">
+              <p className="flex items-center gap-3 text-label text-accent">
+                <span className="inline-block h-px w-6 bg-accent/60" />
                 {t(p.eyebrow, locale)}
               </p>
-              {/* the same eyebrow in the other language, set small */}
-              <p className="text-label hidden text-white/40 sm:block" dir={fa ? "ltr" : "rtl"}>
+              <p className="hidden text-label text-muted sm:block" dir={fa ? "ltr" : "rtl"}>
                 {t(p.eyebrow, fa ? "en" : "fa")}
               </p>
             </div>
           </Reveal>
 
-          <div className="mt-8 grid gap-9 md:mt-10 lg:grid-cols-12 lg:items-end lg:gap-12">
-            {/* ---------- the name, the byline, the manifesto ---------- */}
-            <div className="min-w-0 lg:col-span-7">
+          <div className="mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_348px] lg:items-end lg:gap-12">
+            {/* ---------- the name, staggered over two lines ---------- */}
+            <div className="relative min-w-0 lg:pb-14">
               <Reveal>
                 <h2
-                  className={`font-display text-balance ${fa ? "text-[clamp(2.75rem,7vw,5.75rem)] leading-[1.1]" : "text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[1.05]"}`}
+                  className={`font-display text-balance ${fa ? "text-[clamp(3.25rem,9vw,9.2rem)]" : "text-[clamp(2.5rem,6vw,6.5rem)]"}`}
                 >
-                  {name}
+                  <span className="block">{nameLine1}</span>
+                  {nameLine2 && <span className="block lg:ms-[14%]">{nameLine2}</span>}
                 </h2>
+                {/* the outlined counterpart, sliding out from behind the portrait */}
                 <p
                   aria-hidden
                   dir={fa ? "ltr" : "rtl"}
-                  className="mt-2 select-none text-[clamp(1.35rem,3vw,2.75rem)] leading-[1.25] text-transparent"
+                  className={cn(
+                    "absolute bottom-[64px] hidden select-none whitespace-nowrap text-transparent lg:block",
+                    fa ? "left-[-13rem]" : "right-[-13rem]",
+                  )}
                   style={{
-                    fontFamily: fa ? "var(--font-serif)" : "var(--font-fa-display)",
-                    WebkitTextStroke: "1px rgba(255,255,255,0.32)",
+                    fontFamily: "var(--font-serif)",
+                    WebkitTextStroke: "1px rgba(19,41,59,0.42)",
+                    fontSize: "clamp(1.75rem,3vw,3.25rem)",
+                    lineHeight: 1.2,
                   }}
                 >
                   {ghost}
                 </p>
-                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/15 pt-5 text-body-sm text-white/65">
-                  <span>{role}</span>
-                  {fa && (
-                    <>
-                      <span aria-hidden className="text-white/30">
-                        ·
-                      </span>
-                      <span dir="ltr">{p.latin}</span>
-                    </>
-                  )}
-                </div>
               </Reveal>
 
-              <Reveal delay={80}>
-                <figure className="mt-8 border-s-2 border-[#8fd0c4] ps-5 sm:ps-6">
-                  <Quote className="h-5 w-5 text-[#8fd0c4]" aria-hidden strokeWidth={1.75} />
-                  <blockquote
-                    className="mt-3 text-balance text-[clamp(1.35rem,2.6vw,2.1rem)] leading-[1.65] text-white/95"
-                    style={{ fontFamily: fa ? "var(--font-fa-display)" : "var(--font-serif)" }}
-                  >
-                    «{t(p.pullQuote, locale)}»
-                  </blockquote>
-                  <figcaption className="mt-4 flex items-center gap-3 text-caption text-white/50">
-                    <span aria-hidden className="h-px w-6 bg-white/30" />
-                    {name}
-                  </figcaption>
-                </figure>
-              </Reveal>
             </div>
 
-            {/* ---------- the portrait ---------- */}
-            <Reveal delay={120} className="lg:col-span-5">
-              <figure className="min-w-0">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-white/10 bg-white/5">
+            {/* ---------- the arch portrait ---------- */}
+            <Reveal delay={120} className="relative z-10">
+              <figure className="max-w-[360px] lg:max-w-none">
+                <div className="relative aspect-[3/3.9] overflow-hidden rounded-b-[18px] rounded-t-[140px] border border-border bg-background-secondary shadow-soft lg:rounded-t-[170px]">
                   <Image
-                    src="/images/portfolios/pf-process.jpg"
+                    src={p.portraitSrc}
                     alt={t(p.portraitAlt, locale)}
                     fill
                     priority
                     quality={100}
-                    sizes="(min-width: 1024px) 40vw, 92vw"
+                    sizes="(min-width: 1024px) 348px, 90vw"
                     className="object-cover"
                   />
-                  <span className="absolute bottom-4 start-4 rounded-full bg-accent px-4 py-2 text-caption font-semibold text-accent-foreground shadow-medium">
+                  <span className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-accent px-4 py-2 text-caption font-semibold text-accent-foreground shadow-medium">
                     {t(p.since, locale)}
                   </span>
                 </div>
-                <figcaption className="mt-3 flex items-center gap-3 text-caption text-white/50">
-                  <span aria-hidden className="h-px w-5 shrink-0 bg-white/30" />
+                <figcaption className="mt-3 flex items-center gap-3 text-caption text-muted">
+                  <span aria-hidden className="h-px w-5 shrink-0 bg-border" />
                   {t(p.portraitCaption, locale)}
                 </figcaption>
               </figure>
             </Reveal>
           </div>
 
-          {/* ---------- the counters along the stage floor ---------- */}
-          <Reveal delay={60} className="mt-10 border-t border-white/15 pb-8 pt-6 md:mt-14 md:pb-10 md:pt-7">
-            <div className="grid grid-cols-2 md:grid-cols-4 md:divide-x md:divide-white/12 rtl:divide-x-reverse">
-              {p.stats.map((stat) => (
-                <div
-                  key={stat.label.en}
-                  className="border-t border-white/10 px-2 pt-5 text-center first:border-t-0 first:pt-0 [&:nth-child(2)]:border-t-0 [&:nth-child(2)]:pt-0 md:border-t-0 md:px-5 md:pt-0"
-                >
-                  <StatCounter
-                    raw={t(stat.value, locale)}
-                    fa={fa}
-                    className="font-display block text-[clamp(1.9rem,3.4vw,3rem)] tabular text-[#8fd0c4]"
-                  />
-                  <p className="mt-2.5 text-caption text-white/55">{t(stat.label, locale)}</p>
-                </div>
-              ))}
+          {/* ---------- the byline, full width under the spread ---------- */}
+          <Reveal delay={60}>
+            <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-foreground/80 pt-5 text-body-sm">
+              <p className="text-foreground-secondary">
+                <span className="font-semibold text-foreground">{role}</span>
+                {fa && (
+                  <>
+                    <span aria-hidden className="mx-2 text-muted">
+                      ·
+                    </span>
+                    <span dir="ltr" className="text-muted">
+                      {p.latin}
+                    </span>
+                  </>
+                )}
+              </p>
+              <p
+                dir="ltr"
+                className="text-xs uppercase tracking-[0.22em] text-muted"
+                style={{ fontFamily: "var(--font-serif)" }}
+              >
+                {p.latin} — {t(p.latinRole, locale)}
+              </p>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* ================= act II — the article ================= */}
-      <section className="container-x px-5 pb-14 pt-14 sm:px-8 md:px-10 md:pt-20">
-        <Chapter index={fa ? "۰۱" : "01"} title={fa ? "دربارهٔ راضیه" : "About Razieh"} />
-
-        <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* the reading column */}
-          <div className="min-w-0 lg:col-span-7 xl:col-span-8">
-            {/* lead — the opening word floats, set large in jade: the
-                editorial device works in both scripts without splitting a
-                Persian letter away from its word */}
-            <Reveal>
-              {(() => {
-                const lead = t(p.bio[0], locale);
-                const cut = lead.indexOf(" ");
-                const opening = cut > 0 ? lead.slice(0, cut) : lead;
-                const rest = cut > 0 ? lead.slice(cut) : "";
-                return (
-                  <p className="text-[clamp(1.125rem,1.5vw,1.3rem)] leading-[1.95] text-foreground">
-                    <span
-                      className="float-start me-3 mt-1 text-[clamp(2.1rem,3vw,2.75rem)] leading-[1.05] text-accent"
-                      style={{ fontFamily: fa ? "var(--font-fa-display)" : "var(--font-serif)" }}
-                    >
-                      {opening}
-                    </span>
-                    {rest}
-                  </p>
-                );
-              })()}
-            </Reveal>
-
-            {/* the rest of the biography */}
-            <Reveal delay={80} className="prose-ra mt-6 text-justify">
-              {p.bio.slice(1).map((paragraph) => (
-                <p key={paragraph.en}>{t(paragraph, locale)}</p>
-              ))}
-            </Reveal>
-
-            {/* actions */}
-            <Reveal delay={120} className="mt-9 flex flex-wrap gap-3">
-              <Button href="#works" variant="primary">
-                {t(p.ctaWorks, locale)}
-              </Button>
-              <Button href={href(locale, "/start")} variant="outline">
-                {t(p.ctaStart, locale)}
-              </Button>
-            </Reveal>
-          </div>
-
-          {/* ---------- the dossier rail: disciplines + signature, sticky ---------- */}
-          <aside className="lg:col-span-5 xl:col-span-4">
-            <div className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
-              <Reveal delay={60}>
-                <div className="rounded-2xl border border-border bg-surface p-6 shadow-soft">
-                  <p className="text-label text-muted">{t(p.expertiseLabel, locale)}</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {p.disciplines.map((d) => (
-                      <span
-                        key={d.en}
-                        className="rounded-full border border-border bg-background-secondary px-3.5 py-1.5 text-caption text-foreground-secondary"
-                      >
-                        {t(d, locale)}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="mt-6 border-t border-border pt-5">
-                    <div className="flex items-center gap-4">
-                      <div className="min-w-0">
-                        <p className="font-display text-h4">{name}</p>
-                        <p className="mt-1 text-caption text-muted">{t(p.signatureRole, locale)}</p>
-                      </div>
-                      <span
-                        className="ms-auto text-h3 text-accent/40"
-                        style={{ fontFamily: "var(--font-serif)", letterSpacing: "0.18em" }}
-                      >
-                        {p.monogram}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-          </aside>
+      {/* ================= the manifesto, full-bleed on ink ================= */}
+      <section
+        className="relative isolate overflow-hidden text-white"
+        style={{
+          backgroundImage: MANIFESTO_BG,
+          backgroundSize: "72px 72px, cover, cover",
+        }}
+      >
+        <div className="container-x relative px-5 py-16 text-center sm:px-8 md:px-10 md:py-20">
+          <Reveal>
+            <figure className="mx-auto max-w-3xl">
+              <span
+                aria-hidden
+                className="block text-[4.5rem] leading-[0.5] text-[#8fd0c4]"
+                style={{ fontFamily: "var(--font-serif)" }}
+              >
+                ”
+              </span>
+              <blockquote
+                className="mt-8 text-balance text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.75]"
+                style={{ fontFamily: fa ? "var(--font-fa-display)" : "var(--font-serif)" }}
+              >
+                «{t(p.pullQuote, locale)}»
+              </blockquote>
+              <figcaption className="mt-6 flex items-center justify-center gap-3 text-caption text-white/50">
+                <span aria-hidden className="h-px w-6 bg-white/35" />
+                {name}
+              </figcaption>
+            </figure>
+          </Reveal>
         </div>
       </section>
 
-      {/* ================= act III — the path on a line ================= */}
-      <section className="border-y border-border bg-background-secondary">
-        <div className="container-x py-14">
-          <Chapter index={fa ? "۰۲" : "02"} title={t(p.timelineTitle, locale)} />
+      {/* ================= ۰۱ — the reading column ================= */}
+      <section data-plate className="relative overflow-hidden">
+        <div className="container-x relative px-5 pb-16 pt-14 sm:px-8 md:px-10 md:pt-20">
+          {/* the chapter numeral, outlined, living in the margin */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -top-1 start-[-1.5rem] hidden select-none text-[17rem] leading-none text-transparent lg:block"
+            style={{ fontFamily: "var(--font-serif)", WebkitTextStroke: "1.5px rgba(15,109,97,0.22)" }}
+          >
+            {fa ? "۰۱" : "01"}
+          </span>
 
-          <ol className="relative mt-9 grid gap-9 md:grid-cols-4 md:gap-6">
+          <div className="relative z-10 mt-6 grid gap-12 lg:grid-cols-[minmax(0,640px)_minmax(0,1fr)] lg:gap-16">
+            <div className="min-w-0">
+              <Chapter index={fa ? "۰۱" : "01"} title={t(p.aboutTitle, locale)} />
+
+              {/* lead — the opening word floats, set large in jade */}
+              <Reveal>
+                <p className="mt-8 text-justify text-[clamp(1.125rem,1.5vw,1.3rem)] leading-[1.95] text-foreground">
+                  <span
+                    className="float-start me-3 mt-1 text-[clamp(2.1rem,3vw,2.75rem)] leading-[1.05] text-accent"
+                    style={{ fontFamily: fa ? "var(--font-fa-display)" : "var(--font-serif)" }}
+                  >
+                    {leadOpening}
+                  </span>
+                  {leadRest}
+                </p>
+              </Reveal>
+
+              {/* the method — later paragraphs remain editable as a list in the panel */}
+              {bio[1] && (
+                <Reveal delay={80}>
+                  <p className="mt-6 text-justify text-[1.0625rem] leading-[2.05] text-foreground-secondary">
+                    {t(bio[1], locale)}
+                  </p>
+                </Reveal>
+              )}
+
+              {/* the founder's own voice */}
+              <Reveal delay={80}>
+                <figure className="mt-7 border-s-2 border-accent ps-5 sm:ps-6">
+                  <Quote className="h-5 w-5 text-accent" aria-hidden strokeWidth={1.75} />
+                  <blockquote className="mt-3 text-justify text-[clamp(1.0625rem,1.4vw,1.2rem)] leading-[1.95] text-foreground">
+                    {t(p.firstPerson, locale)}
+                  </blockquote>
+                  <figcaption className="mt-3 flex items-center gap-3 text-caption text-muted">
+                    <span aria-hidden className="h-px w-5 bg-accent/50" />
+                    {t(p.firstPersonSig, locale)}
+                  </figcaption>
+                </figure>
+              </Reveal>
+
+              {/* additional biography paragraphs */}
+              {bio.slice(2).map((paragraph, index) => (
+                <Reveal key={`bio-${index + 2}`} delay={80 + index * 40}>
+                  <p className="mt-6 text-justify text-[1.0625rem] leading-[2.05] text-foreground-secondary">
+                    {t(paragraph, locale)}
+                  </p>
+                </Reveal>
+              ))}
+
+              {/* the three actions */}
+              <Reveal delay={120} className="mt-9 flex flex-wrap items-center gap-3">
+                <Button href="#works" variant="accent">
+                  {t(p.ctaWorks, locale)}
+                </Button>
+                <Button href={portfolioContentHref(locale, p.ctaStartHref, "/start")} variant="outline">
+                  {t(p.ctaStart, locale)}
+                </Button>
+                <a
+                  href={academyHref}
+                  className="inline-flex h-10 items-center gap-2 px-2 text-sm font-semibold text-accent"
+                >
+                  {t(p.ctaAcademy, locale)}
+                  <span aria-hidden>←</span>
+                </a>
+              </Reveal>
+            </div>
+
+            {/* ---------- the marginal notes ---------- */}
+            <aside className="min-w-0">
+              <Reveal delay={60} className="lg:pt-16">
+                {p.sideNotes.map((note) => (
+                  <div key={note.k.en} className="border-t border-border py-4">
+                    <p
+                      dir="ltr"
+                      className="text-[11px] uppercase tracking-[0.2em] text-accent"
+                      style={{ fontFamily: "var(--font-serif)" }}
+                    >
+                      {t(note.k, locale)}
+                    </p>
+                    <p className="mt-1.5 text-justify text-sm leading-[1.8] text-foreground-secondary">{t(note.v, locale)}</p>
+                  </div>
+                ))}
+              </Reveal>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= the counters, one baseline row ================= */}
+      <section className="border-y border-foreground/80">
+        <div className="container-x px-5 py-8 sm:px-8 md:px-10 md:py-10">
+          <div className="grid grid-cols-2 md:grid-cols-4 md:divide-x md:divide-border rtl:divide-x-reverse">
+            {p.stats.map((stat) => (
+              <div
+                key={stat.label.en}
+                className="border-t border-border px-2 pt-5 text-center first:border-t-0 first:pt-0 [&:nth-child(2)]:border-t-0 [&:nth-child(2)]:pt-0 md:border-t-0 md:px-5 md:pt-0"
+              >
+                <StatCounter
+                  raw={t(stat.value, locale)}
+                  fa={fa}
+                  className="font-display block text-[clamp(1.9rem,3.6vw,3.25rem)] tabular text-accent"
+                />
+                <p className="mt-2 text-caption text-muted">{t(stat.label, locale)}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================= ۰۲ — the path, outlined periods over the line ================= */}
+      <section className="border-b border-border bg-background-secondary">
+        <div className="container-x relative px-5 py-14 sm:px-8 md:px-10">
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -top-1 start-[-1.5rem] hidden select-none text-[17rem] leading-none text-transparent lg:block"
+            style={{ fontFamily: "var(--font-serif)", WebkitTextStroke: "1.5px rgba(15,109,97,0.22)" }}
+          >
+            {fa ? "۰۲" : "02"}
+          </span>
+          <Chapter index={fa ? "۰۲" : "02"} title={t(p.timelineTitle, locale)} className="relative z-10" />
+
+          <ol className="relative z-10 mt-9 grid gap-9 md:grid-cols-4 md:gap-6">
             {/* the rail: vertical on mobile, horizontal on desktop */}
             <span aria-hidden className="absolute bottom-0 start-[4.5px] top-3 w-px bg-border md:hidden" />
-            <span aria-hidden className="absolute inset-x-0 top-[5px] hidden h-px bg-border md:block" />
+            <span aria-hidden className="absolute inset-x-0 top-[49px] hidden h-px bg-border md:block" />
 
             {p.timeline.map((milestone, index) => (
               <li key={milestone.period.en} className="relative ps-6 md:ps-0">
@@ -295,28 +384,43 @@ export function PortfolioIntro({ locale, copy = {} }: { locale: Locale; copy?: P
                   aria-hidden
                   className="absolute start-0 top-[6px] h-2.5 w-2.5 rounded-full bg-accent ring-4 ring-background-secondary md:hidden"
                 />
+                {/* the period, outlined — the year as a display numeral */}
+                <p
+                  aria-hidden
+                  className="hidden whitespace-nowrap text-[1.75rem] leading-none text-transparent md:block"
+                  style={{ fontFamily: "var(--font-serif)", WebkitTextStroke: "1px rgba(19,41,59,0.5)" }}
+                >
+                  {t(milestone.period, locale)}
+                </p>
                 <span
                   aria-hidden
-                  className="mb-4 hidden h-2.5 w-2.5 rounded-full bg-accent ring-4 ring-background-secondary md:block"
+                  className="relative z-[1] mt-4 hidden h-2.5 w-2.5 rounded-full bg-accent ring-4 ring-background-secondary md:block"
                 />
-                <p className="text-label tabular text-accent">
-                  {t(milestone.period, locale)}
+                <p className="mt-3 text-label tabular text-accent">
+                  <span className="md:hidden">{t(milestone.period, locale)}</span>
                   <span className="ms-2 text-accent/40">{fa ? ["۰۱", "۰۲", "۰۳", "۰۴"][index] : `0${index + 1}`}</span>
                 </p>
-                <h4 className="mt-3 font-display text-h4">{t(milestone.title, locale)}</h4>
-                <p className="mt-2 text-body-sm text-foreground-secondary">{t(milestone.text, locale)}</p>
+                <h4 className="mt-2 font-display text-h4 md:mt-3">{t(milestone.title, locale)}</h4>
+                <p className="mt-2 text-justify text-body-sm text-foreground-secondary">{t(milestone.text, locale)}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* ================= act IV — at a glance ================= */}
-      <section className="container-x px-5 pb-16 pt-14 sm:px-8 md:px-10">
-        <Chapter index={fa ? "۰۳" : "03"} title={t(p.factsTitle, locale)} />
+      {/* ================= ۰۳ — the facts and the academy bridge ================= */}
+      <section className="container-x relative px-5 pb-16 pt-14 sm:px-8 md:px-10">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -top-1 start-[-1.5rem] hidden select-none text-[17rem] leading-none text-transparent lg:block"
+          style={{ fontFamily: "var(--font-serif)", WebkitTextStroke: "1.5px rgba(15,109,97,0.22)" }}
+        >
+          {fa ? "۰۳" : "03"}
+        </span>
+        <Chapter index={fa ? "۰۳" : "03"} title={t(p.factsTitle, locale)} className="relative z-10" />
 
         {/* the facts as editorial rows: label, value, one hairline each */}
-        <dl className="mt-8 grid gap-x-14 md:grid-cols-2">
+        <dl className="relative z-10 mt-8 grid gap-x-14 md:grid-cols-2">
           {p.facts.map((fact) => (
             <div
               key={fact.label.en}
@@ -328,17 +432,17 @@ export function PortfolioIntro({ locale, copy = {} }: { locale: Locale; copy?: P
           ))}
         </dl>
 
-        {/* the wide jade bridge back to the gallery */}
+        {/* the jade bridge to the academy */}
         <Reveal className="mt-10 flex flex-col gap-4 rounded-2xl bg-accent px-6 py-5 text-accent-foreground sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-2xl">
-            <p className="text-label text-white/75">{t(p.personalPortfolio.label, locale)}</p>
-            <p className="mt-2 text-body-sm text-white/85">{t(p.personalPortfolio.note, locale)}</p>
+            <p className="text-label text-white/75">{t(p.academyBridge.label, locale)}</p>
+            <p className="mt-2 text-body-sm text-white/85">{t(p.academyBridge.note, locale)}</p>
           </div>
           <a
-            href={personalHref}
+            href={academyHref}
             className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-white px-5 text-[13px] font-semibold text-accent transition-colors hover:bg-white/90 sm:self-center"
           >
-            {fa ? "دیدن آثار منتخب" : "See selected works"}
+            {t(p.academyBridge.cta, locale)}
           </a>
         </Reveal>
       </section>
@@ -347,8 +451,8 @@ export function PortfolioIntro({ locale, copy = {} }: { locale: Locale; copy?: P
 }
 
 /** Closing band: how to work with the atelier and its founder. */
-export function PortfolioCollaboration({ locale, copy = {} }: { locale: Locale; copy?: PageSectionCopy }) {
-  const c = RAZIEH_PROFILE.collaboration;
+export function PortfolioCollaboration({ locale, copy = {}, profile }: { locale: Locale; copy?: PageSectionCopy; profile?: PortfolioProfileContent }) {
+  const c = (profile ?? DEFAULT_PORTFOLIO_PROFILE).collaboration;
   const title = localizedCopy(copy, "title", locale, t(c.title, locale));
   const text = localizedCopy(copy, "description", locale, t(c.text, locale));
 
@@ -364,13 +468,13 @@ export function PortfolioCollaboration({ locale, copy = {} }: { locale: Locale; 
             link.path.startsWith("mailto:") ? (
               <a
                 key={link.path}
-                href={link.path}
+                href={portfolioContentHref(locale, link.path, "/start", true)}
                 className="inline-flex items-center justify-center rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:border-foreground"
               >
                 {t(link.label, locale)}
               </a>
             ) : (
-              <Button key={link.path} href={href(locale, link.path)} variant="outline" size="sm">
+              <Button key={link.path} href={portfolioContentHref(locale, link.path, "/start", true)} variant="outline" size="sm">
                 {t(link.label, locale)}
               </Button>
             ),

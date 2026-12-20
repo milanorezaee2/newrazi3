@@ -5,10 +5,11 @@ import fs from 'node:fs';
 test('studio portfolio uses its own media hero and retains its introduction and works', () => {
   const page = fs.readFileSync('src/app/[locale]/portfolio/page.tsx', 'utf8');
   assert.match(page, /<PortfolioHero\s/);
-  assert.match(page, /<PortfolioIntro locale=\{locale\} copy=\{copy\("intro"\)\} \/>/);
+  assert.match(page, /<PortfolioIntro locale=\{locale\} copy=\{copy\("intro"\)\} profile=\{portfolioProfile\} \/>/);
   assert.match(page, /id="works"/);
   assert.doesNotMatch(page, /<PageHero\s/);
-  assert.match(page, /artist-razieh-khairipour/);
+  /* The studio's own cover, not an artist's first portfolio item. */
+  assert.match(page, /hero-back\.webp/);
 });
 test('hero media is available in the repository', () => {
   for (const file of ['public/images/hero/hero-back.webp', 'public/videos/academy/preview.mp4', 'public/images/portfolios/pf-process.jpg']) {

@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
-import { Film, Play, RotateCcw } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Play, RotateCcw } from "lucide-react";
 import type { Locale } from "@/lib/i18n/types";
 
 /** Click-to-play: no autoplay, modal, sound surprises or continuous background download. */
@@ -14,7 +14,7 @@ export function PortfolioHeroVideo({
   src: string;
   poster: string;
   locale: Locale;
-  /** Expands the preview toward the left on desktop, without shifting the instructor card. */
+  /** Expands the preview toward the left on desktop, without shifting the copy. */
   offsetLeft?: number;
 }) {
   const fa = locale === "fa";
@@ -23,6 +23,22 @@ export function PortfolioHeroVideo({
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
   const [duration, setDuration] = useState("");
+
+  /* Metadata can arrive before hydration reads the element; catch it either way. */
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const apply = () => {
+      const seconds = video.duration;
+      if (seconds && Number.isFinite(seconds))
+        setDuration(
+          `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`,
+        );
+    };
+    if (video.readyState >= 1) apply();
+    else video.addEventListener("loadedmetadata", apply, { once: true });
+    return () => video.removeEventListener("loadedmetadata", apply);
+  }, []);
 
   async function play() {
     const video = videoRef.current;
@@ -44,105 +60,82 @@ export function PortfolioHeroVideo({
     <div
       data-video-offset={Math.max(0, offsetLeft)}
       style={{ "--portfolio-video-offset": `${Math.max(0, offsetLeft)}px` } as CSSProperties}
-      className="portfolio-hero-video-frame overflow-hidden rounded-[20px] border border-[#16212b]/12 bg-white shadow-[0_18px_44px_-28px_rgba(22,33,43,0.45)]"
+      className="portfolio-hero-video-frame relative aspect-video overflow-hidden rounded-[20px] bg-black shadow-[0_30px_70px_-45px_rgba(0,0,0,0.9)]"
     >
-      <div className="flex items-center justify-between gap-3 border-b border-[#16212b]/8 bg-[#f8f5ee] px-5 py-3.5 text-[11px] text-[#4a5865]">
-        <span className="inline-flex items-center gap-2">
-          <Film className="h-3.5 w-3.5 text-[#0f6d61]" aria-hidden />
-          {fa ? "پیش‌نمایش ویدئویی" : "The video preview"}
-        </span>
-        <span className="tracking-[0.2em]" dir="ltr">
-          ROSIE / FILM
-        </span>
-      </div>
-      <div className="relative aspect-video bg-black">
-        <video
-          ref={videoRef}
-          src={src}
-          poster={poster}
-          controls={started && !failed}
-          playsInline
-          preload="metadata"
-          /*
-           * Browser extensions tag media elements (e.g. `jm_neat`) before React
-           * hydrates; without this, React 19 reports a permanent hydration
-           * mismatch against attributes the app never rendered.
-           */
-          suppressHydrationWarning
-          aria-label={
-            fa ? "ویدئوی پیش‌نمایش آتلیه رزی" : "Rosie Atelier preview video"
-          }
-          className={`h-full w-full ${started ? "object-contain" : "object-cover"}`}
-          onLoadedMetadata={() => {
-            const seconds = videoRef.current?.duration;
-            if (seconds && Number.isFinite(seconds))
-              setDuration(
-                `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`,
-              );
-          }}
-          onError={() => {
-            setFailed(true);
-            setLoading(false);
-          }}
-          onEnded={() => setStarted(false)}
-        />
-        {(!started || failed) && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/25 px-5">
-            <button
-              type="button"
-              onClick={play}
-              disabled={loading}
-              aria-label={
-                failed
-                  ? fa
-                    ? "تلاش دوباره برای پخش"
-                    : "Retry video"
-                  : fa
-                    ? "پخش پیش‌نمایش ویدئو"
-                    : "Play video preview"
-              }
-              className="group flex h-[76px] w-[76px] items-center justify-center rounded-full border border-white/70 bg-white/15 text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#0f6d61] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-wait"
-            >
-              {failed ? (
-                <RotateCcw className="h-6 w-6" aria-hidden />
-              ) : (
-                <Play className="ms-1 h-7 w-7 fill-current" aria-hidden />
-              )}
-            </button>
-            {loading && (
-              <p role="status" className="mt-3 text-xs text-white">
-                {fa ? "در حال بارگذاری…" : "Loading…"}
-              </p>
-            )}
-            {failed && (
-              <p
-                role="alert"
-                className="mt-3 rounded-lg bg-[#16212b]/80 px-3 py-2 text-center text-xs text-white"
-              >
-                {fa
-                  ? "ویدئو بارگذاری نشد؛ دوباره تلاش کنید."
-                  : "The video could not load. Please try again."}
-              </p>
-            )}
-          </div>
-        )}
-      </div>
-      <div className="flex items-center justify-between gap-4 px-5 py-4">
-        <div>
-          <p className="text-sm font-medium text-[#16212b]">
-            {fa ? "مکثی در دنیای نقش و رنگ" : "A moment in pattern & colour"}
-          </p>
-          <p className="mt-1 text-[11px] text-[#4a5865]">
-            {fa ? "ویدئوی پیش‌نمایش آتلیه" : "An atelier video preview"}
-          </p>
-        </div>
+      <video
+        ref={videoRef}
+        src={src}
+        poster={poster}
+        controls={started && !failed}
+        playsInline
+        preload="metadata"
+        /*
+         * Browser extensions tag media elements (e.g. `jm_neat`) before React
+         * hydrates; without this, React 19 reports a permanent hydration
+         * mismatch against attributes the app never rendered.
+         */
+        suppressHydrationWarning
+        aria-label={
+          fa ? "ویدئوی پیش‌نمایش آتلیه رزی" : "Rosie Atelier preview video"
+        }
+        className={`h-full w-full ${started ? "object-contain" : "object-cover"}`}
+        onError={() => {
+          setFailed(true);
+          setLoading(false);
+        }}
+        onEnded={() => setStarted(false)}
+      />
+
+      {/* مدت زمان — a small chip over the plate, before and during playback. */}
+      {duration && (
         <span
-          className="shrink-0 rounded-full border border-[#0f6d61]/25 bg-[#0f6d61]/8 px-3 py-1.5 text-[11px] tabular-nums font-medium text-[#0f6d61]"
+          className="pointer-events-none absolute top-3 end-3 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium tabular-nums text-white backdrop-blur-sm"
           dir="ltr"
         >
-          {duration || "PLAY"}
+          {duration}
         </span>
-      </div>
+      )}
+
+      {(!started || failed) && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/25 px-5">
+          <button
+            type="button"
+            onClick={play}
+            disabled={loading}
+            aria-label={
+              failed
+                ? fa
+                  ? "تلاش دوباره برای پخش"
+                  : "Retry video"
+                : fa
+                  ? "پخش پیش‌نمایش ویدئو"
+                  : "Play video preview"
+            }
+            className="group flex h-[76px] w-[76px] items-center justify-center rounded-full border border-white/70 bg-white/15 text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#0f6d61] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-wait"
+          >
+            {failed ? (
+              <RotateCcw className="h-6 w-6" aria-hidden />
+            ) : (
+              <Play className="ms-1 h-7 w-7 fill-current" aria-hidden />
+            )}
+          </button>
+          {loading && (
+            <p role="status" className="mt-3 text-xs text-white">
+              {fa ? "در حال بارگذاری…" : "Loading…"}
+            </p>
+          )}
+          {failed && (
+            <p
+              role="alert"
+              className="mt-3 rounded-lg bg-[#16212b]/80 px-3 py-2 text-center text-xs text-white"
+            >
+              {fa
+                ? "ویدئو بارگذاری نشد؛ دوباره تلاش کنید."
+                : "The video could not load. Please try again."}
+            </p>
+          )}
+        </div>
+      )}
     </div>
   );
 }

@@ -357,8 +357,9 @@ test("the public pages read section copy and rows from the panel settings", () =
 
   const intro = read("src/components/portfolio/PortfolioIntro.tsx");
   assert.match(intro, /localizedCopy\(copy, "title", locale, t\(p\.name, locale\)\)/);
-  /* The founder's portrait, stats and bio stay profile-driven. */
-  assert.match(intro, /RAZIEH_PROFILE/);
+  /* The founder's portrait, stats and bio stay CMS-profile-driven with the shipped profile as fallback. */
+  assert.match(intro, /DEFAULT_PORTFOLIO_PROFILE/);
+  assert.match(portfolio, /profile=\{portfolioProfile\}/);
 });
 
 test("«مدیریت صفحه‌ها» puts both pages and all their tabs in its own sidebar", () => {
@@ -461,13 +462,14 @@ test("misleading controls are gone: one text editor, honest fields, guarded togg
   /* «ظاهر و مدرس» no longer edits the hero copy — only the hero tab does. */
   assert.doesNotMatch(style, /label: "محتوای متنی"/);
   assert.doesNotMatch(style, /settings\.titleLine1Fa/);
-  assert.match(hero, /page === "portfolio" && \(\s*<>\s*<Field label="تیتر — خط دوم طلایی">/);
+  assert.match(hero, /page === "portfolio" \? \([\s\S]*?<Field label="تیتر — خط دوم سبزآبی">/);
 
   /* The curriculum section only owns its eyebrow; the course keeps its name. */
   const curriculum = content.slice(content.indexOf('id: "curriculum"'), content.indexOf('id: "videos"'));
   assert.match(curriculum, /fields: \["eyebrow"\]/);
   const academy = read("src/app/[locale]/academy/page.tsx");
-  assert.match(academy, /title=\{t\(featured\.title, locale\)\}/);
+  assert.match(academy, /titleFa: t\(featured\.title, "fa"\)/);
+  assert.match(academy, /titleEn: t\(featured\.title, "en"\)/);
   assert.doesNotMatch(academy, /localizedCopy\(copy\("curriculum"\), "title"/);
 
   /* Hiding the catalogue asks first, and shows how many cards it hides. */
