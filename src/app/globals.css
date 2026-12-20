@@ -5369,10 +5369,12 @@ html[lang="fa"] .site-footer__title {
 }
 
 .site-footer__wordmark span {
-  background: linear-gradient(180deg, rgba(143, 208, 196, 0.68), rgba(143, 208, 196, 0.14) 82%, transparent);
-  background-clip: text;
-  -webkit-background-clip: text;
-  opacity: 0.24;
+  background: none;
+  background-clip: border-box;
+  -webkit-background-clip: border-box;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  opacity: 1;
 }
 
 .site-footer__logo-image {
