@@ -218,19 +218,25 @@ export function Footer({
             <span aria-hidden="true" />
           </div>
           <div className="site-footer__trust-grid">
-            <div className="site-footer__trust-card">
-              <span className="site-footer__trust-icon" aria-hidden="true"><Shield className="h-5 w-5" /></span>
-              <span className="site-footer__trust-copy">
-                <strong>{fa ? "اینماد" : "eNAMAD"}</strong>
-                <small>{fa ? "جایگاه نمایش نماد اعتماد الکترونیکی" : "Trust mark display area"}</small>
+            <div className="site-footer__trust-card site-footer__trust-card--seal">
+              <span className="site-footer__trust-emblem site-footer__trust-emblem--seal" aria-hidden="true">
+                <Shield className="h-6 w-6" />
               </span>
+              <span className="site-footer__trust-copy">
+                <strong>{fa ? "نماد اعتماد الکترونیکی · اینماد" : "eNAMAD electronic trust mark"}</strong>
+                <small>{fa ? "محل درج نماد و شناسهٔ رسمی" : "Official badge and verification ID placement"}</small>
+              </span>
+              <span className="site-footer__trust-corner" aria-hidden="true" />
             </div>
-            <div className="site-footer__trust-card">
-              <span className="site-footer__trust-icon" aria-hidden="true"><Files className="h-5 w-5" /></span>
-              <span className="site-footer__trust-copy">
-                <strong>{fa ? "مجوزهای دیگر" : "Other licences"}</strong>
-                <small>{fa ? "جایگاه نمایش مجوزها و گواهی‌ها" : "Licences and certificates display area"}</small>
+            <div className="site-footer__trust-card site-footer__trust-card--documents">
+              <span className="site-footer__trust-emblem site-footer__trust-emblem--document" aria-hidden="true">
+                <Files className="h-6 w-6" />
               </span>
+              <span className="site-footer__trust-copy">
+                <strong>{fa ? "مجوزها و گواهی‌های دیگر" : "Other permits & certificates"}</strong>
+                <small>{fa ? "محل نمایش مدارک رسمی کسب‌وکار" : "Business permit display area"}</small>
+              </span>
+              <span className="site-footer__trust-corner" aria-hidden="true" />
             </div>
           </div>
         </section>
