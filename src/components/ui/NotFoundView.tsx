@@ -46,7 +46,7 @@ export function NotFoundView({ bare = false }: { bare?: boolean }) {
       {bare && (
         <header className="flex items-center justify-center pt-8">
           <Link href="/portfolio" className="font-display text-h3 tracking-tight text-foreground">
-            Rosy<span className="text-accent"> Atelie</span>
+            Rosy<span className="text-accent"> Atelier</span>
           </Link>
         </header>
       )}

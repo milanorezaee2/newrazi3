@@ -6,9 +6,9 @@ const read = (path) => fs.readFileSync(path, "utf8");
 
 test("public header retains a visible but disabled sign-in control", () => {
   const header = read("src/components/layout/Header.tsx");
-  assert.match(header, /disabled\s+aria-label=\{dict\.nav\.login\}\s+aria-disabled="true"/);
-  assert.match(header, /title=\{fa \? "ورود از اینجا غیرفعال است" : "Sign-in is disabled here"\}/);
-  assert.match(header, /user \? \([\s\S]*?<Link onClick=\{onClose\} href=\{href\(locale, "\/academy"\)\}[\s\S]*?\) : \([\s\S]*?<button type="button" disabled aria-disabled="true"/);
+  assert.match(header, /headerCopy\.showLogin \? \([\s\S]*?disabled[\s\S]*?aria-label=\{headerCopy\.loginLabel\[locale\]\}[\s\S]*?aria-disabled="true"/);
+  assert.match(header, /settings\.showLogin \? \([\s\S]*?<button type="button" disabled aria-disabled="true"/);
+  assert.match(header, /user \? \([\s\S]*?<Link onClick=\{onClose\} href=\{portfolioContentHref\(locale, settings\.accountHref, "\/academy"\)\}/);
   assert.doesNotMatch(header, /href=\{href\(locale, "\/login"\)\}/);
 });
 

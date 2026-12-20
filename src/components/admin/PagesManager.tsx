@@ -23,6 +23,7 @@ import { PagePreviewFilmsEditor } from "@/components/admin/PagePreviewFilmsEdito
 import { FilmSourceBadge, HeroFilmEditor } from "@/components/admin/HeroFilmEditor";
 import { PageSectionsEditor } from "@/components/admin/PageSectionsEditor";
 import { PortfolioEditorialManager } from "@/components/admin/PortfolioEditorialManager";
+import { PortfolioExactPreview } from "@/components/admin/PortfolioExactPreview";
 import { LibraryManager } from "@/components/admin/LibraryManager";
 import {
   resolveHeroFilm,
@@ -98,7 +99,7 @@ export function PagesManager({
 }: {
   data: SiteContent;
   update: (patch: Partial<SiteContent>) => void;
-  openAdminSection?: (section: "contact") => void;
+  openAdminSection?: (section: "portfolios" | "education" | "contact") => void;
   /** The panel's own save — the book shelf writes through it like every tab. */
   save: () => Promise<void>;
   saveErrorMessage?: string | null;
@@ -486,18 +487,21 @@ export function PagesManager({
                   onShowAll={() => writeSections(pages[page].sections.map((section) => ({ ...section, visible: true })))}
                 />
                 {page === "portfolio" && (
-                  <PortfolioEditorialManager
-                    profile={data.portfolioProfile ?? DEFAULT_PORTFOLIO_PROFILE}
-                    footer={data.footerContent ?? DEFAULT_FOOTER_CONTENT}
-                    onProfileChange={(portfolioProfile) => update({ portfolioProfile })}
-                    onFooterChange={(footerContent) => update({ footerContent })}
-                    onOpenManager={openAdminSection}
-                    sourceCounts={{
-                      works: data.portfolios.filter((work) => isStudioPortfolio(work) && isPublishedPortfolio(work)).length,
-                      academy: publicEducationItems(data.education ?? []).length,
-                      contact: data.contact?.channels?.filter((channel) => channel.enabled).length ?? 0,
-                    }}
-                  />
+                  <>
+                    <PortfolioEditorialManager
+                      profile={data.portfolioProfile ?? DEFAULT_PORTFOLIO_PROFILE}
+                      footer={data.footerContent ?? DEFAULT_FOOTER_CONTENT}
+                      onProfileChange={(portfolioProfile) => update({ portfolioProfile })}
+                      onFooterChange={(footerContent) => update({ footerContent })}
+                      onOpenManager={openAdminSection}
+                      sourceCounts={{
+                        works: data.portfolios.filter((work) => isStudioPortfolio(work) && isPublishedPortfolio(work)).length,
+                        academy: publicEducationItems(data.education ?? []).length,
+                        contact: data.contact?.channels?.filter((channel) => channel.enabled).length ?? 0,
+                      }}
+                    />
+                    <PortfolioExactPreview />
+                  </>
                 )}
               </>
             )}

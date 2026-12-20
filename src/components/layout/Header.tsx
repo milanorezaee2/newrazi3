@@ -7,8 +7,10 @@ import { useEffect, useRef, useState } from "react";
 import { useAuth, useLocale } from "@/components/providers/AppProviders";
 import SiteImage from "@/components/ui/SiteImage";
 import { SignOutButton } from "@/components/profile/SignOutButton";
-import { cn, href } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
+import { DEFAULT_HEADER_CONTENT, resolveHeaderContent, type HeaderContent } from "@/lib/site-chrome-content";
+import { portfolioContentHref } from "@/lib/portfolio-page-content";
 
 /** The announcement strip publishes its height; the header docks under it. */
 function announceHeight(): number {
@@ -23,11 +25,11 @@ function announceHeight(): number {
  * After the storefront was retired the public site is the academy and the
  * studio portfolio, so the navigation is exactly those two destinations.
  */
-export function Header() {
-  const { locale, dict } = useLocale();
+export function Header({ settings }: { settings?: HeaderContent }) {
+  const { locale } = useLocale();
+  const headerCopy = resolveHeaderContent(settings ?? DEFAULT_HEADER_CONTENT);
   const pathname = usePathname();
   const { user } = useAuth();
-  const fa = locale === "fa";
 
   const [scrolled, setScrolled] = useState(false);
   const [mobile, setMobile] = useState(false);
@@ -129,11 +131,11 @@ export function Header() {
     };
   }, [accountMenu]);
 
-  /* Portfolio leads: it introduces the studio, the academy is the next step. */
-  const links: { key: string; label: string; href: string }[] = [
-    { key: "portfolio", label: dict.nav.portfolio, href: href(locale, "/portfolio") },
-    { key: "academy", label: dict.nav.education, href: href(locale, "/academy") },
-  ];
+  const links = headerCopy.links.map((link) => ({
+    key: link.id,
+    label: link.label[locale],
+    href: portfolioContentHref(locale, link.href, "/portfolio"),
+  })).filter((link) => link.label.trim());
 
   return (
     <>
@@ -165,24 +167,22 @@ export function Header() {
             scrolled ? "h-14 sm:h-[var(--header-h-compact)]" : "h-16 sm:h-[var(--header-h)]",
           )}
         >
-          <Link href={href(locale, "/portfolio")} className="flex items-center shrink-0 group" aria-label={dict.brand}>
-            {overPhoto ? (
-              <SiteImage
-                src="/images/brand/rosy-atelier-lockup-filled.png"
-                alt=""
-                width={127}
-                height={34}
-                className="site-header__hero-logo transition-opacity duration-300 group-hover:opacity-75"
-              />
+          <Link href={portfolioContentHref(locale, headerCopy.brandHref, "/portfolio")} className="flex items-center shrink-0 group" aria-label={`${headerCopy.brandName}${headerCopy.brandStudio}`}>
+            {overPhoto && headerCopy.photoLogoSrc !== DEFAULT_HEADER_CONTENT.photoLogoSrc ? (
+              headerCopy.photoLogoSrc ? <SiteImage src={headerCopy.photoLogoSrc} alt="" width={137} height={35} className="site-header__hero-logo transition-opacity duration-300 group-hover:opacity-75" /> : null
             ) : (
               <Logo
-                tone="paper"
+                motion
+                tone={overPhoto ? "photo" : "paper"}
+                name={headerCopy.brandName}
+                studio={headerCopy.brandStudio}
+                ariaLabel={`${headerCopy.brandName}${headerCopy.brandStudio}`}
                 className="text-[17px] transition-opacity duration-300 text-foreground group-hover:opacity-75"
               />
             )}
           </Link>
 
-          <nav aria-label="Primary" className="hidden lg:flex items-center gap-1">
+          <nav aria-label={headerCopy.navigationLabel[locale]} className="hidden lg:flex items-center gap-1">
             {links.map((l) => {
               const active = pathname.startsWith(l.href);
               return (
@@ -208,7 +208,7 @@ export function Header() {
                 <button
                   type="button"
                   onClick={() => setAccountMenu((open) => !open)}
-                  aria-label={dict.nav.account}
+                  aria-label={headerCopy.accountLabel[locale]}
                   aria-haspopup="menu"
                   aria-expanded={accountMenu}
                   className={cn(
@@ -236,32 +236,32 @@ export function Header() {
                     </div>
                     {/* The panel is intentionally not linked from the public UI; reach it by URL only. */}
                     <div className="border-t border-border pt-1.5">
-                      <SignOutButton variant="menu" label={fa ? "خروج از حساب" : "Sign out"} />
+                      <SignOutButton variant="menu" label={headerCopy.signOutLabel[locale]} />
                     </div>
                   </div>
                 )}
               </div>
-            ) : (
+            ) : headerCopy.showLogin ? (
               <button
                 type="button"
                 disabled
-                aria-label={dict.nav.login}
+                aria-label={headerCopy.loginLabel[locale]}
                 aria-disabled="true"
-                title={fa ? "ورود از اینجا غیرفعال است" : "Sign-in is disabled here"}
+                title={headerCopy.loginLabel[locale]}
                 className={cn(
                   "hidden sm:flex h-10 cursor-not-allowed items-center gap-1.5 rounded-md px-2.5 text-sm opacity-45",
                   overPhoto ? "text-white/80" : "text-foreground-secondary",
                 )}
               >
                 <User className="h-[18px] w-[18px]" />
-                <span className="hidden md:inline">{dict.nav.login}</span>
+                <span className="hidden md:inline">{headerCopy.loginLabel[locale]}</span>
               </button>
-            )}
+            ) : null}
 
             <button
               type="button"
               onClick={() => setMobile((m) => !m)}
-              aria-label={mobile ? dict.nav.close : dict.nav.menu}
+              aria-label={mobile ? headerCopy.closeMenuLabel[locale] : headerCopy.menuLabel[locale]}
               aria-expanded={mobile}
               className={cn(
                 "lg:hidden flex h-10 w-10 items-center justify-center rounded-md",
@@ -274,19 +274,19 @@ export function Header() {
         </div>
       </header>
 
-      <MobileMenu open={mobile} onClose={() => setMobile(false)} links={links} />
+      <MobileMenu open={mobile} onClose={() => setMobile(false)} links={links} settings={headerCopy} />
     </>
   );
 }
 
-function MobileMenu({ open, onClose, links }: {
+function MobileMenu({ open, onClose, links, settings }: {
   open: boolean;
   onClose: () => void;
   links: { key: string; label: string; href: string }[];
+  settings: HeaderContent;
 }) {
-  const { locale, dict } = useLocale();
+  const { locale } = useLocale();
   const { user } = useAuth();
-  const fa = locale === "fa";
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -318,14 +318,14 @@ function MobileMenu({ open, onClose, links }: {
               </Link>
             ))}
             {user ? (
-              <Link onClick={onClose} href={href(locale, "/academy")} className="flex items-center justify-between border-b border-border py-4 font-display text-h2 text-foreground">
-                {fa ? "پنل حساب" : "My account"}
+              <Link onClick={onClose} href={portfolioContentHref(locale, settings.accountHref, "/academy")} className="flex items-center justify-between border-b border-border py-4 font-display text-h2 text-foreground">
+                {settings.accountLabel[locale]}
               </Link>
-            ) : (
-              <button type="button" disabled aria-disabled="true" title={fa ? "ورود از اینجا غیرفعال است" : "Sign-in is disabled here"} className="flex w-full cursor-not-allowed items-center justify-between border-b border-border py-4 text-start font-display text-h2 text-foreground opacity-45">
-                {dict.nav.login}
+            ) : settings.showLogin ? (
+              <button type="button" disabled aria-disabled="true" title={settings.loginLabel[locale]} className="flex w-full cursor-not-allowed items-center justify-between border-b border-border py-4 text-start font-display text-h2 text-foreground opacity-45">
+                {settings.loginLabel[locale]}
               </button>
-            )}
+            ) : null}
           </nav>
 
           {user && (
@@ -334,7 +334,7 @@ function MobileMenu({ open, onClose, links }: {
                 <p className="truncate text-sm font-medium">{user.name}</p>
                 <p className="truncate text-caption text-foreground-secondary" dir="ltr">{user.email}</p>
               </div>
-              <SignOutButton size="sm" />
+              <SignOutButton size="sm" label={settings.signOutLabel[locale]} />
             </div>
           )}
 

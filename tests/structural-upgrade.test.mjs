@@ -273,8 +273,10 @@ test("the header stays white for the whole hero and turns solid past it", () => 
   assert.match(header, /const overPhoto = heroBelow && !mobile;/, "the tone no longer depends on a 24px scroll");
   assert.doesNotMatch(header, /setScrolled\(window\.scrollY > 24\)[^\n]*\n[^\n]*transparent/, "no early switch on a scroll threshold");
 
-  /* Over the photograph: use the supplied white-and-jade lockup; on paper retain the standard ink logo. */
-  assert.match(header, /overPhoto \? \(\s*<SiteImage[\s\S]*?src="\/images\/brand\/rosy-atelier-lockup-filled\.png"[\s\S]*?\) : \(\s*<Logo[\s\S]*?tone="paper"/, "the supplied lockup appears on the hero and the standard logo remains on paper");
+  /* Custom managed lockups stay intact; the default lockup animates in photo or paper tone. */
+  assert.match(header, /overPhoto && headerCopy\.photoLogoSrc !== DEFAULT_HEADER_CONTENT\.photoLogoSrc/);
+  assert.match(header, /<SiteImage src=\{headerCopy\.photoLogoSrc\}/, "custom uploaded lockups remain usable on the hero");
+  assert.match(header, /<Logo\s+motion\s+tone=\{overPhoto \? "photo" : "paper"\}/, "the default lockup animates on both hero and paper headers");
   assert.match(header, /overPhoto \? "border-b border-transparent bg-transparent"/);
   assert.match(header, /from-\[#0a0d13\]\/45 via-\[#0a0d13\]\/18 to-transparent/);
 
@@ -299,8 +301,8 @@ test("the header stays white for the whole hero and turns solid past it", () => 
   const logo = read("src/components/layout/Logo.tsx");
   assert.match(logo, /tone\?: "paper" \| "photo"/);
   assert.match(logo, /photo: \{ ink: "#ffffff", jade: "#8fd0c4" \}/, "the photographic tone is white and pale jade");
-  assert.match(logo, /<span className="atelier-logo__name" style=\{\{ color: palette\.ink \}\}>Rosy<\/span>/, "Rosy takes the tone directly");
-  assert.match(logo, /<span className="atelier-logo__studio" style=\{\{ color: palette\.jade \}\}>Atelie<\/span>/, "and so does Atelie");
+  assert.match(logo, /<span className="atelier-logo__name" style=\{\{ color: palette\.ink \}\}>\{motion \? glyphs\(name, 0\) : name\}<\/span>/, "the managed brand name takes the tone directly and can reveal by glyph");
+  assert.match(logo, /<span className="atelier-logo__studio" style=\{\{ color: palette\.jade \}\}>\{motion \? glyphs\(studio, Array\.from\(name\)\.length\) : studio\}<\/span>/, "the studio name follows the same reveal");
   assert.match(logo, /fill: tone === "photo" \? "#a9e0d6"/, "the crest turns pale jade");
 
   /* The tone change rides the header's own 300ms ramp. */

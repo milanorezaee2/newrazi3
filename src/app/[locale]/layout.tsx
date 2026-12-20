@@ -131,7 +131,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
                     its height as `--announce-h`, which the header and the heroes
                     use to keep clear of it. */}
                 {bar && <SiteBarGate key={bar.id} banner={bar} locale={locale} />}
-                <Header key="header" />
+                <Header key="header" settings={site.headerContent} />
               </Fragment>
             }
             after={

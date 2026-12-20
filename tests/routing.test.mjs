@@ -23,11 +23,12 @@ test("the portfolio is the front door of the site", () => {
 
 test("navigation and the wordmark lead with the portfolio", () => {
   const header = read("src/components/layout/Header.tsx");
-  const portfolioIndex = header.indexOf('{ key: "portfolio"');
-  const academyIndex = header.indexOf('{ key: "academy"');
-  assert.ok(portfolioIndex > -1 && academyIndex > -1, "both destinations are in the header");
-  assert.ok(portfolioIndex < academyIndex, "the portfolio link comes first");
-  assert.match(header, /<Link href=\{href\(locale, "\/portfolio"\)\} className="flex items-center shrink-0 group"/);
+  const defaults = read("src/lib/site-chrome-content.ts");
+  const portfolioIndex = defaults.indexOf('id: "portfolio"');
+  const academyIndex = defaults.indexOf('id: "academy"');
+  assert.ok(portfolioIndex > -1 && academyIndex > -1, "both destinations are in the header defaults");
+  assert.ok(portfolioIndex < academyIndex, "the portfolio link comes first by default");
+  assert.match(header, /portfolioContentHref\(locale, headerCopy\.brandHref, "\/portfolio"\)/);
 
   const footer = read("src/components/layout/Footer.tsx");
   assert.ok(

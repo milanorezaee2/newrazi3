@@ -3290,7 +3290,7 @@ html[lang="fa"] .pf-hero-title span {
 }
 
 /* ──────────────────────────────────────────────────────────────────────────
-   RosyAtelie animated wordmark
+   Rosy Atelier animated wordmark
    A fine-line atelier crest draws on first, followed by a polished wordmark.
    ────────────────────────────────────────────────────────────────────────── */
 .atelier-logo {
@@ -3322,6 +3322,11 @@ html[lang="fa"] .pf-hero-title span {
   overflow: visible;
 }
 
+/* Lift the full-size crest slightly so the R sits optically level with “Rosy”. */
+.atelier-logo--wordmark .atelier-logo__symbol {
+  transform: translateY(-2px);
+}
+
 .atelier-logo--mark .atelier-logo__symbol {
   width: 100%;
   height: 100%;
@@ -3330,8 +3335,13 @@ html[lang="fa"] .pf-hero-title span {
 .atelier-logo__ring,
 .atelier-logo__orbit,
 .atelier-logo__seed,
-.atelier-logo__leaf {
+.atelier-logo__leaf,
+.atelier-logo__badge-fill {
   transition: stroke 300ms var(--ease-out, ease), fill 300ms var(--ease-out, ease), opacity 300ms var(--ease-out, ease);
+}
+
+.atelier-logo__badge-fill {
+  fill: var(--accent);
 }
 
 .atelier-logo__ring {
@@ -3383,7 +3393,7 @@ html[lang="fa"] .pf-hero-title span {
   fill: currentColor;
   stroke: none;
   font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
-  font-size: 26.5px;
+  font-size: 30px;
   font-weight: 400;
   transform-box: fill-box;
   transform-origin: center;
@@ -3491,6 +3501,128 @@ html[lang="fa"] .pf-hero-title span {
   transform: scaleX(1);
   transform-origin: left center;
   animation: atelier-logo-rule 0.62s 0.66s var(--ease-out) both;
+}
+
+/* Every ten seconds the crest starts centered over its own lockup, waits one
+   second after the R has appeared, then settles into its left-hand slot. Letters
+   follow the move, one by one. */
+.atelier-logo--motion {
+  --atelier-symbol-size: 2.14em;
+  display: inline-grid;
+  grid-template-columns: var(--atelier-symbol-size) auto;
+  align-items: center;
+  gap: 0.42em;
+}
+
+.atelier-logo--motion::before {
+  content: "";
+  grid-column: 1;
+  width: var(--atelier-symbol-size);
+  height: var(--atelier-symbol-size);
+}
+
+.atelier-logo--motion .atelier-logo__symbol {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--atelier-symbol-size);
+  height: var(--atelier-symbol-size);
+  transform: translate(-50%, -50%);
+  animation: atelier-logo-mark-settle 10s var(--ease-out) both;
+}
+
+.atelier-logo--motion .atelier-logo__wordmark {
+  grid-column: 2;
+}
+
+.atelier-logo--motion .atelier-logo__ring {
+  animation: atelier-logo-draw 0.62s var(--ease-out) both;
+}
+
+.atelier-logo--motion .atelier-logo__orbit {
+  animation: none;
+  opacity: 0;
+}
+
+.atelier-logo--motion .atelier-logo__monogram {
+  animation: atelier-logo-letter 0.42s 0.48s var(--ease-out) both;
+}
+
+.atelier-logo--motion .atelier-logo__wordmark::after {
+  display: none;
+  animation: none;
+}
+
+.atelier-logo--motion .atelier-logo__name,
+.atelier-logo--motion .atelier-logo__studio {
+  clip-path: none;
+  animation: none;
+}
+
+.atelier-logo--motion .atelier-logo__glyph {
+  display: inline-block;
+  opacity: 0;
+  animation: atelier-logo-glyph-in 0.2s var(--atelier-glyph-delay, 2.5s) var(--ease-out) both;
+}
+
+.atelier-logo--motion .atelier-logo__rule {
+  animation-delay: 2.65s;
+}
+
+@keyframes atelier-logo-mark-settle {
+  0%, 19% { left: 50%; transform: translate(-50%, calc(-50% - 2px)) scale(1.12); }
+  24%, 100% { left: 0; transform: translate(0, calc(-50% - 2px)) scale(1); }
+}
+
+@keyframes atelier-logo-glyph-in {
+  from { opacity: 0; transform: translateY(0.18em); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 767px) {
+  .site-header .atelier-logo--motion,
+  .site-footer .atelier-logo--motion {
+    --atelier-symbol-size: 1.9em;
+    gap: 0.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atelier-logo--motion {
+    display: inline-flex;
+    gap: 0.42em;
+  }
+
+  .atelier-logo--motion::before {
+    display: none;
+  }
+
+  .atelier-logo--motion .atelier-logo__symbol {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: translateY(-2px);
+  }
+
+  .atelier-logo--motion .atelier-logo__wordmark {
+    grid-column: auto;
+  }
+
+  .atelier-logo--motion .atelier-logo__ring,
+  .atelier-logo--motion .atelier-logo__monogram,
+  .atelier-logo--motion .atelier-logo__glyph,
+  .atelier-logo--motion .atelier-logo__leaf,
+  .atelier-logo--motion .atelier-logo__leaf-vein,
+  .atelier-logo--motion .atelier-logo__seed {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+    stroke-dashoffset: 0;
+  }
+
+  .atelier-logo--motion .atelier-logo__orbit {
+    display: none;
+  }
 }
 
 @keyframes atelier-logo-draw {
@@ -5379,7 +5511,7 @@ html[lang="fa"] .site-footer__title {
 
 .site-footer__logo-image {
   display: block;
-  width: 127px;
+  width: 137px;
   height: 35px;
   object-fit: contain;
   object-position: right center;
@@ -5387,22 +5519,22 @@ html[lang="fa"] .site-footer__title {
 
 @media (max-width: 767px) {
   .site-footer__logo-image {
-    width: 120px;
-    height: 33px;
+    width: 130px;
+    height: 35px;
   }
 }
 
 .site-header__hero-logo {
   display: block;
-  width: 127px;
+  width: 137px;
   height: 35px;
   object-fit: contain;
 }
 
 @media (max-width: 767px) {
   .site-header__hero-logo {
-    width: 120px;
-    height: 33px;
+    width: 130px;
+    height: 35px;
   }
 }
 

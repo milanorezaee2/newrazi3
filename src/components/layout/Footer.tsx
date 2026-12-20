@@ -16,7 +16,8 @@ import {
 import { useLocale } from "@/components/providers/AppProviders";
 import { isoToJalali } from "@/lib/jalali";
 import { href } from "@/lib/utils";
-import { DEFAULT_FOOTER_CONTENT, portfolioContentHref, type FooterContent } from "@/lib/portfolio-page-content";
+import { DEFAULT_FOOTER_CONTENT, portfolioContentHref, resolveFooterContent, splitFooterWordmark, type FooterContent } from "@/lib/portfolio-page-content";
+import { Logo } from "@/components/layout/Logo";
 
 /**
  * The site's closing page.
@@ -39,7 +40,6 @@ import { DEFAULT_FOOTER_CONTENT, portfolioContentHref, type FooterContent } from
  * so the panel keeps its own identity in both light and dark themes.
  */
 
-const EMAIL = "hello@rosieatelier.com";
 
 type Door = { label: string; href: string };
 /** One real category of the site, as the server already resolved it. */
@@ -58,9 +58,10 @@ export function Footer({
   /** Editorial strings/logo configured from Page management → Portfolio → Sections. */
   settings?: FooterContent;
 } = {}) {
-  const { locale, dict } = useLocale();
+  const { locale } = useLocale();
   const fa = locale === "fa";
-  const footerCopy = settings ?? DEFAULT_FOOTER_CONTENT;
+  const footerCopy = resolveFooterContent(settings);
+  const footerLogoWords = splitFooterWordmark(footerCopy.wordmark);
   const year = new Date().getFullYear();
   const jalaliYear = isoToJalali(new Date().toISOString())?.jy ?? 1404;
 
@@ -94,9 +95,9 @@ export function Footer({
     .slice(0, 3);
   const contactDoors: Door[] = liveContactDoors.length
     ? liveContactDoors
-    : [{ label: EMAIL, href: `mailto:${EMAIL}` }];
+    : [{ label: footerCopy.contactEmail, href: `mailto:${footerCopy.contactEmail}` }];
 
-  const columns: { index: string; title: string; doors: Door[] }[] = [
+  const legacyColumns: { index: string; title: string; doors: Door[] }[] = [
     {
       index: "۰۱",
       title: footerCopy.studioColumnTitle[locale],
@@ -130,6 +131,16 @@ export function Footer({
       doors: contactDoors,
     },
   ];
+  const columns = footerCopy.columns
+    ? footerCopy.columns.map((column, index) => ({
+        index: String(index + 1).padStart(2, "0").replace(/\d/g, (digit) => Number(digit).toLocaleString("fa-IR")),
+        title: column.title[locale],
+        doors: column.links.map((link) => ({
+          label: link.label[locale],
+          href: portfolioContentHref(locale, link.href, "/portfolio", true),
+        })),
+      }))
+    : legacyColumns;
 
   return (
     <footer className="site-footer" dir={fa ? "rtl" : "ltr"}>
@@ -167,8 +178,12 @@ export function Footer({
         {/* ── The four columns of doors ── */}
         <div className="site-footer__grid">
           <div className="site-footer__brand">
-            <Link href={href(locale, "/")} className="site-footer__brand-link" aria-label={dict.brand}>
-              <SiteImage src={footerCopy.logoSrc} alt="" width={127} height={34} className="site-footer__logo-image" />
+            <Link href={href(locale, "/")} className="site-footer__brand-link" aria-label={footerCopy.wordmark}>
+              {footerCopy.logoSrc === DEFAULT_FOOTER_CONTENT.logoSrc ? (
+                <Logo motion name={footerLogoWords.name} studio={footerLogoWords.studio} ariaLabel={footerCopy.wordmark} className="text-[17px]" />
+              ) : footerCopy.logoSrc ? (
+                <SiteImage src={footerCopy.logoSrc} alt="" width={137} height={35} className="site-footer__logo-image" />
+              ) : null}
             </Link>
             <p className="site-footer__about">{footerCopy.brandDescription[locale]}</p>
             <div className="site-footer__social-row">
@@ -199,7 +214,7 @@ export function Footer({
               <ul className="site-footer__door-list">
                 {column.doors.map((door) => (
                   <li key={`${column.title}-${door.href}-${door.label}`}>
-                    <Link href={door.href} className="site-footer__door" dir={door.label === EMAIL ? "ltr" : undefined}>
+                    <Link href={door.href} className="site-footer__door" dir={door.href.startsWith("mailto:") ? "ltr" : undefined}>
                       <span className="site-footer__door-label">{door.label}</span>
                       <span className="site-footer__door-rule" aria-hidden="true" />
                     </Link>
@@ -253,9 +268,9 @@ export function Footer({
           </div>
 
           <div className="site-footer__controls">
-            <a href={`mailto:${EMAIL}`} className="site-footer__control" dir="ltr">
+            <a href={`mailto:${footerCopy.contactEmail}`} className="site-footer__control" dir="ltr">
               <Mail className="h-4 w-4" aria-hidden="true" />
-              <span>{EMAIL}</span>
+              <span>{footerCopy.contactEmail}</span>
             </a>
           </div>
         </div>
@@ -263,7 +278,7 @@ export function Footer({
         <div className="site-footer__fineprint">
           <p>
             © {year}
-            {fa && <> · {jalaliYear.toLocaleString("fa-IR")}</>} {dict.brand} — {dict.footer.rights}
+            {fa && <> · {jalaliYear.toLocaleString("fa-IR")}</>} {footerCopy.copyrightText[locale]}
           </p>
           <p>{footerCopy.location[locale]}</p>
         </div>
