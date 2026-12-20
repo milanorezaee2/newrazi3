@@ -398,6 +398,21 @@ export type BannerSurface =
   | { scope: "page"; path: string }
   | { scope: "course" };
 
+/**
+ * These legacy campaign records are retained verbatim in the content store and
+ * admin panel, but are intentionally no longer served to public visitors.
+ * Keeping this as a presentation rule avoids mutating seed, snapshot, or live
+ * content (including Redis-backed installations).
+ */
+const PUBLICLY_SUPPRESSED_BANNER_IDS = new Set([
+  "banner-webinar",
+  "banner-portfolio-campaign",
+]);
+
+function isPubliclySuppressedBanner(banner: Banner): boolean {
+  return PUBLICLY_SUPPRESSED_BANNER_IDS.has(banner.id);
+}
+
 /** Sub-pages a placement covers; `top` covers everything below it. */
 const PLACEMENT_MATCH: Record<BannerPlacement, string[]> = {
   top: [],
@@ -469,6 +484,7 @@ export function activeBanners(
   const now = options.now ?? Date.now();
   const limit = options.limit ?? 1;
   return (banners ?? [])
+    .filter((banner) => !isPubliclySuppressedBanner(banner))
     .filter((banner) => bannerState(banner, now) === "published")
     .filter((banner) => (banner.layout ?? "bar") !== "modal")
     .filter((banner) => bannerServes(banner, surface))
@@ -489,6 +505,7 @@ export function isBar(banner: Banner): boolean {
 /** The live site-wide bar (highest priority wins). */
 export function activeBar(banners: Banner[] | undefined, now: Date | number = Date.now()): Banner | undefined {
   return (banners ?? [])
+    .filter((banner) => !isPubliclySuppressedBanner(banner))
     .filter(isBar)
     .filter((banner) => bannerState(banner, now) === "published")
     .sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0))[0];
@@ -538,6 +555,7 @@ export function popupsForPage(
 ): Banner[] {
   const now = options.now ?? Date.now();
   return (banners ?? [])
+    .filter((banner) => !isPubliclySuppressedBanner(banner))
     .filter((banner) => bannerTab(banner) === "popup")
     .filter((banner) => bannerState(banner, now) === "published")
     .filter((banner) => {
