@@ -5405,3 +5405,107 @@ html[lang="fa"] .site-footer__title {
     height: 33px;
   }
 }
+
+/* Footer trust / permit slots: reserved for verified owner-supplied marks. */
+.site-footer__trust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--ft-line);
+  padding-block: 1.25rem 1.5rem;
+}
+
+.site-footer__trust-heading {
+  display: flex;
+  min-width: max-content;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--ft-accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.site-footer__trust-heading > span {
+  width: 1.5rem;
+  height: 1px;
+  background: color-mix(in srgb, var(--ft-accent) 65%, transparent);
+}
+
+.site-footer__trust-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.site-footer__trust-card {
+  display: flex;
+  min-width: min(100%, 15rem);
+  min-height: 4.25rem;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid rgba(220, 233, 226, 0.18);
+  border-radius: 0.5rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
+  padding: 0.65rem 0.85rem;
+}
+
+.site-footer__trust-icon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(143, 208, 196, 0.28);
+  border-radius: 0.45rem;
+  background: rgba(143, 208, 196, 0.08);
+  color: var(--ft-accent);
+}
+
+.site-footer__trust-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.site-footer__trust-copy strong {
+  color: var(--ft-fg);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.site-footer__trust-copy small {
+  color: var(--ft-faint);
+  font-size: 0.6875rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 767px) {
+  .site-footer__trust {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .site-footer__trust-grid {
+    width: 100%;
+    gap: 0.55rem;
+  }
+
+  .site-footer__trust-card {
+    min-width: 0;
+    gap: 0.55rem;
+    padding: 0.6rem;
+  }
+
+  .site-footer__trust-icon {
+    width: 2.15rem;
+    height: 2.15rem;
+  }
+
+  .site-footer__trust-copy small {
+    font-size: 0.625rem;
+  }
+}

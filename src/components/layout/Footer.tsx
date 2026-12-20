@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import SiteImage from "@/components/ui/SiteImage";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, Files, Mail, Shield } from "lucide-react";
 import { ChannelIcon } from "@/components/contact/ChannelIcon";
 import {
   channelHref,
@@ -210,6 +210,30 @@ export function Footer({
             </nav>
           ))}
         </div>
+
+        {/* Official trust marks and licences are intentionally empty slots until real credentials are supplied. */}
+        <section className="site-footer__trust" aria-label={fa ? "نمادها و مجوزها" : "Trust marks and licences"}>
+          <div className="site-footer__trust-heading">
+            <h3>{fa ? "نمادها و مجوزها" : "Trust marks & licences"}</h3>
+            <span aria-hidden="true" />
+          </div>
+          <div className="site-footer__trust-grid">
+            <div className="site-footer__trust-card">
+              <span className="site-footer__trust-icon" aria-hidden="true"><Shield className="h-5 w-5" /></span>
+              <span className="site-footer__trust-copy">
+                <strong>{fa ? "اینماد" : "eNAMAD"}</strong>
+                <small>{fa ? "جایگاه نمایش نماد اعتماد الکترونیکی" : "Trust mark display area"}</small>
+              </span>
+            </div>
+            <div className="site-footer__trust-card">
+              <span className="site-footer__trust-icon" aria-hidden="true"><Files className="h-5 w-5" /></span>
+              <span className="site-footer__trust-copy">
+                <strong>{fa ? "مجوزهای دیگر" : "Other licences"}</strong>
+                <small>{fa ? "جایگاه نمایش مجوزها و گواهی‌ها" : "Licences and certificates display area"}</small>
+              </span>
+            </div>
+          </div>
+        </section>
 
         {/* ── The engraving: the name, drawn wide ── */}
         <div className="site-footer__wordmark" aria-hidden="true">
