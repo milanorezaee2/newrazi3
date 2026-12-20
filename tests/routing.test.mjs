@@ -14,8 +14,10 @@ test("the portfolio is the front door of the site", () => {
   /* The public site is Persian only: `/` is rewritten onto the portfolio, and
      any language prefix is a legacy address that redirects away. */
   const middleware = read("src/middleware.ts");
-  assert.match(middleware, /NextResponse\.rewrite\(url\)/);
+  assert.match(middleware, /NextResponse\.rewrite\(url, \{ request: \{ headers: rewriteHeaders \} \}\)/);
   assert.match(middleware, /NextResponse\.redirect\(url, 308\)/);
+  assert.match(middleware, /x-rosie-internal-locale-rewrite/);
+  assert.match(middleware, /prefixed && isInternalLocaleRewrite/);
   assert.match(middleware, /pathname\.match\(\/\^\\\/\(fa\|en\)/);
 });
 
