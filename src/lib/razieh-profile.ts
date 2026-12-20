@@ -26,6 +26,12 @@ export interface ProfileMilestone {
   text: Localized;
 }
 
+/** A short marginal note beside the reading column. The key stays Latin. */
+export interface ProfileSideNote {
+  k: Localized;
+  v: Localized;
+}
+
 export const RAZIEH_PROFILE = {
   eyebrow: L("معرفی بنیان‌گذار", "About the founder"),
 
@@ -50,27 +56,23 @@ export const RAZIEH_PROFILE = {
 
   since: L("از سال ۱۳۸۸", "Studio practice since 2009"),
 
-  /** The complete introduction, in order. */
+  /**
+   * The introduction, in order: the lead (drop-capped), the method, and the
+   * teaching/academy paragraph. The first-person block sits between the
+   * second and third paragraphs on the page.
+   */
   bio: [
     L(
-      "راضیه خیری‌پور طراح پترن، کاغذدیواری، پارچه و پرده است؛ طراحی که کارش را از دل نقوش ایرانی و منطق تکرار آغاز می‌کند و آن را تا کف کارگاه‌های تولید امروز پیش می‌برد. بیش از پانزده سال است که در فاصله‌ی میان دو جهان کار می‌کند: از یک‌سو پژوهش و آموزش آکادمیک هنرهای تزئینی، و از سوی دیگر طراحیِ کاربردی برای دیوار، پارچه و فضا.",
-      "Razieh Kheiripour is a pattern, wallpaper, textile and drapery designer who begins her work inside Iranian ornament and the logic of repetition, and takes it all the way to the floor of today's production workshops. For more than fifteen years she has worked in the space between two worlds: academic research and teaching in the decorative arts on one side, and applied design for walls, textiles and space on the other.",
+      "راضیه خیری‌پور طراح پترن، کاغذدیواری، پارچه و پرده است؛ پانزده سال در فاصلهٔ میان پژوهش و آموزش دانشگاهی هنرهای تزئینی و طراحیِ کاربردی برای دیوار، پارچه و فضا کار کرده است — از نقش‌مایهٔ ایرانی تا کف کارگاه‌های تولید امروز.",
+      "Razieh Kheiripour is a pattern, wallpaper, textile and drapery designer who has spent fifteen years between university research and teaching in the decorative arts and applied design for walls, textiles and space — from Iranian ornament to the floor of today's production workshops.",
     ),
     L(
-      "نقطه‌ی شروع کار او همیشه نقش‌مایه است: بوته، اسلیمی، گل و مرغ، ترنج و هندسه‌های اسلامی. این نقش‌مایه‌ها در استودیوی او بازخوانی می‌شوند — ساده‌تر، سبک‌تر و آماده‌ی تکرار بی‌پایان؛ تا جایی که از یک اسکچ روی کاغذ به یک پترن بی‌درزِ آماده‌ی چاپ دیجیتال، یک رول کاغذدیواری یا یک پرده‌ی دوخته‌شده تبدیل شوند.",
-      "Her starting point is always the motif itself: boteh, arabesque, gol-o-morgh, medallion and Islamic geometry. In her studio those motifs are re-read — lighter, simpler, ready for endless repetition — until a sketch on paper becomes a seamless digital print file, a roll of wallpaper, or a finished drapery panel.",
+      "روش او تکنیک‌محور است: طراحی و اسکچ دستی، رنگ‌آمیزی با گواش و آبرنگ، دیجیتال‌سازی و ساخت تکرار هندسی، و اصلاح رنگ بر اساس روش تولید. خروجی نهایی برای او یک تصویر قشنگ نیست؛ محصولی قابل تولید است که باید هم روی دیوار درست بنشیند و هم در کارگاه قابل تکرار باشد.",
+      "Her method is technique-led: hand sketching, gouache and watercolour studies, digitising and building the repeating geometry, and colour-correcting for each production route. The outcome is never just a pretty image; it is a manufacturable product that must sit right on the wall and repeat reliably in the workshop.",
     ),
     L(
-      "روش او تکنیک‌محور است: طراحی و اسکچ دستی، رنگ‌آمیزی با گواش و آبرنگ، دیجیتالی‌کردن و ساخت تکرار هندسی، آماده‌سازی فایل‌های رزولوشن بالا و اصلاح رنگ بر اساس روش تولید — از چاپ دیجیتال تا بافت پارچه. برای او خروجی نهایی یک تصویر قشنگ نیست؛ یک محصولِ قابل تولید است که باید هم روی دیوار درست بنشیند و هم در انبار و کارگاه قابل تکرار باشد.",
-      "Her method is technique-led: hand sketching, gouache and watercolour studies, digitising and building the repeating geometry, preparing high-resolution deliverables and colour-correcting for each production route — from digital printing to woven texture. To her the outcome is never just a pretty image; it is a manufacturable product that must sit right on the wall and repeat reliably in the workshop.",
-    ),
-    L(
-      "تدریس و پژوهش بخش جدانشدنی کار اوست: انتقال تجربه‌ی کارگاه طراحی پترن به دانشجویان هنرهای تزئینی و همراهی پروژه‌های عملی تا مرحله‌ی تولید. همین تجربه در آکادمی آتلیه رزی به‌شکل درس، کارگاه و جلسه‌ی زنده در اختیار طراحان جوان‌تر قرار می‌گیرد.",
-      "Teaching and research are inseparable from her practice: carrying the pattern-design workshop into the classroom for decorative-arts students, and following practical projects through to production. That same experience is what the Rosie Atelier Academy offers younger designers today as courses, workshops and live sessions.",
-    ),
-    L(
-      "آتلیه رزی حاصل همین نگاه است؛ جایی که آثار او در کنار آثار طراحان مستقل دیگر عرضه می‌شود، سفارش‌های سازمانی و تولید سفارشی پذیرفته می‌شود و مسیرِ دیده‌شدن و درآمد منصفانه برای طراحان باز می‌ماند. این صفحه، پنجره‌ی ورود به همان مسیر است.",
-      "Rosie Atelier is the product of that view: a place where her own works sit beside those of independent designers, where institutional commissions and custom production are accepted, and where the path to being seen and paid fairly stays open. This page is the doorway into that path.",
+      "تدریس و پژوهش بخش جدانشدنی کار اوست؛ همان تجربه‌ای که امروز در آکادمی آتلیه رزی به‌شکل درس، کارگاه و جلسهٔ زنده در اختیار طراحان جوان‌تر قرار می‌گیرد.",
+      "Teaching and research are inseparable from her practice — the same experience the Rosie Atelier Academy now passes on to younger designers as courses, workshops and live sessions.",
     ),
   ] as Localized[],
 
@@ -78,6 +80,16 @@ export const RAZIEH_PROFILE = {
   pullQuote: L(
     "نقش‌مایه وقتی زنده است که بی‌درز تکرار شود؛ از اسکچ روی کاغذ تا دیوار.",
     "A motif lives only when it repeats without a seam — from the sketch on paper to the wall.",
+  ),
+
+  /** The founder's own voice, set apart between the biography paragraphs. */
+  firstPerson: L(
+    "من طراحی را با نقش شروع کردم، نه با تصویر؛ با بوته‌جقه و اسلیمی روی حاشیهٔ دفترها. امروز همان خط را تا فایلِ بی‌درزِ چاپ و دیوارِ خانه‌ها دنبال می‌کنم — و هر طرحی که از استودیو بیرون می‌رود، باید هم دیوار را بسازد و هم در تولید زنده بماند.",
+    "I started with the motif, not the image — boteh and arabesque along the margin of my notebooks. Today I follow the same line all the way to the seamless print file and the wall; and every piece that leaves the studio has to build the wall and stay alive in production.",
+  ),
+  firstPersonSig: L(
+    "راضیه خیری‌پور · از زبان خودش",
+    "Razieh Kheiripour · in her own words",
   ),
 
   /** Small chips under the role line. */
@@ -91,6 +103,38 @@ export const RAZIEH_PROFILE = {
     L("نقوش سنتی", "Traditional motifs"),
     L("طراحی برای تولید", "Design for production"),
   ] as Localized[],
+
+  /** Marginal notes beside the reading column; keys render as small caps. */
+  sideNotes: [
+    {
+      k: L("Field", "Field"),
+      v: L(
+        "پترن · کاغذدیواری · پارچه · پرده · نقوش سنتی",
+        "Pattern · wallpaper · textile · drapery · traditional motifs",
+      ),
+    },
+    {
+      k: L("Method", "Method"),
+      v: L(
+        "اسکچ دستی، گواش و آبرنگ، دیجیتال‌سازی و ساخت تکرار برای تولید",
+        "Hand sketching, gouache and watercolour, digitising and repeat building for production",
+      ),
+    },
+    {
+      k: L("Practice", "Practice"),
+      v: L(
+        "استادیار گروه هنرهای تزئینی · تدریس و پژوهش نقش ایرانی",
+        "Assistant professor, decorative arts · teaching and research of Iranian ornament",
+      ),
+    },
+    {
+      k: L("Studio", "Studio"),
+      v: L(
+        "آتلیه رزی، تهران — مارکت‌پلیس، فروشگاه، گالری و آکادمی",
+        "Rosie Atelier, Tehran — marketplace, store, gallery and academy",
+      ),
+    },
+  ] as ProfileSideNote[],
 
   stats: [
     { value: L("+۱۵", "15+"), label: L("سال تجربه‌ی طراحی", "Years of design practice") },
@@ -139,8 +183,8 @@ export const RAZIEH_PROFILE = {
   facts: [
     { label: L("جایگاه دانشگاهی", "Academic role"), value: L("استادیار گروه هنرهای تزئینی", "Assistant professor, decorative arts") },
     { label: L("حوزه‌ی کار", "Field of work"), value: L("پترن · کاغذدیواری · پارچه · پرده", "Pattern · wallpaper · textile · drapery") },
+    { label: L("نحوه‌ی همکاری", "Ways to work"), value: L("حضوری (تهران) · آنلاین · سازمانی", "In person (Tehran) · Remote · Institutional") },
     { label: L("مستقر در", "Based in"), value: L("تهران، ایران", "Tehran, Iran") },
-    { label: L("زبان‌ها", "Languages"), value: L("فارسی · انگلیسی", "Persian · English") },
   ] as ProfileFact[],
 
   signatureRole: L("بنیان‌گذار آتلیه رزی · طراح پترن", "Founder of Rosie Atelier · Pattern designer"),
@@ -148,6 +192,7 @@ export const RAZIEH_PROFILE = {
 
   ctaWorks: L("آثار و پروژه‌های اجراشده", "Works & realised projects"),
   ctaStart: L("شروع همکاری و سفارش", "Start a project"),
+  ctaAcademy: L("یادگیری در آکادمی", "Learn at the academy"),
 
   collaboration: {
     title: L("همکاری، سفارش سازمانی یا کارگاه", "Collaboration, commissions or workshops"),
@@ -162,14 +207,15 @@ export const RAZIEH_PROFILE = {
     ] as { label: Localized; path: string }[],
   },
 
-  /** Where the introduction goes on to — the works gallery on this same page. */
-  personalPortfolio: {
-    label: L("پورتفولیوی شخصی", "Personal portfolio"),
-    href: "#works",
+  /** Where the introduction goes on to — the academy. */
+  academyBridge: {
+    label: L("یادگیری با راضیه — آکادمی آتلیه رزی", "Learn with Razieh — Rosie Atelier Academy"),
     note: L(
-      "آثار، فلسفه‌ی طراحی و مسیر حرفه‌ای راضیه در همین صفحه‌ی پورتفولیو روایت شده است.",
-      "Razieh's works, design philosophy and professional path are told on this portfolio page.",
+      "درس‌ها، کارگاه‌ها و جلسه‌های زندهٔ طراحی پترن، مستقیماً از تجربهٔ کارگاه و کلاسِ او.",
+      "Pattern-design courses, workshops and live sessions — straight from her studio and classroom.",
     ),
+    cta: L("مشاهدهٔ دوره‌ها", "View courses"),
+    href: "/academy",
   },
 } as const;
 
