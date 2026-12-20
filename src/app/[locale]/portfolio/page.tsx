@@ -196,27 +196,34 @@ export default async function PortfolioPage({
         if (id === "academy") {
           if (!academyItems.length) return null;
           return (
-            <section key="academy" className="bg-background-secondary">
-              <div className="container-x section-y">
+            <section key="academy" data-plate className="relative isolate overflow-hidden border-y border-border bg-background-secondary">
+              {/* A quiet editorial frame: fine rules and a soft radial wash, no new copy. */}
+              <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 end-0 w-1/2 bg-[radial-gradient(ellipse_at_top_right,rgba(15,109,97,0.08),transparent_68%)]" />
+              <div className="container-x relative section-y">
                 <PagePopups banners={banners} locale={locale} section="academy" />
-                <SectionHeader
-                  eyebrow={localizedCopy(copy("academy"), "eyebrow", locale, locale === "fa" ? "آکادمی آتلیه رزی" : "Rosie Atelier Academy")}
-                  title={localizedCopy(copy("academy"), "title", locale, locale === "fa" ? "این تکنیک‌ها را در آکادمی یاد بگیرید" : "Learn these techniques at the academy")}
-                  description={localizedCopy(
-                    copy("academy"),
-                    "description",
-                    locale,
-                    locale === "fa"
-                      ? "همان روش‌هایی که پشت این آثار است — از طراحی موتیف و تکرار بی‌درز تا رنگ و مقیاس برای کاغذدیواری و پارچه — در قالب دوره، کارگاه و رویداد زنده."
-                      : "The same methods behind these works — motif design, seamless repeats, colour and scale for wallpaper and textile — as courses, workshops and live events.",
-                  )}
-                  href={`${href(locale, "/academy")}?from=portfolio`}
-                  hrefLabel={locale === "fa" ? "همه دوره‌های آکادمی" : "All academy courses"}
-                />
-                <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="relative border-t border-border pt-7 sm:pt-9">
+                  <span aria-hidden="true" className="pointer-events-none absolute end-0 top-0 h-px w-24 bg-accent/70" />
+                  <SectionHeader
+                    eyebrow={localizedCopy(copy("academy"), "eyebrow", locale, locale === "fa" ? "آکادمی آتلیه رزی" : "Rosie Atelier Academy")}
+                    title={localizedCopy(copy("academy"), "title", locale, locale === "fa" ? "این تکنیک‌ها را در آکادمی یاد بگیرید" : "Learn these techniques at the academy")}
+                    description={localizedCopy(
+                      copy("academy"),
+                      "description",
+                      locale,
+                      locale === "fa"
+                        ? "همان روش‌هایی که پشت این آثار است — از طراحی موتیف و تکرار بی‌درز تا رنگ و مقیاس برای کاغذدیواری و پارچه — در قالب دوره، کارگاه و رویداد زنده."
+                        : "The same methods behind these works — motif design, seamless repeats, colour and scale for wallpaper and textile — as courses, workshops and live events.",
+                    )}
+                    href={`${href(locale, "/academy")}?from=portfolio`}
+                    hrefLabel={locale === "fa" ? "همه دوره‌های آکادمی" : "All academy courses"}
+                    size="lg"
+                    className="lg:gap-14"
+                  />
+                </div>
+                <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
                   {academyItems.map((item, index) => (
                     <Reveal key={item.id} delay={index * 70}>
-                      <EducationCard item={item} />
+                      <EducationCard item={item} variant={index === 0 ? "large" : "default"} />
                     </Reveal>
                   ))}
                 </div>
