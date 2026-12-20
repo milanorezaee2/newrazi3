@@ -165,7 +165,7 @@ export function Footer({
         <div className="site-footer__grid">
           <div className="site-footer__brand">
             <Link href={href(locale, "/")} className="site-footer__brand-link" aria-label={dict.brand}>
-              <SiteImage src="/images/brand/rosy-atelier-lockup.png" alt="" width={127} height={34} className="site-footer__logo-image" />
+              <SiteImage src="/images/brand/rosy-atelier-lockup-filled.png" alt="" width={127} height={34} className="site-footer__logo-image" />
             </Link>
             <p className="site-footer__about">
               {fa

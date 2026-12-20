@@ -5380,7 +5380,7 @@ html[lang="fa"] .site-footer__title {
 .site-footer__logo-image {
   display: block;
   width: 127px;
-  height: 34px;
+  height: 35px;
   object-fit: contain;
   object-position: right center;
 }
@@ -5388,6 +5388,20 @@ html[lang="fa"] .site-footer__title {
 @media (max-width: 767px) {
   .site-footer__logo-image {
     width: 120px;
-    height: 32px;
+    height: 33px;
+  }
+}
+
+.site-header__hero-logo {
+  display: block;
+  width: 127px;
+  height: 35px;
+  object-fit: contain;
+}
+
+@media (max-width: 767px) {
+  .site-header__hero-logo {
+    width: 120px;
+    height: 33px;
   }
 }

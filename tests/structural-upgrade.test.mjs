@@ -273,8 +273,8 @@ test("the header stays white for the whole hero and turns solid past it", () => 
   assert.match(header, /const overPhoto = heroBelow && !mobile;/, "the tone no longer depends on a 24px scroll");
   assert.doesNotMatch(header, /setScrolled\(window\.scrollY > 24\)[^\n]*\n[^\n]*transparent/, "no early switch on a scroll threshold");
 
-  /* Over the photograph: white type, no plate, and a quiet shade to read on. */
-  assert.match(header, /tone=\{overPhoto \? "photo" : "paper"\}/, "the lockup takes the bar's tone");
+  /* Over the photograph: use the supplied white-and-jade lockup; on paper retain the standard ink logo. */
+  assert.match(header, /overPhoto \? \(\s*<SiteImage[\s\S]*?src="\/images\/brand\/rosy-atelier-lockup-filled\.png"[\s\S]*?\) : \(\s*<Logo[\s\S]*?tone="paper"/, "the supplied lockup appears on the hero and the standard logo remains on paper");
   assert.match(header, /overPhoto \? "border-b border-transparent bg-transparent"/);
   assert.match(header, /from-\[#0a0d13\]\/45 via-\[#0a0d13\]\/18 to-transparent/);
 

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, User, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useAuth, useLocale } from "@/components/providers/AppProviders";
+import SiteImage from "@/components/ui/SiteImage";
 import { SignOutButton } from "@/components/profile/SignOutButton";
 import { cn, href } from "@/lib/utils";
 import { Logo } from "./Logo";
@@ -165,14 +166,20 @@ export function Header() {
           )}
         >
           <Link href={href(locale, "/portfolio")} className="flex items-center shrink-0 group" aria-label={dict.brand}>
-            <Logo
-              tone={overPhoto ? "photo" : "paper"}
-              className={cn(
-                "text-[17px] transition-opacity duration-300 group-hover:opacity-75",
-                /* The lockup swaps tone with the bar: white on the photo, ink on paper. */
-                overPhoto ? "text-white" : "text-foreground",
-              )}
-            />
+            {overPhoto ? (
+              <SiteImage
+                src="/images/brand/rosy-atelier-lockup-filled.png"
+                alt=""
+                width={127}
+                height={34}
+                className="site-header__hero-logo transition-opacity duration-300 group-hover:opacity-75"
+              />
+            ) : (
+              <Logo
+                tone="paper"
+                className="text-[17px] transition-opacity duration-300 text-foreground group-hover:opacity-75"
+              />
+            )}
           </Link>
 
           <nav aria-label="Primary" className="hidden lg:flex items-center gap-1">
