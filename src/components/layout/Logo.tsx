@@ -22,7 +22,7 @@ type LogoProps = {
  * variant is used in the compact auth panels.
  */
 const TONES = {
-  paper: { ink: "currentColor", jade: "var(--accent)" },
+  paper: { ink: "currentColor", jade: "var(--p-jade-700)" },
   photo: { ink: "#ffffff", jade: "#8fd0c4" },
 } as const;
 
@@ -30,7 +30,7 @@ export function Logo({ className = "", variant = "wordmark", size, tone = "paper
   const isMark = variant === "mark";
   const palette = TONES[tone];
   /* The crest's own strokes are inline too: a photo needs the paler jade. */
-  const crest = { stroke: palette.jade, fill: palette.jade };
+  const crest = { stroke: palette.jade };
 
   return (
     <span

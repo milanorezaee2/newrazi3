@@ -5082,11 +5082,11 @@ html[lang="fa"] .site-footer__signature-name {
 .site-footer {
   --ft-ground: #fdfbf7;
   --ft-ground-2: #fdfbf7;
-  --ft-fg: #16212b;
+  --ft-fg: var(--foreground);
   --ft-muted: #52606a;
   --ft-faint: #68737a;
   --ft-line: #e3ded2;
-  --ft-accent: #0f6d61;
+  --ft-accent: var(--accent);
   --ft-accent-soft: rgba(15, 109, 97, 0.06);
   margin-top: clamp(2rem, 5vw, 4rem);
   background: #fdfbf7;
@@ -5103,7 +5103,7 @@ html[lang="fa"] .site-footer__signature-name {
 }
 
 .site-footer__inner {
-  padding-block: clamp(2.25rem, 5vw, 4.5rem) max(1.5rem, env(safe-area-inset-bottom));
+  padding-block: max(0px, calc(clamp(2.25rem, 5vw, 4.5rem) - 40px)) max(1.5rem, env(safe-area-inset-bottom));
 }
 
 .site-footer__invite {
@@ -5233,8 +5233,21 @@ html[lang="fa"] .site-footer__title {
 
 @media (max-width: 767px) {
   .site-footer__inner {
-    padding-top: 2.5rem;
+    padding-top: 0;
     padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+  }
+
+  .public-app-shell .site-footer__inner {
+    padding-top: 0;
+  }
+
+  .site-footer .atelier-logo {
+    gap: 0.3rem;
+  }
+
+  .site-footer .atelier-logo__symbol {
+    width: 1.9em;
+    height: 1.9em;
   }
 
   .site-footer__invite {

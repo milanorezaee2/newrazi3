@@ -165,7 +165,7 @@ export function Footer({
         <div className="site-footer__grid">
           <div className="site-footer__brand">
             <Link href={href(locale, "/")} className="site-footer__brand-link" aria-label={dict.brand}>
-              <Logo className="text-[17px]" />
+              <Logo tone="paper" className="text-[17px] text-foreground transition-opacity duration-300" />
             </Link>
             <p className="site-footer__about">
               {fa
