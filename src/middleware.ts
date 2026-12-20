@@ -6,6 +6,8 @@ import { applySecurityHeaders, createContentSecurityPolicy } from "@/lib/securit
 import { ensureCsrfToken } from "@/lib/security/csrf";
 import { legacyFilterTarget } from "@/lib/seo/urls";
 
+const INTERNAL_LOCALE_REWRITE_HEADER = "x-rosie-internal-locale-rewrite";
+
 function createNonce(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(16));
   let binary = "";
@@ -16,9 +18,14 @@ function createNonce(): string {
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const nonce = createNonce();
+  // A clean public route is internally rewritten to /fa/…; Next may invoke this
+  // middleware again for that rewritten path. Mark and allow only that second pass
+  // so the legacy-prefix redirect does not bounce the rewrite back to the clean URL.
+  const isInternalLocaleRewrite = req.headers.get(INTERNAL_LOCALE_REWRITE_HEADER) === "1";
 
   // Next.js reads the forwarded CSP nonce and attaches it to its streamed RSC and hydration scripts.
   const requestHeaders = new Headers(req.headers);
+  requestHeaders.delete(INTERNAL_LOCALE_REWRITE_HEADER);
   requestHeaders.set("x-nonce", nonce);
   // The root layout sits above the [locale] segment and receives no params,
   // so forward the locale for correct <html lang/dir> per locale.
@@ -78,6 +85,7 @@ export async function middleware(req: NextRequest) {
    * settle on one address per page.
    */
   const prefixed = pathname.match(/^\/(fa|en)(?=\/|$)/);
+  if (prefixed && isInternalLocaleRewrite) return res;
   if (prefixed) {
     const rest = pathname.slice(prefixed[0].length) || "/";
     const url = req.nextUrl.clone();
@@ -104,7 +112,13 @@ export async function middleware(req: NextRequest) {
    */
   const url = req.nextUrl.clone();
   url.pathname = `/${DEFAULT_LOCALE}${pathname === "/" ? "/portfolio" : pathname}`;
-  return applySecurityHeaders(req, NextResponse.rewrite(url), nonce);
+  const rewriteHeaders = new Headers(requestHeaders);
+  rewriteHeaders.set(INTERNAL_LOCALE_REWRITE_HEADER, "1");
+  return applySecurityHeaders(
+    req,
+    NextResponse.rewrite(url, { request: { headers: rewriteHeaders } }),
+    nonce,
+  );
 }
 
 export const config = {
