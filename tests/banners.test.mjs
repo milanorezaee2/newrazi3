@@ -152,6 +152,24 @@ test("the bar is one record, and only a published bar goes live", () => {
   assert.equal(isBar({ ...base, placement: "footer" }), false, "the bar lives at the top");
 });
 
+test("legacy campaign records stay intact but are suppressed from every public banner surface", () => {
+  const webinarBar = { ...base, id: "banner-webinar", layout: "bar", placement: "top" };
+  const portfolioCard = { ...base, id: "banner-portfolio-campaign", layout: "card", placement: "home" };
+  const unrelatedBar = { ...base, id: "new-bar", layout: "bar", placement: "top" };
+  const unrelatedCard = { ...base, id: "new-card", layout: "card", placement: "home" };
+  const retainedRecords = structuredClone([webinarBar, portfolioCard]);
+
+  assert.equal(activeBar([webinarBar], Date.now()), undefined);
+  assert.deepEqual(activeBanners([portfolioCard], { scope: "page", path: "/portfolio" }), []);
+  assert.deepEqual(popupsForPage([
+    { ...webinarBar, layout: "modal", popup: { page: "any" } },
+  ], "portfolio"), []);
+
+  assert.equal(activeBar([webinarBar, unrelatedBar], Date.now()).id, "new-bar");
+  assert.deepEqual(activeBanners([portfolioCard, unrelatedCard], { scope: "page", path: "/portfolio" }).map((banner) => banner.id), ["new-card"]);
+  assert.deepEqual([webinarBar, portfolioCard], retainedRecords, "suppression must not mutate stored content");
+});
+
 test("the bar carries its own behaviour: motion, entrance, audience, dismissal", () => {
   const style = barStyle({ ...base, layout: "bar", bar: { motion: "marquee", audience: "en", dismissible: false, entrance: "fade" } });
   assert.equal(style.motion, "marquee");
