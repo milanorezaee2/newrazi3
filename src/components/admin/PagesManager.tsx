@@ -98,7 +98,7 @@ export function PagesManager({
 }: {
   data: SiteContent;
   update: (patch: Partial<SiteContent>) => void;
-  openAdminSection?: (section: "portfolios" | "education" | "contact") => void;
+  openAdminSection?: (section: "contact") => void;
   /** The panel's own save — the book shelf writes through it like every tab. */
   save: () => Promise<void>;
   saveErrorMessage?: string | null;

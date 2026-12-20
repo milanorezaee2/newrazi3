@@ -35,7 +35,8 @@ test("room preparation uses the conditional server save and does not assume a lo
   const api = fs.readFileSync("src/app/api/admin/content/route.ts", "utf8");
   assert.match(admin, /const savedSnapshot = dataRef\.current/);
   assert.match(admin, /"If-Match":/);
-  assert.match(admin, /setPersistedData\(response\.data\.data\)/);
+  assert.match(admin, /setContentEtag\(response\.etag\)/);
+  assert.match(admin, /body: JSON\.stringify\(savedSnapshot\)/);
   assert.match(api, /ok: true, data: safeBody/);
   assert.match(manager, /onSave\(next, false\);\s*try\s*\{\s*await saveToServer\(\)/);
   assert.match(manager, /isSavedEvent\(form, persistedData\)/);
