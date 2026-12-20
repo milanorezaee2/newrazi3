@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import SiteImage from "@/components/ui/SiteImage";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { ChannelIcon } from "@/components/contact/ChannelIcon";
 import {
@@ -15,7 +16,6 @@ import {
 import { useLocale } from "@/components/providers/AppProviders";
 import { isoToJalali } from "@/lib/jalali";
 import { href } from "@/lib/utils";
-import { Logo } from "./Logo";
 
 /**
  * The site's closing page.
@@ -165,7 +165,7 @@ export function Footer({
         <div className="site-footer__grid">
           <div className="site-footer__brand">
             <Link href={href(locale, "/")} className="site-footer__brand-link" aria-label={dict.brand}>
-              <Logo tone="paper" className="text-[17px] text-foreground transition-opacity duration-300" />
+              <SiteImage src="/images/brand/rosy-atelier-lockup.png" alt="" width={127} height={34} className="site-footer__logo-image" />
             </Link>
             <p className="site-footer__about">
               {fa

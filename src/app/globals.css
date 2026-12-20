@@ -5299,3 +5299,93 @@ html[lang="fa"] .site-footer__title {
     font-size: 0.8125rem;
   }
 }
+
+/* Footer deep palette — charcoal pine, soft jade, and a restrained warm metal. */
+.site-footer {
+  --ft-ground: #0d1716;
+  --ft-ground-2: #14211f;
+  --ft-fg: #f4f1e9;
+  --ft-muted: #c0cbc5;
+  --ft-faint: #9ca9a3;
+  --ft-line: rgba(220, 233, 226, 0.16);
+  --ft-accent: #8fd0c4;
+  --ft-accent-soft: rgba(143, 208, 196, 0.1);
+  --ft-warm: #c9a77b;
+  color: var(--ft-fg);
+  background:
+    radial-gradient(72rem 34rem at 92% 0%, rgba(143, 208, 196, 0.105), transparent 62%),
+    radial-gradient(48rem 28rem at 4% 78%, rgba(201, 167, 123, 0.07), transparent 64%),
+    linear-gradient(145deg, #172523 0%, #101a19 48%, #0b1414 100%);
+}
+
+.site-footer::before {
+  background: linear-gradient(90deg, transparent, rgba(143, 208, 196, 0.78) 18%, rgba(201, 167, 123, 0.45) 50%, rgba(143, 208, 196, 0.78) 82%, transparent);
+}
+
+.site-footer__eyebrow,
+.site-footer__column-index {
+  color: var(--ft-accent);
+}
+
+.site-footer__eyebrow span {
+  background: color-mix(in srgb, var(--ft-accent) 72%, transparent);
+}
+
+.site-footer__title,
+.site-footer__column-title,
+.site-footer__signature-name {
+  color: var(--ft-fg);
+}
+
+.site-footer__lede,
+.site-footer__about,
+.site-footer__door,
+.site-footer__signature-role,
+.site-footer__fineprint {
+  color: var(--ft-muted);
+}
+
+.site-footer__cta {
+  background: #0f6d61;
+  color: #fff;
+  box-shadow: 0 10px 28px -14px rgba(15, 109, 97, 0.9);
+}
+
+.site-footer__cta:hover {
+  background: #148173;
+}
+
+.site-footer__ghost,
+.site-footer__control {
+  border-color: rgba(220, 233, 226, 0.22);
+  color: var(--ft-fg);
+}
+
+.site-footer__ghost:hover,
+.site-footer__control:hover {
+  border-color: rgba(143, 208, 196, 0.6);
+  background: rgba(143, 208, 196, 0.09);
+  color: #fff;
+}
+
+.site-footer__wordmark span {
+  background: linear-gradient(180deg, rgba(143, 208, 196, 0.68), rgba(143, 208, 196, 0.14) 82%, transparent);
+  background-clip: text;
+  -webkit-background-clip: text;
+  opacity: 0.24;
+}
+
+.site-footer__logo-image {
+  display: block;
+  width: 127px;
+  height: 34px;
+  object-fit: contain;
+  object-position: right center;
+}
+
+@media (max-width: 767px) {
+  .site-footer__logo-image {
+    width: 120px;
+    height: 32px;
+  }
+}
