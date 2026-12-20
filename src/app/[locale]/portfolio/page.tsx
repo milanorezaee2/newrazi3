@@ -5,7 +5,6 @@ import { PortfolioHero } from "@/components/portfolio/PortfolioHero";
 import { SiteBanner } from "@/components/site/SiteBanner";
 import { PagePopups } from "@/components/site/PagePopups";
 import { activeBanners } from "@/lib/banners";
-import { RAZIEH_PROFILE } from "@/lib/razieh-profile";
 import { PortfolioGrid } from "@/components/portfolio/PortfolioGrid";
 import { TrustBar } from "@/components/portfolio/TrustBar";
 import { PortfolioCollaboration, PortfolioIntro } from "@/components/portfolio/PortfolioIntro";
@@ -78,9 +77,6 @@ export default async function PortfolioPage({
     ...education.filter((item) => !item.featured && !item.popular),
   ].slice(0, 3);
 
-  // Studio-specific media; never use an artist portfolio's first item as the hero.
-  const instructor = site.artists.find(artist => artist.id === "artist-razieh-khairipour");
-
   return (
     <>
       <PortfolioHero
@@ -115,11 +111,6 @@ export default async function PortfolioPage({
           */
           src: heroFilm.src,
           poster: heroFilm.poster,
-        }}
-        instructor={{
-          name: instructor?.name ?? RAZIEH_PROFILE.name,
-          profession: instructor?.profession ?? RAZIEH_PROFILE.role,
-          avatar: instructor?.avatar,
         }}
         settings={content.portfolioHero}
       />

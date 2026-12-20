@@ -8,7 +8,8 @@ test('studio portfolio uses its own media hero and retains its introduction and 
   assert.match(page, /<PortfolioIntro locale=\{locale\} copy=\{copy\("intro"\)\} \/>/);
   assert.match(page, /id="works"/);
   assert.doesNotMatch(page, /<PageHero\s/);
-  assert.match(page, /artist-razieh-khairipour/);
+  /* The studio's own cover, not an artist's first portfolio item. */
+  assert.match(page, /hero-back\.webp/);
 });
 test('hero media is available in the repository', () => {
   for (const file of ['public/images/hero/hero-back.webp', 'public/videos/academy/preview.mp4', 'public/images/portfolios/pf-process.jpg']) {
