@@ -161,6 +161,8 @@ export interface PageSectionItem {
 export interface PageSectionSetting {
   id: string;
   visible: boolean;
+  /** A shipped section removed from the live page; retained so it can be restored. */
+  deleted?: boolean;
   /** Heading overrides; absent fields keep the shipped copy. */
   copy?: PageSectionCopy;
   /**
@@ -395,6 +397,7 @@ function normalizeSections(
       ordered.push({
         id,
         visible: entry.visible !== false,
+        ...(entry.deleted === true ? { deleted: true } : {}),
         ...(copy ? { copy } : {}),
         ...(items ? { items } : {}),
       });
@@ -591,7 +594,8 @@ export function sectionState(pages: PagesSettings, page: PageKey): { id: string;
 }
 
 export function isSectionVisible(pages: PagesSettings, page: PageKey, id: string): boolean {
-  return pages[page].sections.find((section) => section.id === id)?.visible !== false;
+  const section = pages[page].sections.find((entry) => entry.id === id);
+  return section?.visible !== false && section?.deleted !== true;
 }
 
 /** Slides for the backdrop, localized captions, ready for `<CinematicBackdrop>`. */

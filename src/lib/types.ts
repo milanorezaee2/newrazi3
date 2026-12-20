@@ -987,7 +987,9 @@ export interface SiteContent {
   portfolioHero?: PortfolioHeroSettings;
   /** متن، تصویر و ریزبخش‌های معرفی صفحهٔ پورتفولیو؛ نبودن این فیلد یعنی مقادیر فعلی پروفایل. */
   portfolioProfile?: import("@/lib/portfolio-page-content").PortfolioProfileContent;
-  /** محتوای فوتر مشترک سایت؛ لینک‌های پویا همچنان از مدیرهای مربوط خودشان می‌آیند. */
+  /** تنظیمات قابل ویرایش هدر مشترک سایت. */
+  headerContent?: import("@/lib/site-chrome-content").HeaderContent;
+  /** محتوای فوتر مشترک سایت؛ لینک‌های قدیمی از دسته‌ها پر می‌شوند مگر ستون‌های سفارشی ذخیره شوند. */
   footerContent?: import("@/lib/portfolio-page-content").FooterContent;
   /** نظرات هنرجویان — فقط وقتی مدیر آکادمی چیزی اضافه کند نمایش داده می‌شود */
   testimonials?: Testimonial[];

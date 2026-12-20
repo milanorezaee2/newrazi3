@@ -59,7 +59,7 @@ export default async function PortfolioPage({
   /** Heading copy for a section: the admin's text, else the shipped line. */
   const copy = (id: string) => sectionCopy(pages, "portfolio", id);
   const sectionOrder = pages.portfolio.sections
-    .filter((section) => section.visible && section.id !== "trust")
+    .filter((section) => section.visible && !section.deleted && section.id !== "trust")
     .map((section) => section.id);
   const showTrust = isSectionVisible(pages, "portfolio", "trust");
 

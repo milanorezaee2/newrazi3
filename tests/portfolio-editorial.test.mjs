@@ -35,10 +35,10 @@ test("footer settings are read by the global layout and dynamic manager data sta
   const footer = read("src/components/layout/Footer.tsx");
   const editor = read("src/components/admin/PortfolioEditorialManager.tsx");
   assert.match(layout, /settings=\{site\.footerContent\}/);
-  assert.match(footer, /settings \?\? DEFAULT_FOOTER_CONTENT/);
-  assert.match(footer, /DEFAULT_FOOTER_CONTENT/);
-  assert.match(editor, /onOpenManager\?\.\("contact"\)/);
-  assert.doesNotMatch(editor, /onOpenManager\?\.\(source\.id\)/);
+  assert.match(footer, /resolveFooterContent\(settings\)/);
+  assert.match(footer, /resolveFooterContent/);
+  assert.match(editor, /رفتن به مدیر مربوط/);
+  assert.match(editor, /onOpenManager\?\.\(source\.id\)/);
   assert.match(editor, /"portfolios"/);
   assert.match(editor, /"education"/);
   assert.match(editor, /"contact"/);

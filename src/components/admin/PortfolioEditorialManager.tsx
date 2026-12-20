@@ -5,7 +5,9 @@ import { ChevronDown, ChevronUp, Plus, RotateCcw, Trash2, Image as ImageIcon } f
 import { Input, Textarea } from "@/components/ui/Input";
 import { MediaPicker } from "@/components/admin/PageHeroManager";
 import SiteImage from "@/components/ui/SiteImage";
+import { Logo } from "@/components/layout/Logo";
 import type { PortfolioProfileContent, FooterContent } from "@/lib/portfolio-page-content";
+import { splitFooterWordmark } from "@/lib/portfolio-page-content";
 import type { Localized } from "@/lib/i18n/types";
 import { DEFAULT_FOOTER_CONTENT, DEFAULT_PORTFOLIO_PROFILE } from "@/lib/portfolio-page-content";
 import { isSafeHeroHref } from "@/lib/page-settings";
@@ -152,16 +154,19 @@ export function PortfolioEditorialManager({
   onFooterChange,
   onOpenManager,
   sourceCounts,
+  scope = "all",
 }: {
   profile: PortfolioProfileContent;
   footer: FooterContent;
   onProfileChange: (next: PortfolioProfileContent) => void;
   onFooterChange: (next: FooterContent) => void;
-  onOpenManager?: (section: "contact") => void;
+  onOpenManager?: (section: "portfolios" | "education" | "contact") => void;
   sourceCounts: { works: number; academy: number; contact: number };
+  scope?: "all" | "footer";
 }) {
   const [mediaTarget, setMediaTarget] = useState<"portrait" | "footer-logo" | null>(null);
   const profilePatch = (patch: Partial<PortfolioProfileContent>) => onProfileChange({ ...profile, ...patch });
+  const footerLogoWords = splitFooterWordmark(footer.wordmark);
   const footerPatch = (patch: Partial<FooterContent>) => onFooterChange({ ...footer, ...patch });
   const changeBio = (index: number, next: Localized) => profilePatch({ bio: profile.bio.map((item, i) => i === index ? next : item) });
   const addBio = () => profilePatch({ bio: [...profile.bio, { fa: "", en: "" }] });
@@ -185,6 +190,8 @@ export function PortfolioEditorialManager({
 
   return (
     <div className="mt-5 space-y-3">
+      {scope === "all" && (
+        <>
       <div className="rounded-xl border border-[#dfe7e5] bg-[#f5f8f7] px-4 py-3">
         <h3 className="text-sm font-semibold text-foreground">محتوای کامل پورتفولیو و فوتر</h3>
         <p className="mt-1 text-[10.5px] leading-relaxed text-muted">متن‌ها و تصاویر فعلی به‌عنوان مقدار اولیه نگه داشته شده‌اند. کارت‌های آثار، دسته‌بندی‌ها، آکادمی و کانال‌های ارتباطی از مدیرهای تخصصی خودشان خوانده می‌شوند؛ فوتر اینجا مشترک و سراسری است.</p>
@@ -198,11 +205,15 @@ export function PortfolioEditorialManager({
           <div key={source.id} className="rounded-xl border border-border bg-white p-3">
             <div className="flex items-center justify-between gap-2"><p className="text-[11px] font-semibold text-foreground">{source.title}</p><span className="rounded-full bg-[#f3f5f4] px-2 py-0.5 text-[9px] tabular-nums text-muted">{source.count.toLocaleString("fa-IR")}</span></div>
             <p className="mt-1.5 min-h-10 text-[9.5px] leading-relaxed text-muted">{source.detail}</p>
-            {source.id === "contact" && <button type="button" onClick={() => onOpenManager?.("contact")} className="mt-2 text-[10px] font-medium text-accent hover:underline">مدیریت راه‌های تماس ←</button>}
+            <button type="button" onClick={() => onOpenManager?.(source.id)} className="mt-2 text-[10px] font-medium text-accent hover:underline">رفتن به مدیر مربوط ←</button>
           </div>
         ))}
       </div>
+        </>
+      )}
 
+      {scope === "all" && (
+        <>
       <Accordion title="۰۱ · معرفی آتلیه و پرتره" description="بالانویس، تصویر، متن جایگزین، زیرنویس عکس و تاریخ شروع فعالیت." defaultOpen>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block space-y-1"><span className="text-[10.5px] font-medium text-foreground-secondary">نام لاتین بنیان‌گذار</span><Input dir="ltr" value={profile.latin} onChange={(event) => profilePatch({ latin: event.target.value })} /></label>
@@ -289,6 +300,10 @@ export function PortfolioEditorialManager({
         />
       </Accordion>
 
+        </>
+      )}
+
+      {scope === "all" && (
       <Accordion title="۰۵ · پل آکادمی، همکاری و نوار چسبان" description="متن و پیوند بخش‌های پایانی پورتفولیو؛ کارت‌های آموزشی از مدیر آکادمی می‌آیند.">
         <div className="grid gap-3 sm:grid-cols-2">
           <LocaleField label="عنوان پل آکادمی" value={profile.academyBridge.label} onChange={(next) => profilePatch({ academyBridge: { ...profile.academyBridge, label: next } })} />
@@ -314,6 +329,9 @@ export function PortfolioEditorialManager({
         />
       </Accordion>
 
+      )}
+
+      {(scope === "all" || scope === "footer") && (
       <Accordion title="۰۶ · فوتر مشترک سایت" description="متن دعوت، لوگو، معرفی برند، نمادهای نمایشی و امضای پایانی؛ تغییر فوتر در تمام صفحات دیده می‌شود.">
         <div className="grid gap-3 sm:grid-cols-2">
           <LocaleField label="بالانویس دعوت فوتر" value={footer.invitationEyebrow} onChange={(next) => footerPatch({ invitationEyebrow: next })} />
@@ -332,30 +350,23 @@ export function PortfolioEditorialManager({
           <LocaleField label="امضای بنیان‌گذار" value={footer.signatureName} onChange={(next) => footerPatch({ signatureName: next })} />
           <LocaleField label="سمت بنیان‌گذار" value={footer.signatureRole} onChange={(next) => footerPatch({ signatureRole: next })} />
           <LocaleField label="متن مکان/پایان‌بندی" value={footer.location} onChange={(next) => footerPatch({ location: next })} />
-          <label className="block space-y-1"><span className="text-[10.5px] font-medium text-foreground-secondary">لوگو/تصویر برند در فوتر</span><div className="flex items-center gap-2"><Input value={footer.wordmark} onChange={(event) => footerPatch({ wordmark: event.target.value })} placeholder="Rosy Atelie" /><button type="button" onClick={() => footerPatch({ wordmark: DEFAULT_FOOTER_CONTENT.wordmark })} className="rounded-md border border-border px-2 py-2 text-[9px] text-muted">بازنشانی</button></div><p className="text-[9.5px] text-muted">متن حک‌شدهٔ لوگوتایپ؛ تصویر لوگو در کارت زیر انتخاب می‌شود.</p></label>
+          <label className="block space-y-1"><span className="text-[10.5px] font-medium text-foreground-secondary">ایمیل نمایش‌داده‌شده در فوتر</span><Input type="email" value={footer.contactEmail} onChange={(event) => footerPatch({ contactEmail: event.target.value })} dir="ltr" /></label>
+          <LocaleField label="متن حقوق نشر" value={footer.copyrightText} onChange={(next) => footerPatch({ copyrightText: next })} />
+          <label className="block space-y-1"><span className="text-[10.5px] font-medium text-foreground-secondary">متن نمایشی لوگوتایپ فوتر</span><div className="flex items-center gap-2"><Input value={footer.wordmark} onChange={(event) => footerPatch({ wordmark: event.target.value })} placeholder="Rosy Atelier" /><button type="button" onClick={() => footerPatch({ wordmark: DEFAULT_FOOTER_CONTENT.wordmark })} className="rounded-md border border-border px-2 py-2 text-[9px] text-muted">بازنشانی</button></div><p className="text-[9.5px] text-muted">این متن در پیش‌نمایش زنده به حروف لوگوموشن تبدیل می‌شود؛ واژهٔ اول نام اصلی و ادامهٔ متن پسوند برند است.</p></label>
         </div>
         <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-white p-3">
-          <div className="flex h-14 min-w-[170px] items-center justify-center rounded-md bg-[#0d1512] px-3"><SiteImage src={footer.logoSrc} alt="" width={160} height={36} className="max-h-9 max-w-[160px] object-contain" /></div>
-          <div className="min-w-0 flex-1"><p className="text-[11px] font-semibold">فایل لوگوی فوتر</p><p className="mt-1 truncate text-[10px] text-muted" dir="ltr">{footer.logoSrc}</p></div>
-          <button type="button" onClick={() => setMediaTarget("footer-logo")} className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-[10px] font-medium hover:border-accent hover:text-accent"><ImageIcon className="h-3.5 w-3.5" />انتخاب یا آپلود لوگو</button>
+          <div className="flex h-14 min-w-[170px] items-center justify-center rounded-md bg-[#0d1512] px-3"><Logo motion tone="photo" name={footerLogoWords.name} studio={footerLogoWords.studio} ariaLabel={footer.wordmark} className="text-[17px]" /></div>
+          <div className="min-w-0 flex-1"><p className="text-[11px] font-semibold">پیش‌نمایش زندهٔ لوگوموشن فوتر</p><p className="mt-1 text-[10px] text-muted">R بزرگ‌تر در مرکز قاب می‌آید، پس از یک ثانیه مکث به جایگاهش می‌رود و حروف نام یکی‌یکی ظاهر می‌شوند؛ هر ۱۰ ثانیه تکرار می‌شود.</p><p className="mt-1 truncate text-[10px] text-muted" dir="ltr">فایل لوگوی انتخاب‌شده: {footer.logoSrc || "هیچ‌کدام"}</p>{footer.logoSrc && footer.logoSrc !== DEFAULT_FOOTER_CONTENT.logoSrc && <SiteImage src={footer.logoSrc} alt="پیش‌نمایش فایل انتخاب‌شده" width={120} height={32} className="mt-2 max-h-8 max-w-[120px] rounded bg-[#0d1512] object-contain" />}</div>
+          <button type="button" onClick={() => setMediaTarget("footer-logo")} className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-[10px] font-medium hover:border-accent hover:text-accent"><ImageIcon className="h-3.5 w-3.5" />افزودن یا جایگزینی لوگو</button>
+          <button type="button" disabled={!footer.logoSrc} onClick={() => footerPatch({ logoSrc: "" })} className="inline-flex items-center gap-1 rounded-lg border border-red-200 px-3 py-2 text-[10px] text-red-600 hover:bg-red-50 disabled:opacity-40" title="حذف لوگو از فوتر" aria-label="حذف لوگو از فوتر"><Trash2 className="h-3.5 w-3.5" />حذف</button>
           <button type="button" onClick={() => footerPatch({ logoSrc: DEFAULT_FOOTER_CONTENT.logoSrc })} className="rounded-md p-2 text-muted hover:bg-background-secondary" title="بازگشت به لوگوی پیش‌فرض" aria-label="بازگشت به لوگوی پیش‌فرض"><RotateCcw className="h-3.5 w-3.5" /></button>
         </div>
         <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[10px] leading-relaxed text-amber-900">
           جایگاه‌های اینماد و مجوز در فوتر، فقط محل نمایش گواهی‌های واقعی‌اند؛ تصویر یا نشان رسمی تأییدنشده به آن‌ها اضافه نشده است. سرفصل‌های لینک و کانال‌های تماس از دسته‌بندی‌ها و تب ارتباط با ما خوانده می‌شوند.
         </div>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <LocaleField label="عنوان ستون آتلیه" value={footer.studioColumnTitle} onChange={(next) => footerPatch({ studioColumnTitle: next })} />
-          <LocaleField label="عنوان ستون آثار" value={footer.worksColumnTitle} onChange={(next) => footerPatch({ worksColumnTitle: next })} />
-          <LocaleField label="عنوان ستون آکادمی" value={footer.academyColumnTitle} onChange={(next) => footerPatch({ academyColumnTitle: next })} />
-          <LocaleField label="عنوان ستون ارتباط" value={footer.contactColumnTitle} onChange={(next) => footerPatch({ contactColumnTitle: next })} />
-          <LocaleField label="پیوند پورتفولیو" value={footer.studioPortfolioLabel} onChange={(next) => footerPatch({ studioPortfolioLabel: next })} />
-          <LocaleField label="پیوند شروع همکاری" value={footer.studioStartLabel} onChange={(next) => footerPatch({ studioStartLabel: next })} />
-          <LocaleField label="پیوند ورود»" value={footer.signInLabel} onChange={(next) => footerPatch({ signInLabel: next })} />
-          <LocaleField label="پیوند همهٔ آثار" value={footer.allWorksLabel} onChange={(next) => footerPatch({ allWorksLabel: next })} />
-          <LocaleField label="پیوند همهٔ دوره‌ها" value={footer.allCoursesLabel} onChange={(next) => footerPatch({ allCoursesLabel: next })} />
-          <LocaleField label="پیوند رویدادها" value={footer.eventsLabel} onChange={(next) => footerPatch({ eventsLabel: next })} />
-        </div>
+        <p className="text-[10px] text-muted">عنوان ستون‌ها و تمام پیوندهای آن‌ها از بخش «ستون‌ها و پیوندهای فوتر» مدیریت می‌شوند.</p>
       </Accordion>
+      )}
 
       <MediaPicker
         open={mediaTarget !== null}

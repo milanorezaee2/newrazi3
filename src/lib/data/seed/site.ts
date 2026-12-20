@@ -1,6 +1,7 @@
 import type { Category, HeroContent, PortfolioHeroSettings, SiteContent } from "../../types";
 import { DEFAULT_PRODUCT_FAMILIES } from "../families";
 import { DEFAULT_FOOTER_CONTENT, DEFAULT_PORTFOLIO_PROFILE } from "../../portfolio-page-content";
+import { DEFAULT_HEADER_CONTENT } from "../../site-chrome-content";
 import { RAZIEH_TEXTILE_CATEGORY } from "../razieh-textile-portfolio";
 import { L } from "./helpers";
 import { categories, spaces } from "./base";
@@ -74,5 +75,6 @@ export const seedContent: SiteContent = {
   productFamilies: DEFAULT_PRODUCT_FAMILIES,
   categories, spaces, artists, patterns, products, portfolios, portfolioCategories, education, stories, collections, homeSections, banners, seo, hero, announcementBars, financialConfig, portfolioHero,
   portfolioProfile: DEFAULT_PORTFOLIO_PROFILE,
+  headerContent: DEFAULT_HEADER_CONTENT,
   footerContent: DEFAULT_FOOTER_CONTENT,
 };

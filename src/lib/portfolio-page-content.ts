@@ -57,7 +57,21 @@ export const DEFAULT_PORTFOLIO_PROFILE: PortfolioProfileContent = {
   },
 };
 
+export interface FooterLinkItem {
+  id: string;
+  label: Localized;
+  href: string;
+}
+
+export interface FooterLinkColumn {
+  id: string;
+  title: Localized;
+  links: FooterLinkItem[];
+}
+
 export interface FooterContent {
+  /** Explicit footer columns, when set, replace the legacy generated links. */
+  columns?: FooterLinkColumn[];
   invitationEyebrow: Localized;
   invitationTitle: Localized;
   invitationText: Localized;
@@ -76,6 +90,8 @@ export interface FooterContent {
   signatureName: Localized;
   signatureRole: Localized;
   location: Localized;
+  contactEmail: string;
+  copyrightText: Localized;
   studioColumnTitle: Localized;
   worksColumnTitle: Localized;
   academyColumnTitle: Localized;
@@ -89,6 +105,11 @@ export interface FooterContent {
 }
 
 /** Existing live footer wording and artwork references; no credentials are asserted. */
+export function splitFooterWordmark(wordmark: string): { name: string; studio: string } {
+  const [name, ...studio] = wordmark.trim().split(/\s+/).filter(Boolean);
+  return { name: name || "Rosy", studio: studio.join(" ") };
+}
+
 export const DEFAULT_FOOTER_CONTENT: FooterContent = {
   invitationEyebrow: L("آتلیه · آکادمی", "Studio · Academy"),
   invitationTitle: L("بیایید یک سطح تازه بسازیم.", "Let's make a new surface."),
@@ -104,10 +125,12 @@ export const DEFAULT_FOOTER_CONTENT: FooterContent = {
   trustMarkDescription: L("محل درج نماد و شناسهٔ رسمی", "Official badge and verification ID placement"),
   permitsTitle: L("مجوزها و گواهی‌های دیگر", "Other permits & certificates"),
   permitsDescription: L("محل نمایش مدارک رسمی کسب‌وکار", "Business permit display area"),
-  wordmark: "Rosy Atelie",
+  wordmark: "Rosy Atelier",
   signatureName: L("راضیه خیری‌پور", "Razieh Kheiripour"),
   signatureRole: L("بنیان‌گذار آتلیه رزی · طراح پترن", "Founder, Rosie Atelier · Pattern designer"),
   location: L("تهران · ساخت آتلیه رزی", "Tehran · Made at Rosie Atelier"),
+  contactEmail: "hello@rosieatelier.com",
+  copyrightText: L("تمام حقوق برای آتلیه رزی محفوظ است.", "All rights reserved by Rosie Atelier."),
   studioColumnTitle: L("آتلیه", "Studio"),
   worksColumnTitle: L("آثار", "Works"),
   academyColumnTitle: L("آکادمی", "Academy"),
@@ -119,3 +142,34 @@ export const DEFAULT_FOOTER_CONTENT: FooterContent = {
   allCoursesLabel: L("همهٔ دوره‌ها", "All courses"),
   eventsLabel: L("کارگاه‌ها و وبینارها", "Workshops & webinars"),
 };
+
+/** Add new defaults when an older saved site document has no footer fields yet. */
+export function resolveFooterContent(saved?: Partial<FooterContent> | null): FooterContent {
+  const source = saved ?? {};
+  const localized = (value: Localized | undefined, fallback: Localized): Localized => ({
+    fa: typeof value?.fa === "string" ? value.fa : fallback.fa,
+    en: typeof value?.en === "string" ? value.en : fallback.en,
+  });
+  const columns = Array.isArray(source.columns)
+    ? source.columns.filter((column) => column && typeof column.id === "string")
+        .map((column) => ({
+          id: column.id,
+          title: localized(column.title, L("", "")),
+          links: Array.isArray(column.links)
+            ? column.links.filter((link) => link && typeof link.id === "string").map((link) => ({
+                id: link.id,
+                label: localized(link.label, L("", "")),
+                href: typeof link.href === "string" ? link.href : "",
+              }))
+            : [],
+        }))
+    : undefined;
+  return {
+    ...DEFAULT_FOOTER_CONTENT,
+    ...source,
+    contactEmail: typeof source.contactEmail === "string" ? source.contactEmail : DEFAULT_FOOTER_CONTENT.contactEmail,
+    wordmark: source.wordmark === "Rosy Atelie" ? DEFAULT_FOOTER_CONTENT.wordmark : typeof source.wordmark === "string" ? source.wordmark : DEFAULT_FOOTER_CONTENT.wordmark,
+    copyrightText: localized(source.copyrightText, DEFAULT_FOOTER_CONTENT.copyrightText),
+    columns,
+  };
+}

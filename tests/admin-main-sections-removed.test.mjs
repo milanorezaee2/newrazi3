@@ -4,17 +4,24 @@ import fs from "node:fs";
 
 const read = (path) => fs.readFileSync(path, "utf8");
 
-test("academy and portfolio management tabs are removed from desktop, mobile, and dashboard navigation", () => {
+test("portfolio and academy content managers are restored alongside the page settings manager", () => {
   const admin = read("src/components/admin/AdminApp.tsx");
   const mobile = read("src/components/admin/MobileAdminNav.tsx");
   const dashboard = read("src/components/admin/OverviewDashboard.tsx");
 
-  assert.doesNotMatch(admin, /id: "education"|id: "portfolios"/);
-  assert.doesNotMatch(admin, /section === "education"|section === "portfolios"/);
-  assert.doesNotMatch(admin, /AcademyManager|PortfoliosManager/);
-  assert.doesNotMatch(mobile, /id: "education"|id: "portfolios"|label: "آکادمی"|label: "پورتفولیو"/);
-  assert.doesNotMatch(dashboard, /مدیریت آکادمی|مدیریت پورتفولیو|وضعیت آکادمی|وضعیت پورتفولیو/);
-  assert.doesNotMatch(dashboard, /setSection\("education"\)|setSection\("portfolios"\)/);
+  assert.match(admin, /import \{ PortfoliosManager \}/);
+  assert.match(admin, /import \{ AcademyManager \}/);
+  assert.match(admin, /id: "education"[\s\S]*label: "آکادمی"/);
+  assert.match(admin, /id: "portfolios"[\s\S]*label: "پورتفولیو"/);
+  assert.match(admin, /section === "education"/);
+  assert.match(admin, /section === "portfolios"/);
+  assert.match(admin, /id: "pages"[\s\S]*label: "مدیریت صفحه‌ها"/);
+  assert.match(admin, /section === "pages" &&/);
+  assert.match(admin, /<PagesManager[\s\S]*openAdminSection=\{setSection\}/);
+  assert.match(mobile, /id: "education", label: "آکادمی"/);
+  assert.match(mobile, /id: "portfolios", label: "پورتفولیو"/);
+  assert.match(dashboard, /section: "education"/);
+  assert.match(dashboard, /section: "portfolios"/);
 });
 
 test("page appearance settings and saved academy/portfolio data remain intact", () => {
@@ -22,6 +29,7 @@ test("page appearance settings and saved academy/portfolio data remain intact", 
   const types = read("src/lib/types.ts");
   const admin = read("src/components/admin/AdminApp.tsx");
 
+  assert.match(pageManager, /const \[page, setPage\] = useState<PageKey>/);
   assert.match(pageManager, /id: "portfolio"/);
   assert.match(pageManager, /id: "academy"/);
   assert.match(types, /education:\s*EducationItem\[\]/);

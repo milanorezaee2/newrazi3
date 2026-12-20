@@ -106,6 +106,23 @@ test("unknown or duplicated section ids are dropped, order is kept", () => {
   assert.equal(pages.academy.sections.length, ACADEMY_SECTIONS.length);
 });
 
+test("a removed portfolio section stays off the live page and can be restored without losing its settings", () => {
+  const pages = resolvePages({
+    portfolio: {
+      sections: [
+        { id: "intro", visible: false, deleted: true, copy: { titleFa: "عنوان ویرایش‌شده" } },
+      ],
+    },
+  });
+  const intro = pages.portfolio.sections.find((section) => section.id === "intro");
+  assert.equal(intro.deleted, true);
+  assert.equal(intro.copy.titleFa, "عنوان ویرایش‌شده");
+  assert.equal(isSectionVisible(pages, "portfolio", "intro"), false);
+  const restored = { ...intro, deleted: false, visible: true };
+  assert.equal(isSectionVisible(resolvePages({ portfolio: { sections: [restored] } }), "portfolio", "intro"), true);
+  assert.equal(pages.portfolio.sections.length, PORTFOLIO_SECTIONS.length);
+});
+
 test("hero slides localize their captions", () => {
   const pages = resolvePages(undefined);
   const fa = heroSlides(pages, "portfolio", "fa");
@@ -141,8 +158,12 @@ test("the admin panel owns both pages and their hero sequences", () => {
   assert.match(editor, /visible: !section.visible/);
 
   const app = read("src/components/admin/AdminApp.tsx");
-  assert.match(app, /"pages"/);
+  assert.match(app, /id: "pages"/);
   assert.match(app, /<PagesManager/);
+  assert.doesNotMatch(app, /id: "portfolioPage"|id: "academyPage"/);
+  assert.match(manager, /const \[page, setPage\] = useState<PageKey>/);
+  assert.match(manager, /PAGES\.map\(\(entry\)/);
+  assert.match(manager, /tabsFor\(entry\.id\)\.map/);
 });
 
 test("the media library endpoint is admin-only and cannot escape public/", () => {
@@ -362,26 +383,31 @@ test("the public pages read section copy and rows from the panel settings", () =
   assert.match(portfolio, /profile=\{portfolioProfile\}/);
 });
 
-test("«مدیریت صفحه‌ها» puts both pages and all their tabs in its own sidebar", () => {
+test("portfolio and academy tabs share one page manager while retaining their original editors", () => {
   const manager = read("src/components/admin/PagesManager.tsx");
+  const app = read("src/components/admin/AdminApp.tsx");
+  const nav = read("src/components/admin/MobileAdminNav.tsx");
 
-  /* One rail, two page blocks, every tab of both pages visible inside it. */
   assert.match(manager, /const PAGES: \{/);
-  assert.match(manager, /id: "portfolio"/);
-  assert.match(manager, /id: "academy"/);
-  assert.match(manager, /const tabsFor = \(id: PageKey\)/);
-  assert.match(manager, /<aside/);
-  assert.match(manager, /lg:sticky/);
-
-  /* Tabs are rail entries, so the old rows above the content are gone. */
-  assert.doesNotMatch(manager, /grid grid-cols-2 gap-2 rounded-xl border border-border bg-background-secondary p-1/);
-  assert.doesNotMatch(manager, /flex flex-wrap gap-2">\s*\{\[\s*\{ id: "hero" as SubTab/);
-
-  /* The page content stays separated: one page open at a time. */
+  assert.match(manager, /const \[page, setPage\] = useState<PageKey>/);
+  assert.match(manager, /tabsFor\(entry\.id\)\.map/);
+  assert.match(manager, /onClick=\{\(\) => open\(entry\.id, item\.id\)\}/);
+  assert.match(manager, /id: "style"|label: "ظاهر و مدرس"/);
+  assert.match(manager, /id: "books"|label: "کتاب‌ها"/);
   assert.match(manager, /tab === "hero" &&/);
   assert.match(manager, /tab === "films" &&/);
   assert.match(manager, /tab === "sections" &&/);
-  assert.match(manager, /tab === "style" && page === "portfolio"/);
+  assert.match(manager, /<PortfolioHeroManager/);
+  assert.match(manager, /<PagePreviewFilmsEditor/);
+  assert.match(manager, /<PortfolioEditorialManager/);
+
+  assert.match(app, /id: "pages"/);
+  assert.match(app, /section === "pages"/);
+  assert.match(app, /<PagesManager/);
+  assert.doesNotMatch(app, /id: "portfolioPage"|id: "academyPage"/);
+  assert.match(nav, /id: "education", label: "آکادمی"/);
+  assert.match(nav, /id: "portfolios", label: "پورتفولیو"/);
+  assert.doesNotMatch(nav, /portfolioPage|academyPage/);
 });
 
 test("the pages editor exposes every section with its visibility, order and content", () => {
@@ -393,8 +419,19 @@ test("the pages editor exposes every section with its visibility, order and cont
   assert.match(editor, /onAdd|addItem/);
   assert.match(editor, /onRemove/);
   assert.match(editor, /copy: undefined, items: undefined/);
+  assert.doesNotMatch(editor, /حذف سکشن|افزودن دوبارهٔ سکشن حذف‌شده/);
+
+  const portfolioPage = read("src/app/[locale]/portfolio/page.tsx");
+  assert.match(portfolioPage, /!section\.deleted/);
+  assert.doesNotMatch(portfolioPage, /customSection/);
 
   const manager = read("src/components/admin/PagesManager.tsx");
+  const editorial = read("src/components/admin/PortfolioEditorialManager.tsx");
+  assert.match(manager, /<PortfolioExactPreview \/>/);
+  assert.match(editorial, /sourceCounts/);
+  assert.match(editorial, /"portfolios"/);
+  assert.match(editorial, /"education"/);
+  assert.match(editorial, /"contact"/);
   assert.match(manager, /<PageSectionsEditor/);
   assert.match(manager, /writeSections/);
 });
