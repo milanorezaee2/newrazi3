@@ -157,7 +157,7 @@ export function PortfolioEditorialManager({
   footer: FooterContent;
   onProfileChange: (next: PortfolioProfileContent) => void;
   onFooterChange: (next: FooterContent) => void;
-  onOpenManager?: (section: "portfolios" | "education" | "contact") => void;
+  onOpenManager?: (section: "contact") => void;
   sourceCounts: { works: number; academy: number; contact: number };
 }) {
   const [mediaTarget, setMediaTarget] = useState<"portrait" | "footer-logo" | null>(null);
@@ -198,7 +198,7 @@ export function PortfolioEditorialManager({
           <div key={source.id} className="rounded-xl border border-border bg-white p-3">
             <div className="flex items-center justify-between gap-2"><p className="text-[11px] font-semibold text-foreground">{source.title}</p><span className="rounded-full bg-[#f3f5f4] px-2 py-0.5 text-[9px] tabular-nums text-muted">{source.count.toLocaleString("fa-IR")}</span></div>
             <p className="mt-1.5 min-h-10 text-[9.5px] leading-relaxed text-muted">{source.detail}</p>
-            <button type="button" onClick={() => onOpenManager?.(source.id)} className="mt-2 text-[10px] font-medium text-accent hover:underline">رفتن به مدیر مربوط ←</button>
+            {source.id === "contact" && <button type="button" onClick={() => onOpenManager?.("contact")} className="mt-2 text-[10px] font-medium text-accent hover:underline">مدیریت راه‌های تماس ←</button>}
           </div>
         ))}
       </div>

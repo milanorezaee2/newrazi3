@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, GalleryHorizontalEnd, Inbox, LayoutDashboard, Menu, Save, Share2 } from "lucide-react";
+import { Inbox, LayoutDashboard, Menu, Save, Share2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type NavItem = {
@@ -28,8 +28,6 @@ export function MobileAdminNav({
   const primary: NavItem[] = [
     { id: "dashboard", label: "داشبورد", icon: <LayoutDashboard className="h-[22px] w-[22px]" /> },
     { id: "intake", label: "ورودی‌ها", icon: <Inbox className="h-[22px] w-[22px]" /> },
-    { id: "education", label: "آکادمی", icon: <BookOpen className="h-[22px] w-[22px]" /> },
-    { id: "portfolios", label: "پورتفولیو", icon: <GalleryHorizontalEnd className="h-[22px] w-[22px]" /> },
     { id: "contact", label: "Social", icon: <Share2 className="h-[22px] w-[22px]" /> },
   ];
 

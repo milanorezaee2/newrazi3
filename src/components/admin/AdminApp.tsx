@@ -5,11 +5,9 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowUpLeft,
-  BookOpen,
   ChevronLeft,
   FileText,
   Frame,
-  GalleryHorizontalEnd,
   Inbox,
   LayoutDashboard,
   LogOut,
@@ -27,9 +25,7 @@ import {
   SlidersHorizontal,
   Layers,
 } from "lucide-react";
-import { PortfoliosManager } from "@/components/admin/PortfoliosManager";
 import { OverviewDashboard } from "@/components/admin/OverviewDashboard";
-import { AcademyManager } from "@/components/admin/AcademyManager";
 import { useAuth, useLocale } from "@/components/providers/AppProviders";
 import { Field, Input, Textarea } from "@/components/ui/Input";
 import { SESSION_FETCH } from "@/lib/http";
@@ -51,8 +47,6 @@ type Section =
   | "dashboard"
   | "intake"
   | "pages"
-  | "portfolios"
-  | "education"
   | "banners"
   | "contact"
   | "seo";
@@ -181,18 +175,6 @@ const NAV_GROUPS: NavGroup[] = [
     label: "مدیریت محتوا",
     items: [
       {
-        id: "education",
-        label: "آکادمی",
-        icon: <BookOpen className="h-[18px] w-[18px]" />,
-        description: "دوره‌ها و رویدادهای زنده",
-      },
-      {
-        id: "portfolios",
-        label: "پورتفولیو",
-        icon: <GalleryHorizontalEnd className="h-[18px] w-[18px]" />,
-        description: "آثار هنری و پروژه‌ها",
-      },
-      {
         id: "pages",
         label: "مدیریت صفحه‌ها",
         icon: <Layers className="h-[18px] w-[18px]" />,
@@ -241,7 +223,6 @@ export function AdminApp({ loginDisabled = false }: { loginDisabled?: boolean } 
   const [data, setData] = useState<SiteContent | null>(null);
   const dataRef = useRef<SiteContent | null>(null);
   const [contentEtag, setContentEtag] = useState<string | null>(null);
-  const [persistedData, setPersistedData] = useState<SiteContent | null>(null);
   const savingRef = useRef(false);
   const [section, setSection] = useState<Section>("dashboard");
   /* Which intake list opens first; a notification can preselect it. */
@@ -271,7 +252,6 @@ export function AdminApp({ loginDisabled = false }: { loginDisabled?: boolean } 
       if (!response.etag) throw new Error("admin/content response missing ETag");
       dataRef.current = response.data;
       setData(response.data);
-      setPersistedData(response.data);
       setContentEtag(response.etag);
       setDirty(false);
       setStatus("idle");
@@ -332,7 +312,6 @@ export function AdminApp({ loginDisabled = false }: { loginDisabled?: boolean } 
       });
       if (!response.etag) throw new Error("admin/content response missing ETag");
       setContentEtag(response.etag);
-      setPersistedData(response.data.data);
       const hasNewChanges = dataRef.current !== savedSnapshot;
       setDirty(hasNewChanges);
       setStatus(hasNewChanges ? "idle" : "ok");
@@ -382,7 +361,6 @@ export function AdminApp({ loginDisabled = false }: { loginDisabled?: boolean } 
       if (!latest.etag) throw new Error("admin/content response missing ETag");
       dataRef.current = latest.data;
       setData(latest.data);
-      setPersistedData(latest.data);
       setContentEtag(latest.etag);
       setDirty(false);
       setLoadError(null);
@@ -780,27 +758,6 @@ export function AdminApp({ loginDisabled = false }: { loginDisabled?: boolean } 
                   save={save}
                   saveErrorMessage={saveError}
                   openAdminSection={setSection}
-                />
-              )}
-              {section === "portfolios" && (
-                <PortfoliosManager data={data} update={update} locale={locale} />
-              )}
-              {section === "education" && (
-                <AcademyManager
-                  data={data}
-                  persistedData={persistedData}
-                  update={update}
-                  save={save}
-                  locale={locale}
-                  saveErrorMessage={
-                    saveError === "conflict"
-                      ? "تغییر هم‌زمان در سرور؛ پیش‌نویس شما حفظ شده است. مودال را ببندید و پیام پنل را بررسی کنید."
-                      : saveError === "relationships"
-                        ? relationErrorMessage
-                        : saveError
-                          ? "ذخیره تأیید نشد؛ پیش‌نویس حفظ شده است. مودال را ببندید و پیام پنل را بررسی کنید."
-                          : null
-                  }
                 />
               )}
               {section === "banners" && (
