@@ -13,8 +13,40 @@ function label(value: { fa: string; en: string } | undefined, locale: Locale): s
 }
 
 /**
+ * One line of the ribbon: a static label, then an endless drift of names.
+ * Short lists repeat more often so the strip always outruns its window —
+ * otherwise the loop shows a bare stretch at the seam.
+ */
+function Ribbon({ label: ribbonLabel, items }: { label: string; items: string[] }) {
+  const copies = items.length <= 3 ? 16 : items.length <= 8 ? 8 : 5;
+  return (
+    <div className="flex items-center gap-5">
+      <span className="shrink-0 text-label text-accent">{ribbonLabel}</span>
+      <div className="relative flex-1 overflow-hidden">
+        <div className="flex w-max animate-[works-marquee_70s_linear_infinite] motion-reduce:animate-none">
+          {Array.from({ length: copies }, (_, copyIndex) => (
+            <ul key={copyIndex} aria-hidden={copyIndex > 0 || undefined} className="flex">
+              {items.map((item, index) => (
+                <li
+                  key={`${item}-${index}`}
+                  className="flex items-center gap-5 whitespace-nowrap pe-5 text-caption text-foreground-secondary"
+                >
+                  {item}
+                  <span aria-hidden className="h-1.5 w-1.5 shrink-0 rotate-45 bg-accent/50" />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
  * Trust strip built only from facts already stored on the works: named clients
- * and design disciplines. No invented statistics.
+ * and design disciplines. No invented statistics. The roster runs as a calm
+ * marquee ribbon between two hairlines.
  */
 export function TrustBar({ works, locale }: { works: TrustWork[]; locale: Locale }) {
   const fa = locale === "fa";
@@ -31,37 +63,11 @@ export function TrustBar({ works, locale }: { works: TrustWork[]; locale: Locale
   const disciplines = [...new Set(works.map((work) => label(work.category?.name, locale)).filter(Boolean))];
   if (!clients.length && !disciplines.length) return null;
 
-  /*
-   * A slim strip rather than a second statistics band: the introduction above
-   * already carries the headline numbers, so this row only names the clients and
-   * disciplines that back them.
-   */
   return (
-    <section data-plate className="section-plate mx-auto my-8 max-w-[min(100%-2rem,1200px)] px-5 py-8 sm:px-8" aria-label={fa ? "کارفرمایان و حوزه‌ها" : "Clients and disciplines"}>
-      <div className="container-x flex flex-wrap items-center gap-x-8 gap-y-2 py-5 text-caption">
-        {clients.length > 0 && (
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="text-label text-muted">{fa ? "کارفرمایان" : "Clients"}</span>
-            <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 text-foreground-secondary">
-              {clients.map((client, index) => (
-                <li key={client} className="flex items-center gap-3">
-                  {index > 0 && <span aria-hidden className="h-1 w-1 rounded-full bg-border" />}
-                  {client}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        {disciplines.length > 0 && (
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="text-label text-muted">{fa ? "حوزه‌ها" : "Disciplines"}</span>
-            <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 text-foreground-secondary">
-              {disciplines.map((discipline) => (
-                <li key={discipline}>{discipline}</li>
-              ))}
-            </ul>
-          </div>
-        )}
+    <section data-plate className="border-y border-border bg-background-secondary/60" aria-label={fa ? "کارفرمایان و حوزه‌ها" : "Clients and disciplines"}>
+      <div className="container-x space-y-4 py-5">
+        {clients.length > 0 && <Ribbon label={fa ? "کارفرمایان" : "Clients"} items={clients} />}
+        {disciplines.length > 0 && <Ribbon label={fa ? "حوزه‌ها" : "Disciplines"} items={disciplines} />}
       </div>
     </section>
   );

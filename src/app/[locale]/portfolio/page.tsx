@@ -137,24 +137,46 @@ export default async function PortfolioPage({
         if (id === "works") {
           return (
             <Fragment key="works">
-              <section id="works" data-plate className="section-plate container-x scroll-mt-[calc(var(--header-h)+1rem)] px-5 pb-12 pt-16 sm:px-8 md:px-10">
-                <p className="text-label flex items-center gap-3 text-accent">
-                  <span className="inline-block h-px w-6 bg-accent/60" />
-                  {localizedCopy(copy("works"), "eyebrow", locale, locale === "fa" ? "آثار و پروژه‌ها" : "Works & projects")}
-                </p>
-                <h2 className="mt-4 font-display text-h2 text-balance">
-                  {localizedCopy(copy("works"), "title", locale, locale === "fa" ? "آثار منتخب و روایت‌های طراحی" : "Selected works & design stories")}
-                </h2>
-                <p className="mt-3 max-w-2xl text-body-lg text-foreground-secondary">
-                  {localizedCopy(
-                    copy("works"),
-                    "description",
-                    locale,
-                    locale === "fa"
-                      ? "نگاهی به طراحی پترن، ساخت پارچه، ترکیب رنگ و پروژه‌های پوشیدنی و فضایی."
-                      : "A look at pattern design, textile making, colour, and wearable or spatial work.",
-                  )}
-                </p>
+              {/* masthead: eyebrow on a rule, giant title beside a ruled note */}
+              <section id="works" data-plate className="container-x relative scroll-mt-[calc(var(--header-h)+1rem)] px-5 pb-12 pt-16 sm:px-8 md:px-10">
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute top-[5.5rem] start-[-1rem] hidden select-none text-[10rem] leading-none text-transparent lg:block"
+                  style={{ fontFamily: "var(--font-serif)", WebkitTextStroke: "1.5px rgba(15,109,97,0.20)" }}
+                >
+                  {locale === "fa" ? "۰۴" : "04"}
+                </span>
+
+                <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
+                  <p className="flex items-center gap-3 text-label text-accent">
+                    <span className="inline-block h-px w-6 bg-accent/60" />
+                    {localizedCopy(copy("works"), "eyebrow", locale, locale === "fa" ? "آثار و پروژه‌ها" : "Works & projects")}
+                  </p>
+                  <p className="hidden text-label text-muted sm:block" dir={locale === "fa" ? "ltr" : "rtl"}>
+                    {localizedCopy(
+                      copy("works"),
+                      "eyebrow",
+                      locale === "fa" ? "en" : "fa",
+                      locale === "fa" ? "Works & projects" : "آثار و پروژه‌ها",
+                    )}
+                  </p>
+                </div>
+
+                <div className="relative z-10 mt-9 grid gap-7 lg:grid-cols-12 lg:gap-12">
+                  <h2 className="font-display text-balance text-[clamp(2rem,4.6vw,4.25rem)] leading-[1.15] lg:col-span-7">
+                    {localizedCopy(copy("works"), "title", locale, locale === "fa" ? "آثار منتخب و روایت‌های طراحی" : "Selected works & design stories")}
+                  </h2>
+                  <p className="max-w-2xl text-body-lg leading-relaxed text-foreground-secondary lg:col-span-5 lg:max-w-none lg:self-end lg:border-s lg:border-border lg:ps-8">
+                    {localizedCopy(
+                      copy("works"),
+                      "description",
+                      locale,
+                      locale === "fa"
+                        ? "نگاهی به طراحی پترن، ساخت پارچه، ترکیب رنگ و پروژه‌های پوشیدنی و فضایی."
+                        : "A look at pattern design, textile making, colour, and wearable or spatial work.",
+                    )}
+                  </p>
+                </div>
               </section>
 
               <PagePopups banners={banners} locale={locale} section="works" />

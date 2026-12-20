@@ -5065,3 +5065,13 @@ html[lang="fa"] .site-footer__signature-name {
     opacity: 0 !important;
   }
 }
+
+/* The works ribbon: a Persian conveyor — right-anchored strip drifts rightward, new names entering from the left. */
+@keyframes works-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
