@@ -358,10 +358,17 @@ export function PortfolioIntro({ locale, copy = {} }: { locale: Locale; copy?: P
 
       {/* ================= ۰۲ — the path, outlined periods over the line ================= */}
       <section className="border-b border-border bg-background-secondary">
-        <div className="container-x px-5 py-14 sm:px-8 md:px-10">
-          <Chapter index={fa ? "۰۲" : "02"} title={t(p.timelineTitle, locale)} />
+        <div className="container-x relative px-5 py-14 sm:px-8 md:px-10">
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -top-1 start-[-1.5rem] hidden select-none text-[17rem] leading-none text-transparent lg:block"
+            style={{ fontFamily: "var(--font-serif)", WebkitTextStroke: "1.5px rgba(15,109,97,0.22)" }}
+          >
+            {fa ? "۰۲" : "02"}
+          </span>
+          <Chapter index={fa ? "۰۲" : "02"} title={t(p.timelineTitle, locale)} className="relative z-10" />
 
-          <ol className="relative mt-9 grid gap-9 md:grid-cols-4 md:gap-6">
+          <ol className="relative z-10 mt-9 grid gap-9 md:grid-cols-4 md:gap-6">
             {/* the rail: vertical on mobile, horizontal on desktop */}
             <span aria-hidden className="absolute bottom-0 start-[4.5px] top-3 w-px bg-border md:hidden" />
             <span aria-hidden className="absolute inset-x-0 top-[49px] hidden h-px bg-border md:block" />
@@ -397,11 +404,18 @@ export function PortfolioIntro({ locale, copy = {} }: { locale: Locale; copy?: P
       </section>
 
       {/* ================= ۰۳ — the facts and the academy bridge ================= */}
-      <section className="container-x px-5 pb-16 pt-14 sm:px-8 md:px-10">
-        <Chapter index={fa ? "۰۳" : "03"} title={t(p.factsTitle, locale)} />
+      <section className="container-x relative px-5 pb-16 pt-14 sm:px-8 md:px-10">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -top-1 start-[-1.5rem] hidden select-none text-[17rem] leading-none text-transparent lg:block"
+          style={{ fontFamily: "var(--font-serif)", WebkitTextStroke: "1.5px rgba(15,109,97,0.22)" }}
+        >
+          {fa ? "۰۳" : "03"}
+        </span>
+        <Chapter index={fa ? "۰۳" : "03"} title={t(p.factsTitle, locale)} className="relative z-10" />
 
         {/* the facts as editorial rows: label, value, one hairline each */}
-        <dl className="mt-8 grid gap-x-14 md:grid-cols-2">
+        <dl className="relative z-10 mt-8 grid gap-x-14 md:grid-cols-2">
           {p.facts.map((fact) => (
             <div
               key={fact.label.en}
