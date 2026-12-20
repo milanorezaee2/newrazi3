@@ -257,7 +257,7 @@ export function PortfolioIntro({ locale, copy = {} }: { locale: Locale; copy?: P
 
               {/* lead — the opening word floats, set large in jade */}
               <Reveal>
-                <p className="mt-8 text-[clamp(1.125rem,1.5vw,1.3rem)] leading-[1.95] text-foreground">
+                <p className="mt-8 text-justify text-[clamp(1.125rem,1.5vw,1.3rem)] leading-[1.95] text-foreground">
                   <span
                     className="float-start me-3 mt-1 text-[clamp(2.1rem,3vw,2.75rem)] leading-[1.05] text-accent"
                     style={{ fontFamily: fa ? "var(--font-fa-display)" : "var(--font-serif)" }}
@@ -279,7 +279,7 @@ export function PortfolioIntro({ locale, copy = {} }: { locale: Locale; copy?: P
               <Reveal delay={80}>
                 <figure className="mt-7 border-s-2 border-accent ps-5 sm:ps-6">
                   <Quote className="h-5 w-5 text-accent" aria-hidden strokeWidth={1.75} />
-                  <blockquote className="mt-3 text-[clamp(1.0625rem,1.4vw,1.2rem)] leading-[1.95] text-foreground">
+                  <blockquote className="mt-3 text-justify text-[clamp(1.0625rem,1.4vw,1.2rem)] leading-[1.95] text-foreground">
                     {t(p.firstPerson, locale)}
                   </blockquote>
                   <figcaption className="mt-3 flex items-center gap-3 text-caption text-muted">
@@ -326,7 +326,7 @@ export function PortfolioIntro({ locale, copy = {} }: { locale: Locale; copy?: P
                     >
                       {t(note.k, locale)}
                     </p>
-                    <p className="mt-1.5 text-sm leading-[1.8] text-foreground-secondary">{t(note.v, locale)}</p>
+                    <p className="mt-1.5 text-justify text-sm leading-[1.8] text-foreground-secondary">{t(note.v, locale)}</p>
                   </div>
                 ))}
               </Reveal>
@@ -389,7 +389,7 @@ export function PortfolioIntro({ locale, copy = {} }: { locale: Locale; copy?: P
                   <span className="ms-2 text-accent/40">{fa ? ["۰۱", "۰۲", "۰۳", "۰۴"][index] : `0${index + 1}`}</span>
                 </p>
                 <h4 className="mt-2 font-display text-h4 md:mt-3">{t(milestone.title, locale)}</h4>
-                <p className="mt-2 text-body-sm text-foreground-secondary">{t(milestone.text, locale)}</p>
+                <p className="mt-2 text-justify text-body-sm text-foreground-secondary">{t(milestone.text, locale)}</p>
               </li>
             ))}
           </ol>
