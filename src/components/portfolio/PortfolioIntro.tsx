@@ -44,7 +44,10 @@ function Chapter({ index, title, className }: { index: string; title: string; cl
 
 /** The faint lattice the studio repeats — inline so no extra request is made. */
 const LATTICE =
-  `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M36 6 66 36 36 66 6 36Z' fill='none' stroke='%238fd0c4' stroke-opacity='0.13'/%3E%3Ccircle cx='36' cy='36' r='3.5' fill='%238fd0c4' fill-opacity='0.13'/%3E%3Cpath d='M0 0 10 10M72 0 62 10M0 72 10 62M72 72 62 62' stroke='%238fd0c4' stroke-opacity='0.10'/%3E%3C/svg%3E")`;
+  `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M36 6 66 36 36 66 6 36Z' fill='none' stroke='%238fd0c4' stroke-opacity='0.18'/%3E%3Ccircle cx='36' cy='36' r='3.5' fill='%238fd0c4' fill-opacity='0.18'/%3E%3Cpath d='M0 0 10 10M72 0 62 10M0 72 10 62M72 72 62 62' stroke='%238fd0c4' stroke-opacity='0.13'/%3E%3C/svg%3E")`;
+
+/** Deep teal wash behind the manifesto: gradient, glow, lattice — layered. */
+const MANIFESTO_BG = `${LATTICE}, radial-gradient(55% 75% at 78% 25%, rgba(143,208,196,0.18), rgba(143,208,196,0) 70%), linear-gradient(135deg, #0e5b52 0%, #0a423c 55%, #062b28 100%)`;
 
 export function PortfolioIntro({ locale, copy = {} }: { locale: Locale; copy?: PageSectionCopy }) {
   const p = RAZIEH_PROFILE;
@@ -205,8 +208,11 @@ export function PortfolioIntro({ locale, copy = {} }: { locale: Locale; copy?: P
 
       {/* ================= the manifesto, full-bleed on ink ================= */}
       <section
-        className="relative isolate overflow-hidden bg-primary text-white"
-        style={{ backgroundImage: LATTICE, backgroundSize: "72px 72px" }}
+        className="relative isolate overflow-hidden text-white"
+        style={{
+          backgroundImage: MANIFESTO_BG,
+          backgroundSize: "72px 72px, cover, cover",
+        }}
       >
         <div className="container-x relative px-5 py-16 text-center sm:px-8 md:px-10 md:py-20">
           <Reveal>
