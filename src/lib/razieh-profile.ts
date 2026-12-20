@@ -44,14 +44,14 @@ export const RAZIEH_PROFILE = {
   ),
 
   portraitAlt: L(
-    "میز کار راضیه خیری‌پور؛ اسکچ‌های بوته‌جقه، پالت آبرنگ و نمونه‌پارچه‌ها",
-    "Razieh Kheiripour's worktable — boteh sketches, a watercolour palette and fabric swatches",
+    "پرترهٔ راضیه خیری‌پور، بنیان‌گذار آتلیه رزی، زیر طاق آجری",
+    "Portrait of Razieh Kheiripour, founder of Rosie Atelier, under a brick vault",
   ),
 
   /** Photo caption under the portrait, magazine-style. */
   portraitCaption: L(
-    "از میز کار تا دیوار — آتلیه رزی، تهران",
-    "From the worktable to the wall — Rosie Atelier, Tehran",
+    "راضیه خیری‌پور — بنیان‌گذار آتلیه رزی، تهران",
+    "Razieh Kheiripour — founder of Rosie Atelier, Tehran",
   ),
 
   since: L("از سال ۱۳۸۸", "Studio practice since 2009"),

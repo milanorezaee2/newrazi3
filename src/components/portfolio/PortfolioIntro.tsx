@@ -155,7 +155,7 @@ export function PortfolioIntro({ locale, copy = {} }: { locale: Locale; copy?: P
               <figure className="max-w-[360px] lg:max-w-none">
                 <div className="relative aspect-[3/3.9] overflow-hidden rounded-b-[18px] rounded-t-[140px] border border-border bg-background-secondary shadow-soft lg:rounded-t-[170px]">
                   <Image
-                    src="/images/portfolios/pf-process.jpg"
+                    src="/images/portraits/razieh-founder.jpg"
                     alt={t(p.portraitAlt, locale)}
                     fill
                     priority
