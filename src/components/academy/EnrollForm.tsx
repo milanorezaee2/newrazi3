@@ -29,6 +29,7 @@ export function EnrollForm({
   className,
   compact,
   source,
+  previewOnly = false,
 }: {
   item: Pick<EducationItem, "slug" | "title" | "type" | "price"> & {
     paymentLabel?: string;
@@ -39,6 +40,8 @@ export function EnrollForm({
   compact?: boolean;
   /** Entry point when the form is not on the academy page (bars, pop-ups). */
   source?: string;
+  /** Read-only migration preview: never POST an enrollment to the production API. */
+  previewOnly?: boolean;
 }) {
   const { locale, dict } = useLocale();
   const fa = locale === "fa";
@@ -171,6 +174,17 @@ export function EnrollForm({
             {fa ? "صفحه دوره" : "Course page"}
           </Link>
         </div>
+      </div>
+    );
+  }
+
+  if (previewOnly) {
+    return (
+      <div className={cn("rounded-xl border border-dashed border-border bg-background-secondary p-4 text-center", className)}>
+        <p className="text-sm font-medium text-foreground">{fa ? "ثبت‌نام در این پیش‌نمایش غیرفعال است" : "Enrollment is disabled in this preview"}</p>
+        <p className="mt-1 text-caption leading-6 text-foreground-secondary">
+          {fa ? "برای جلوگیری از ثبت دادهٔ آزمایشی در سامانهٔ زنده، فرم ثبت‌نام در این محیط فقط نمایشی است." : "This form is read-only so preview activity cannot create records in the live system."}
+        </p>
       </div>
     );
   }

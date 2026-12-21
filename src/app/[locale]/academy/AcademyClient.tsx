@@ -83,6 +83,8 @@ interface Props {
   instructorStats: AcademyInstructorStat[];
   /** کتابخانه — the shelf shown under the sidebar; empty = no block. */
   books?: PublicBook[];
+  /** Read-only migration preview; suppress API-backed enroll, live-status, and library actions. */
+  previewOnly?: boolean;
 }
 
 /* ─── Real price helpers (no price set = free to watch) ─────── */
@@ -111,10 +113,12 @@ function EnrollModal({
   item,
   stat,
   onClose,
+  previewOnly = false,
 }: {
   item: AcademyClientItem;
   stat?: AcademyItemStat;
   onClose: () => void;
+  previewOnly?: boolean;
 }) {
   const { locale, dict } = useLocale();
   const [previewVideoFailed, setPreviewVideoFailed] = useState(false);
@@ -122,7 +126,7 @@ function EnrollModal({
   const { value: priceValue, isFree } = priceOf(item, locale);
   const priceLabel = isFree ? null : isFA ? `${faNum(priceValue.toLocaleString("en-US"))} تومان` : `$${priceValue}`;
 
-  const previewVideoUrl = item.previewVideoUrl;
+  const previewVideoUrl = previewOnly ? undefined : item.previewVideoUrl;
 
   const typeLabel =
     item.type === "course"
@@ -238,6 +242,7 @@ function EnrollModal({
               paymentNote: item.paymentNote?.[isFA ? "fa" : "en"] || undefined,
             }}
             onDone={undefined}
+            previewOnly={previewOnly}
           />
         </div>
       </div>
@@ -541,7 +546,7 @@ function InstructorCard({ item, stat }: { item: AcademyClientItem; stat?: Academ
 }
 
 /* ─── Main Client Component ──────────────────────────────────── */
-export function AcademyClient({ items, liveEvent, categories, initialCategory, showCategories = true, stats, itemStats, instructorStats, books = [] }: Props) {
+export function AcademyClient({ items, liveEvent, categories, initialCategory, showCategories = true, stats, itemStats, instructorStats, books = [], previewOnly = false }: Props) {
   const { locale, dict } = useLocale();
   const isFA = locale === "fa";
   const [activeTab, setActiveTab] = useState<Tab>("all");
@@ -763,7 +768,7 @@ export function AcademyClient({ items, liveEvent, categories, initialCategory, s
                     {n(webinarItems.length)} {isFA ? "رویداد" : "events"}
                   </span>
                 </div>
-                {liveEvent?.type === "webinar" && <div className="mb-4"><LiveEventBanner event={liveEvent} registeredCount={itemStats[liveEvent.slug]?.enrollments ?? 0} /></div>}
+                {liveEvent?.type === "webinar" && <div className="mb-4"><LiveEventBanner event={liveEvent} registeredCount={itemStats[liveEvent.slug]?.enrollments ?? 0} previewOnly={previewOnly} /></div>}
                 <div className="flex flex-col gap-3">
                   {webinarItems.map((item) => (
                     <EventRow key={item.id} item={item} onEnroll={setEnrollItem} stat={itemStats[item.slug]} />
@@ -781,7 +786,7 @@ export function AcademyClient({ items, liveEvent, categories, initialCategory, s
                     {n(workshopItems.length)} {isFA ? "رویداد" : "events"}
                   </span>
                 </div>
-                {liveEvent?.type === "workshop" && <div className="mb-4"><LiveEventBanner event={liveEvent} registeredCount={itemStats[liveEvent.slug]?.enrollments ?? 0} /></div>}
+                {liveEvent?.type === "workshop" && <div className="mb-4"><LiveEventBanner event={liveEvent} registeredCount={itemStats[liveEvent.slug]?.enrollments ?? 0} previewOnly={previewOnly} /></div>}
                 <div className="flex flex-col gap-3">
                   {workshopItems.map((item) => (
                     <EventRow key={item.id} item={item} onEnroll={setEnrollItem} stat={itemStats[item.slug]} />
@@ -819,7 +824,7 @@ export function AcademyClient({ items, liveEvent, categories, initialCategory, s
                   </span>
                 </div>
                 {books.length > 0 ? (
-                  <LibrarySidebar books={books} />
+                  <LibrarySidebar books={books} previewOnly={previewOnly} />
                 ) : (
                   <p className="rounded-xl border border-dashed border-border px-4 py-8 text-center text-[13px] text-muted">
                     {isFA
@@ -886,7 +891,7 @@ export function AcademyClient({ items, liveEvent, categories, initialCategory, s
 
       {/* ── Register modal ────────────────────────────────────── */}
       {enrollItem && (
-        <EnrollModal item={enrollItem} stat={itemStats[enrollItem.slug]} onClose={() => setEnrollItem(null)} />
+        <EnrollModal item={enrollItem} stat={itemStats[enrollItem.slug]} onClose={() => setEnrollItem(null)} previewOnly={previewOnly} />
       )}
     </>
   );

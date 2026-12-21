@@ -10,6 +10,7 @@ import { resolvePages } from "@/lib/page-settings";
 import { normalizeBanners } from "@/lib/banners";
 import { CONTACT_VERSION, DEFAULT_CONTACT, resolveSocials, type ContactSettings } from "@/lib/contact";
 import { contentOverride } from "@/lib/data/override";
+import { supabaseState, supabaseStateEnabled } from "@/lib/data/supabase-state";
 import { backfillLegacyPatternStatuses } from "../pattern-status";
 import { RAZIEH_TEXTILE_CATEGORY, RAZIEH_TEXTILE_PORTFOLIO } from "./razieh-textile-portfolio";
 
@@ -171,6 +172,17 @@ const redis = {
   },
 };
 
+/* ---------- backend: Supabase PostgREST (server-only, opt-in) ---------- */
+const supabase = {
+  writable: () => true,
+  enabled: () => supabaseStateEnabled(),
+  read: () => supabaseState.read("content"),
+  write: (json: string, etag: string) => supabaseState.write("content", json, etag),
+  compareAndSet: (previousEtag: string | null, next: string, etag: string) =>
+    supabaseState.compareAndSet("content", previousEtag, next, etag),
+  compareAndRemove: (previousEtag: string) => supabaseState.compareAndRemove("content", previousEtag),
+};
+
 /* ---------- backend: local file ---------- */
 const file = {
   writable: () => true,
@@ -210,13 +222,15 @@ const file = {
  * that edits need Redis to stick. See `storeWritable`.
  */
 function backend() {
+  if (supabase.enabled()) return supabase;
   if (process.env.NODE_ENV !== "production") return file;
   if (redis.enabled()) return redis;
   if (contentOverride.readable()) return contentOverride;
   return file;
 }
 
-export function storeBackendName(): "redis" | "file" | "static" {
+export function storeBackendName(): "supabase" | "redis" | "file" | "static" {
+  if (supabase.enabled()) return "supabase";
   if (process.env.NODE_ENV !== "production") return "file";
   if (redis.enabled()) return "redis";
   if (contentOverride.readable()) return "static";
@@ -229,7 +243,7 @@ export function storeBackendName(): "redis" | "file" | "static" {
  * instead of pretending the change was published.
  */
 export function storeWritable(): boolean {
-  return redis.enabled() || backend().writable();
+  return supabase.enabled() || redis.enabled() || backend().writable();
 }
 
 /* ---------- persisted envelope ---------- */
@@ -409,6 +423,15 @@ function contentFromRaw(raw: string | null): [SiteContent, string] {
 
 /** Returns [content, etag]. Seed content also receives a stable ETag so writes can be conditional. */
 export async function getContentWithEtag(): Promise<[SiteContent, string]> {
+  if (storeBackendName() === "supabase") {
+    const remote = await supabase.read();
+    if (!remote) {
+      // Import is an explicit, staging-only operator action. Never copy local or
+      // legacy-store content into Supabase as a side effect of a page/API read.
+      throw new Error("supabase_content_not_imported");
+    }
+    return contentFromRaw(remote);
+  }
   return contentFromRaw(await backend().read());
 }
 
@@ -440,6 +463,20 @@ export async function saveContent(next: SiteContent, expectedEtag?: string): Pro
       }
       await file.write(serialized);
     });
+    return etag;
+  }
+
+  if (storeBackendName() === "supabase") {
+    const raw = await supabase.read();
+    if (expectedEtag !== undefined && storedEtag(raw) !== expectedEtag) {
+      throw new Error("etag_conflict");
+    }
+    const previousEtag = raw ? storedEtag(raw) : null;
+    if (expectedEtag === undefined) {
+      await supabase.write(serialized, etag);
+    } else if (!(await supabase.compareAndSet(previousEtag, serialized, etag))) {
+      throw new Error("etag_conflict");
+    }
     return etag;
   }
 
@@ -489,6 +526,19 @@ export async function mutateContent<T>(
       await file.write(saved.serialized);
       return { content: saved.content, etag: saved.etag, result: mutation.result };
     });
+  }
+
+  if (storeBackendName() === "supabase") {
+    for (let attempt = 0; attempt < 12; attempt += 1) {
+      const raw = await supabase.read();
+      const [current] = contentFromRaw(raw);
+      const mutation = mutate(current);
+      const saved = persist(mutation.content);
+      if (await supabase.compareAndSet(raw ? storedEtag(raw) : null, saved.serialized, saved.etag)) {
+        return { content: saved.content, etag: saved.etag, result: mutation.result };
+      }
+    }
+    throw new Error("etag_conflict");
   }
 
   // Retry CAS conflicts so independent collection updates are applied to the
@@ -577,6 +627,17 @@ export async function resetContent(expectedEtag?: string): Promise<string> {
       }
       await file.remove();
     });
+    return seedEtag();
+  }
+
+  if (storeBackendName() === "supabase") {
+    const raw = await supabase.read();
+    if (expectedEtag !== undefined && storedEtag(raw) !== expectedEtag) {
+      throw new Error("etag_conflict");
+    }
+    if (raw && !(await supabase.compareAndRemove(storedEtag(raw)))) {
+      throw new Error("etag_conflict");
+    }
     return seedEtag();
   }
 

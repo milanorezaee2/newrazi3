@@ -4,6 +4,7 @@ import path from "path";
 import crypto from "crypto";
 import { getContent, updateCollection } from "./store";
 import type { Artist } from "../types";
+import { supabaseState, supabaseStateEnabled } from "@/lib/data/supabase-state";
 
 /**
  * User store — same dual-backend pattern as the content store.
@@ -72,6 +73,10 @@ export async function verifyPassword(password: string, stored: string): Promise<
 const USER_KEY = "rosie-atelier:users";
 const FILE_PATH = path.join(process.cwd(), "data", "users.json");
 
+function stateEtag(users: StoredUser[]): string {
+  return crypto.createHash("sha1").update(JSON.stringify(users)).digest("hex").slice(0, 16);
+}
+
 function redisEnabled() {
   return Boolean(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN);
 }
@@ -115,6 +120,21 @@ async function fileWrite(users: StoredUser[]): Promise<void> {
 /* ---------- public API ---------- */
 export async function getAllUsers(options: { strict?: boolean } = {}): Promise<StoredUser[]> {
   try {
+    if (supabaseStateEnabled()) {
+      const raw = await supabaseState.read("users");
+      const legacy = raw ?? (redisEnabled()
+        ? ((await redisCmd(["GET", USER_KEY])).result as string | null)
+        : await fs.readFile(FILE_PATH, "utf8").catch(() => null));
+      const parsed = JSON.parse(legacy || "[]") as unknown;
+      if (!raw) {
+        const users = Array.isArray(parsed) ? parsed as StoredUser[] : [];
+        if (!(await supabaseState.compareAndSet("users", null, JSON.stringify(users), stateEtag(users)))) {
+          const current = await supabaseState.read("users");
+          return current ? JSON.parse(current) as StoredUser[] : users;
+        }
+      }
+      return Array.isArray(parsed) ? parsed as StoredUser[] : [];
+    }
     if (redisEnabled()) {
       const { result } = await redisCmd(["GET", USER_KEY]);
       if (typeof result === "string") return JSON.parse(result) as StoredUser[];
@@ -128,11 +148,49 @@ export async function getAllUsers(options: { strict?: boolean } = {}): Promise<S
 }
 
 export async function saveAllUsers(users: StoredUser[]): Promise<void> {
+  if (supabaseStateEnabled()) {
+    await getAllUsers({ strict: true }); // ensure legacy state has been imported
+    const current = await supabaseState.readVersioned("users");
+    if (!current || !(await supabaseState.compareAndSet("users", current.etag, JSON.stringify(users), stateEtag(users)))) {
+      // A caller with a precomputed list must reload and re-apply its change;
+      // retrying this same list could erase a concurrent account update.
+      throw new Error("users_store_conflict");
+    }
+    return;
+  }
   if (redisEnabled()) {
     await redisCmd(["SET", USER_KEY, JSON.stringify(users)]);
   } else {
     await fileWrite(users);
   }
+}
+
+async function mutateAllUsers<T>(
+  mutate: (current: StoredUser[]) => { next: StoredUser[]; result: T; changed: boolean },
+): Promise<T> {
+  if (supabaseStateEnabled()) {
+    await getAllUsers({ strict: true }); // ensure legacy state has been imported
+    for (let attempt = 0; attempt < 12; attempt += 1) {
+      const versioned = await supabaseState.readVersioned("users");
+      if (!versioned) continue;
+      const current = JSON.parse(versioned.json) as StoredUser[];
+      if (!Array.isArray(current)) throw new Error("invalid_users_store");
+      const outcome = mutate(current);
+      if (!outcome.changed) return outcome.result;
+      if (await supabaseState.compareAndSet(
+        "users",
+        versioned.etag,
+        JSON.stringify(outcome.next),
+        stateEtag(outcome.next),
+      )) return outcome.result;
+    }
+    throw new Error("users_store_conflict");
+  }
+
+  const current = await getAllUsers({ strict: true });
+  const outcome = mutate(current);
+  if (outcome.changed) await saveAllUsers(outcome.next);
+  return outcome.result;
 }
 
 export async function findUserByEmail(email: string): Promise<StoredUser | null> {
@@ -207,7 +265,12 @@ export async function createUser(
     method: origin?.method ?? "form",
     ...(origin?.source ? { source: origin.source } : {}),
   };
-  await saveAllUsers([...users, user]);
+  await mutateAllUsers((current) => {
+    if (current.some((existing) => existing.email.toLowerCase() === user.email.toLowerCase())) {
+      throw new Error("email_taken");
+    }
+    return { next: [...current, user], result: user, changed: true };
+  });
   return user;
 }
 
@@ -403,27 +466,40 @@ export async function upgradeUserToArtist(
     contentEtag = created.etag;
   }
 
-  const updated: StoredUser = { ...user, role: "artist", artistId };
-  users[index] = updated;
-  await saveAllUsers(users);
-  return { user: updated, createdProfile, artist, contentEtag };
+  const committed = await mutateAllUsers<{
+    user: StoredUser;
+    createdProfile: boolean;
+    artist?: Artist;
+    contentEtag?: string;
+  } | null>((current) => {
+    const latest = current.find((candidate) => candidate.id === userId);
+    if (!latest) return { next: current, result: null, changed: false };
+    if (latest.role === "admin") {
+      return { next: current, result: { user: latest, createdProfile: false }, changed: false };
+    }
+    const updated: StoredUser = { ...latest, role: "artist", artistId };
+    const next = current.map((candidate) => candidate.id === userId ? updated : candidate);
+    return { next, result: { user: updated, createdProfile, artist, contentEtag }, changed: true };
+  });
+  return committed;
 }
 
 export async function updateUser(
   id: string,
   patch: Partial<Pick<StoredUser, "name" | "artistId" | "role" | "passwordHash" | "passwordResetTokenHash" | "passwordResetExpiresAt">>,
 ): Promise<StoredUser | null> {
-  const users = await getAllUsers();
-  const idx = users.findIndex((u) => u.id === id);
-  if (idx === -1) return null;
+  return mutateAllUsers((current) => {
+    const index = current.findIndex((candidate) => candidate.id === id);
+    if (index < 0) return { next: current, result: null, changed: false };
 
-  // No fallback to artists[0] — adminAssigning role must provide an explicit artistId,
-  // or leave it blank (the artist may not yet have a linked profile).
+    // No fallback to artists[0] — adminAssigning role must provide an explicit artistId,
+    // or leave it blank (the artist may not yet have a linked profile).
 
-  const updated = { ...users[idx], ...patch };
-  users[idx] = updated;
-  await saveAllUsers(users);
-  return updated;
+    const updated = { ...current[index], ...patch };
+    const next = current.slice();
+    next[index] = updated;
+    return { next, result: updated, changed: true };
+  });
 }
 
 export function toPublicUser(u: StoredUser): PublicUser {

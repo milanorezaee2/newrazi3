@@ -1,0 +1,100 @@
+# React + Vite + Supabase migration
+
+## Non-negotiable parity requirements
+
+- Keep every existing public URL, locale URL, admin URL, redirect, query string, and deep link unchanged.
+- Keep all visible text, translations, images, image paths, media records, and metadata unchanged.
+- Keep every admin screen, tab, field, option, workflow, and saved record unchanged.
+- Do not publish or switch the production entry point until parity checks pass.
+- Preserve a recoverable pre-migration copy of the live content and the tracked deploy snapshot.
+
+## Baseline and backups
+
+Backups were copied before migration work began. These files are local, ignored by Git, and must not be overwritten during migration: The machine-readable audit is `docs/migration-backup-manifest.json`. The manifest records hashes/counts and only whether remote credentials were configured; it never records secret values.
+
+| Source | Backup | SHA-256 |
+| --- | --- | --- |
+| `data/content.json` | `data/content.pre-vite-supabase.json` | `b5986ae021a8a20ecfa49a473fdf585ab61c8394a798e09b4b1c9503f4a712f0` |
+| `deploy/content.json` | `data/deploy-content.pre-vite-supabase.json` | `8a787081652cbe89cb8619f8930225e36b63fe99dc11f80313fd23d01f11a808` |
+
+The live content and deploy snapshot are **not byte-identical** (120 KB vs 102 KB; six vs five banner records). They are separate sources of truth and must not be blindly copied over each other. The original media files under `public/` are also to remain in place unless a byte-for-byte verified migration is necessary.
+
+## Architecture inventory
+
+- React, TypeScript, and Tailwind CSS are already used by the existing application.
+- Vite, its React plugin, Tailwind's Vite plugin, React Router, Framer Motion, and Supabase JS are installed. The Vite shell uses the existing global design system and shared React page components; production remains on Next.js.
+- A lazy browser Supabase client reads only the public `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`; no service-role secret is available to browser code.
+- Current app framework/build system: Next.js 15; production uses a standalone server, dynamic server-rendered pages, middleware, server actions/API route handlers, metadata generation, and image handling.
+- There are 29 API route handlers and 94 source files with direct Next.js imports or server-framework integration.
+- Important current surfaces include the bilingual public site, portfolio and academy routes, admin login/panel, 29 API endpoints, media delivery/upload, email and Google authentication, enrollment, live webinar streaming, PWA installation, SEO metadata, redirects, sitemap, and robots rules.
+- `public/` contains 153 files (~117 MB); preserve filenames and bytes as the default.
+- The content documents include portfolio, education, artists, products, media references, page settings, SEO, navigation, banner, and admin-managed content. Preserve the original JSON shape first; normalize to relational tables only where parity and rollback are proven.
+
+## Migration sequence
+
+### Phase 0 — local baseline and contracts completed; production snapshot deliberately deferred
+- [x] Capture independent local backups of both content JSON sources; verify bytes and ETags (`scripts/migration/create-backup-manifest.mjs`).
+- [x] Record hashes and content-source differences; keep the tracked deploy snapshot distinct from the local content snapshot.
+- [x] Hash all 153 checked-in public assets and inventory route/admin contracts.
+- [x] Pin redirects, locale-prefix removal, internal locale rewrites, legacy filter-query redirects, admin aliases, and middleware exclusions (`docs/routing-behavior-contract.json`; regenerate with `npm run migration:contracts`).
+- [x] Inventory media references from the local content snapshot, its independent deploy snapshot, and tracked deploy content; all 626 recorded references resolve to checked-in public files (`docs/media-reference-inventory.json`). No local runtime upload directories were found.
+- [x] Keep the current public app and stored content untouched.
+
+The content/asset inventory is limited to local snapshots and checked-in public files. Production Redis, CDN and external object storage have not been inspected. The user asked to defer the final production-source backup to the end, when they can provide secure access; production import/cutover remains blocked until then.
+
+### Phase 1 — route, data, and architecture foundation
+- [x] Extract a machine-readable page/API route contract and pin it with tests (`docs/route-contract.json`, `tests/route-contract.test.mjs`).
+- [x] Record accepted migration constraints and owner-approved architecture choices in `docs/MIGRATION-ARCHITECTURE-DECISIONS.md`: same-origin API gateway, keep Next SSR until SEO-equivalent replacement is proven, and preserve WebRTC while migrating signaling/room state. Private storage and auth provider mapping remain staging decisions; production identity constraints still need inventory.
+- [x] Extract and pin redirect and locale-rewrite behavior alongside the route contract; the generated behavior inventory is checked by `tests/phase0-contracts.test.mjs`.
+- [x] Record every admin navigation item, admin component module, and admin API route/reference in `docs/admin-panel-contract.json`, with parity tests.
+- [x] Record all 153 public asset paths, byte sizes, and SHA-256 hashes in `docs/media-contract.json`, with a test that detects any change.
+- [x] Inventory media references in all available local content/deploy snapshots and verify their public-path resolution (`scripts/migration/media-reference-inventory.mjs`, `docs/media-reference-inventory.json`); none of the local sources reference external or runtime-uploaded media. Production Redis/object storage/CDN remains explicitly uninspected until the final owner-controlled backup.
+- [x] Add an isolated Vite + React + Tailwind smoke entry (`migration/`, `vite.config.mts`) without changing the production entry point; `npm run dev`/`build`/`start` still run Next.js.
+- [x] Render the existing Header, Footer, LocaleChrome, and design system in the separate Vite preview using Vite-only adapters for Next Link/navigation/image imports.
+- [x] Wire the shared chrome to saved header/footer/contact settings and published category links; render the active top bar, footer banner, page pop-ups, social bar, scroll hint and keyboard skip link. Registration CTAs safely link to event details; `/` maps to `/portfolio`; locale prefixes are removed with query/hash preserved. HTTP smoke returned 200 with image MIME for the saved logos, hero image, and PWA icon; a later HEAD sweep confirmed all 79 unique locally referenced public media paths in the inventory return 200 from the Vite preview. PWA is intentionally not registered in Vite by decision D-12; production PWA support remains a cutover item (`migration/App.tsx`, `migration/route-compat.mjs`).
+- [x] Reuse the exact `LocaleChrome`, `PageTransition`, global typography, focus-visible, and reduced-motion rules in Vite; React Router only adapts the pathname hook, without changing fonts, assets, links, or motion (`migration/next-navigation.ts`, `tests/vite-layout-parity.test.mjs`).
+
+### Phase 2 — public routes and client behavior
+- [x] Extract `/start` presentation into one shared component used by both its existing Next route and the Vite React Router route; preserve the exact copy, CTA URLs, metadata path, and structured data (`src/components/pages/StartPageView.tsx`).
+- [x] Extract the complete portfolio listing into `src/components/pages/PortfolioPageView.tsx`; Next continues to resolve live content with `getSite()` and keeps editable metadata, while Vite exposes the existing prefix-free `/portfolio` URL using a build-time, read-only projection of the local backup; the projection includes only public listing/page fields and strips storage credentials, meeting links, and private CMS settings. Section order/visibility, hero controls, banners/popups, intro, works/filter, trust, academy cards, collaboration, and sticky CTA all remain in the shared view.
+- [x] Share the portfolio project detail presentation and category-filter route with Vite (`src/components/pages/PortfolioDetailView.tsx`); keep Next's dynamic lookup, 404, CSP nonce, canonical/OG metadata, and live content source. Vite now routes `/portfolio/:slug` and `/portfolio/category/:category` without changing their existing links.
+- [x] Extract the Academy landing presentation (`src/components/pages/AcademyPageView.tsx`) and its reusable public page model. Next still computes live reservation/session data on the server; Vite uses the sanitized local snapshot with an empty session and reservation set.
+- [x] Share academy course/workshop/webinar detail pages at `/academy/:slug` (`src/components/pages/AcademyDetailView.tsx`); keep Next's dynamic lookup, 404, CSP nonce, canonical/OG metadata, live reservation/session checks and access-gated media state intact.
+- [x] Extract live-event access decisions into a shared pure model and route `/academy/:slug/live` through it; Next still mounts `WebinarViewer` only after its current gates pass. Vite renders the same access notices, but substitutes a read-only explanation for an active room.
+- [x] Apply the legacy retired-section redirects in the Vite preview using the same targets as Next; preserve query strings and fragments, while unported routes continue to show the migration notice (`migration/route-compat.mjs`).
+- [x] Give `/login` and `/signup` explicit read-only preview notices; do not mount auth forms or send credentials to production APIs before auth migration.
+- [x] Keep the admin-only `/academy/:slug/broadcast` path as an explicit read-only notice in Vite; do not mount broadcaster controls or call live signaling APIs.
+- [x] Route `/admin` to an explicit preview-only notice; do not mount admin screens or call admin/auth APIs in Vite.
+- [x] Isolate the Vite preview from production-facing academy/auth APIs: its provider skips session lookup, enrollment forms are read-only, live-status polling is disabled, library access/download links are suppressed, and protected video players are not mounted (`previewOnly`). Requests under `/api` are rejected with a JSON 404 by both Vite dev and preview servers rather than falling through to the SPA shell.
+- [ ] Migrate Academy APIs/access checks before enabling enrollment, account-specific access, book delivery, protected video playback, chat, Q&A, or WebRTC/HLS actions in Vite; no production API is proxied in the preview.
+- [x] Map every contracted public page URL and route parameter in Vite. Admin/auth/broadcast routes remain deliberate read-only notices; no production API is connected. Vite dev and preview return HTTP 404 for invalid portfolio/academy item and category routes while still serving the SPA shell for the branded not-found view; unrelated unported URLs continue to show the migration notice (`migration/route-status.mjs`, `vite.config.mts`).
+- [x] Reuse locale-prefix redirects and retired-route mappings; preserve query and hash, and keep invalid item/category paths on the branded not-found view.
+- [x] Resolve route-specific title, description, canonical, Open Graph, and Twitter metadata from the local sanitized snapshot while preserving preview `noindex, nofollow` (`migration/preview-metadata.ts`).
+- [x] Reuse the existing native public asset paths and shared page components, preserving the current motion behavior without introducing timing changes.
+- [x] Keep PWA registration disabled in Vite by decision D-12; verify production PWA behavior only at the final-domain cutover.
+- [ ] Complete browser-level visual and interaction comparison for every route, responsive breakpoint, image crop, focus flow, and reduced-motion setting; HTTP smoke checks are not a substitute.
+
+### Phase 3 — Supabase data, auth, and server capabilities
+- [x] Reuse the existing server-side `rosie_admin_state` JSONB/CAS table as the single store for content, users, and reservations; the staging import and parity tools target the `content` state key rather than creating a second content table.
+- [x] Add an explicit-source, staging-only importer that defaults to dry-run and uses insert-only semantics; its dry-run was verified against the backed-up live content.
+- [x] Add a read-only staging parity verifier for exact JSONB/ETag comparison; validate it against a local mock server only and ensure mismatches report paths, not content values (`npm run migration:verify:staging -- --source=...`). It has not contacted Supabase; running it requires the dedicated staging variables and remains gated on staging provisioning.
+- [ ] Provision a dedicated Supabase staging project using secure environment values (never commit service-role keys or ask for them in chat).
+- [ ] Apply the SQL migration and import into staging; compare exact values/counts and test concurrent ETag writes before any cutover.
+- [ ] Migrate admin authorization, uploads/storage, email/Google auth, enrollments, media access, live sessions, and other protected operations to Supabase Auth, Storage, Realtime, and Edge Functions with equivalent policies.
+- [ ] Keep public asset URLs and private-media access semantics stable; use compatibility redirects/proxies where necessary.
+- [ ] Test backup restore and rollback from the staging database.
+
+### Phase 4 — final backup and cutover gate
+- [ ] With the owner's access, back up the production Redis document and any external object storage immediately before final sync; verify hashes/counts and retain the backups for rollback.
+- [ ] Run the existing automated suite plus route, link, media-hash, text/content, admin workflow, and security parity tests.
+- [ ] Review the full old/new URL map and ensure no URL is lost or silently changed.
+- [ ] Verify the current live data and deploy snapshot are available as rollback sources.
+- [ ] Cut over only after all backups and parity checks pass and the Supabase environment is configured; otherwise keep the existing app live.
+
+## Remaining access and release gates
+
+See [`MIGRATION-ACCESS-AND-GATES.md`](./MIGRATION-ACCESS-AND-GATES.md) for the exact prerequisites for browser parity, staging, auth/identity, private media, WebRTC, same-origin gateway testing, final backup, and cutover.
+
+## Important constraint
+
+This is a full-stack framework and backend migration, not a package-only swap. Replacing Next.js in one pass would risk breaking server-rendered content, the admin panel, authentication, media, and existing links. The migration is therefore staged and gated. The Vite preview is noindex and is not the production entry point: it renders the existing shared chrome, `/start`, the Academy landing and detail pages, and portfolio listing/category/detail pages; Academy preview is presentation-only for account-specific/API-backed actions, and portfolio/academy content uses a sanitized local backup projection, while other unported routes still show a migration notice. Next remains the production entry point and continues to load live content. No production route, saved content, or existing production behavior has been switched.

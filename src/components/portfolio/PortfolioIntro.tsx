@@ -123,7 +123,7 @@ export function PortfolioIntro({ locale, copy = {}, profile }: { locale: Locale;
             </div>
           </Reveal>
 
-          <div className="mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_348px] lg:items-end lg:gap-12">
+          <div className="mt-8 portfolio-intro-spread">
             {/* ---------- the name, staggered over two lines ---------- */}
             <div className="relative min-w-0 lg:pb-14">
               <Reveal>
@@ -252,7 +252,7 @@ export function PortfolioIntro({ locale, copy = {}, profile }: { locale: Locale;
             {fa ? "۰۱" : "01"}
           </span>
 
-          <div className="relative z-10 mt-6 grid gap-12 lg:grid-cols-[minmax(0,640px)_minmax(0,1fr)] lg:gap-16">
+          <div className="relative z-10 mt-6 grid gap-12 portfolio-profile-reading-grid lg:gap-16">
             <div className="min-w-0">
               <Chapter index={fa ? "۰۱" : "01"} title={t(p.aboutTitle, locale)} />
 

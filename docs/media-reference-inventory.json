@@ -1,0 +1,5079 @@
+{
+  "schemaVersion": 1,
+  "scope": "local data snapshots and checked-in public assets only; this does not inspect production Redis, object storage, CDN, or remote media hosts",
+  "inputSources": [
+    {
+      "label": "current-local-content",
+      "path": "data/content.json",
+      "bytes": 119960,
+      "sha256": "b5986ae021a8a20ecfa49a473fdf585ab61c8394a798e09b4b1c9503f4a712f0"
+    },
+    {
+      "label": "live-content-local-backup",
+      "path": "data/content.pre-vite-supabase.json",
+      "bytes": 119960,
+      "sha256": "b5986ae021a8a20ecfa49a473fdf585ab61c8394a798e09b4b1c9503f4a712f0"
+    },
+    {
+      "label": "deploy-content-local-backup",
+      "path": "data/deploy-content.pre-vite-supabase.json",
+      "bytes": 102497,
+      "sha256": "8a787081652cbe89cb8619f8930225e36b63fe99dc11f80313fd23d01f11a808"
+    },
+    {
+      "label": "tracked-deploy-content",
+      "path": "deploy/content.json",
+      "bytes": 102497,
+      "sha256": "8a787081652cbe89cb8619f8930225e36b63fe99dc11f80313fd23d01f11a808"
+    }
+  ],
+  "publicAssetCount": 153,
+  "references": [
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/categories/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s06.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/categories/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/categories/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/categories/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s03.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/categories/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s05.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/categories/5/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/categories/6/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s08.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/categories/7/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s07.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/categories/8/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/categories/9/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s05.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/spaces/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-botanical.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/spaces/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-bedroom.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/spaces/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-kids.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/spaces/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-office.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/spaces/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-hotel.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/spaces/5/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-cafe.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/artists/0/avatar",
+      "field": "avatar",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/artists/0/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/artists/1/avatar",
+      "field": "avatar",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/niloufar-rad.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/artists/1/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-niloufar.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/artists/1/services/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-botanical.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/artists/1/services/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-linen.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/artists/1/services/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/artists/2/avatar",
+      "field": "avatar",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/arman-kian.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/artists/2/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-arman.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/artists/2/services/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/artists/2/services/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-office.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/artists/3/avatar",
+      "field": "avatar",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/sara-mehr.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/artists/3/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-sara.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/artists/3/services/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-kids.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/artists/3/services/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s07.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/artists/4/avatar",
+      "field": "avatar",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/hossein-tabrizi.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/artists/4/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-hossein.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/artists/4/services/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-damask.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/artists/4/services/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-ivory.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/0/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-ivory.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/0/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-sage.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/0/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-slate.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/0/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/0/colorways/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-curtain-room.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/al-navy.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/1/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/al-navy.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/1/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-fabric-geometric.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/1/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-geometric.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/1/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-hotel.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/db-rose.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/2/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/db-rose.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/2/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/db-terra.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/2/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-floral.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/2/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/2/colorways/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-floral-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/le-lapis.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/3/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/le-lapis.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/3/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/le-gold.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/3/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/3/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/3/colorways/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/patterns/p04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-wallpaper-abstract.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/4/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-wallpaper-abstract.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/4/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/patterns/p05.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/4/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-cafe.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/4/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s05.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/5/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-wallpaper-minimal.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/5/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-wallpaper-minimal.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/5/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/patterns/p06.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/5/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-office.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/5/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-linen-minimal.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/6/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-kids-wallpaper.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/6/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-kids-wallpaper.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/6/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/patterns/p07.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/6/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-kids.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/6/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s07.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/7/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/cd-slate.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/7/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/cd-slate.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/7/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-damask.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/7/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/cd-navy.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/7/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-damask-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/patterns/7/colorways/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-velvet.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/0/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-ivory.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/0/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-sage.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/0/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-slate.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/0/colors/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/1/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/cd-slate.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/1/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/cd-navy.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/1/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-damask.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/1/colors/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-03.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/2/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/db-rose.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/2/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/db-terra.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/2/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-fabric-roll.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/2/colors/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-floral.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/3/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/al-navy.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/3/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-fabric-geometric.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/3/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-geometric.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/3/colors/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-hotel.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/4/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-curtain-room.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/4/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-linen-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/4/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-sheer.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/5/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-velvet.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/5/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-velvet-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/5/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/lamp-1.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/6/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-decor-set.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/6/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/cushion-0.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/6/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/decor-vase.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/7/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/decor-rug.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/7/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/rug-1.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/7/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/rug-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/8/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/le-lapis.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/8/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/le-gold.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/8/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/8/colors/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/9/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-lamp-decor.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/9/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/lamp-1.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/products/9/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/lamp-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/portfolios/0/story/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-penthouse.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/portfolios/0/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-penthouse.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/portfolios/1/story/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-hotel.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/portfolios/1/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-hotel.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/portfolios/2/story/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-bedroom.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/portfolios/2/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-bedroom.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/portfolios/3/story/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-cafe.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/portfolios/3/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-cafe.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/portfolios/4/story/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-kids.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/portfolios/4/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-kids.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/portfolios/5/story/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-office.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/portfolios/5/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-office.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/portfolios/6/story/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/razieh-textile-process.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/portfolios/6/story/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/razieh-textile-atelier.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/portfolios/6/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/razieh-textile-atelier.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/portfolioCategories/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/razieh-textile-atelier.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/education/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/education/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/education/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e03.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/education/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/education/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/education/5/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e03.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/stories/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-niloufar.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/stories/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-hossein.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/stories/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-sara.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/collections/0/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-linen.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/collections/1/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-botanical.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/collections/2/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-damask.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/banners/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/hero-02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/banners/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/banners/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-bedroom.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/banners/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/hero/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/portfolioProfile/portraitSrc",
+      "field": "portraitSrc",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portraits/razieh-founder.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/headerContent/photoLogoSrc",
+      "field": "photoLogoSrc",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/brand/rosy-atelier-lockup-filled.png",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/footerContent/logoSrc",
+      "field": "logoSrc",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/brand/rosy-atelier-lockup-filled.png",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/pages/portfolio/hero/slides/0/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/hero-01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/pages/portfolio/hero/slides/1/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-bedroom.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/pages/portfolio/hero/slides/2/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/hero-02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/pages/portfolio/hero/slides/3/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/hero-03.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/pages/academy/hero/slides/0/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/pages/academy/hero/slides/1/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/razieh-textile-process.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/pages/academy/hero/slides/2/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "current-local-content",
+      "jsonPointer": "/pages/academy/hero/slides/3/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-preview-02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/categories/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s06.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/categories/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/categories/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/categories/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s03.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/categories/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s05.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/categories/5/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/categories/6/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s08.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/categories/7/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s07.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/categories/8/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/categories/9/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s05.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/spaces/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-botanical.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/spaces/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-bedroom.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/spaces/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-kids.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/spaces/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-office.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/spaces/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-hotel.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/spaces/5/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-cafe.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/artists/0/avatar",
+      "field": "avatar",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/artists/0/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/artists/1/avatar",
+      "field": "avatar",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/niloufar-rad.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/artists/1/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-niloufar.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/artists/1/services/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-botanical.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/artists/1/services/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-linen.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/artists/1/services/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/artists/2/avatar",
+      "field": "avatar",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/arman-kian.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/artists/2/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-arman.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/artists/2/services/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/artists/2/services/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-office.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/artists/3/avatar",
+      "field": "avatar",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/sara-mehr.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/artists/3/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-sara.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/artists/3/services/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-kids.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/artists/3/services/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s07.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/artists/4/avatar",
+      "field": "avatar",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/hossein-tabrizi.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/artists/4/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-hossein.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/artists/4/services/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-damask.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/artists/4/services/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-ivory.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/0/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-ivory.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/0/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-sage.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/0/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-slate.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/0/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/0/colorways/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-curtain-room.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/al-navy.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/1/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/al-navy.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/1/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-fabric-geometric.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/1/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-geometric.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/1/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-hotel.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/db-rose.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/2/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/db-rose.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/2/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/db-terra.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/2/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-floral.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/2/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/2/colorways/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-floral-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/le-lapis.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/3/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/le-lapis.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/3/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/le-gold.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/3/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/3/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/3/colorways/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/patterns/p04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-wallpaper-abstract.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/4/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-wallpaper-abstract.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/4/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/patterns/p05.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/4/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-cafe.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/4/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s05.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/5/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-wallpaper-minimal.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/5/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-wallpaper-minimal.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/5/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/patterns/p06.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/5/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-office.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/5/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-linen-minimal.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/6/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-kids-wallpaper.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/6/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-kids-wallpaper.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/6/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/patterns/p07.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/6/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-kids.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/6/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s07.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/7/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/cd-slate.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/7/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/cd-slate.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/7/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-damask.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/7/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/cd-navy.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/7/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-damask-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/patterns/7/colorways/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-velvet.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/0/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-ivory.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/0/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-sage.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/0/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-slate.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/0/colors/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/1/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/cd-slate.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/1/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/cd-navy.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/1/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-damask.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/1/colors/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-03.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/2/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/db-rose.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/2/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/db-terra.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/2/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-fabric-roll.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/2/colors/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-floral.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/3/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/al-navy.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/3/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-fabric-geometric.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/3/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-geometric.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/3/colors/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-hotel.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/4/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-curtain-room.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/4/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-linen-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/4/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-sheer.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/5/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-velvet.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/5/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-velvet-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/5/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/lamp-1.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/6/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-decor-set.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/6/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/cushion-0.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/6/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/decor-vase.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/7/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/decor-rug.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/7/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/rug-1.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/7/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/rug-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/8/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/le-lapis.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/8/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/le-gold.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/8/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/8/colors/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/9/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-lamp-decor.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/9/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/lamp-1.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/products/9/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/lamp-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/portfolios/0/story/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-penthouse.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/portfolios/0/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-penthouse.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/portfolios/1/story/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-hotel.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/portfolios/1/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-hotel.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/portfolios/2/story/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-bedroom.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/portfolios/2/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-bedroom.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/portfolios/3/story/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-cafe.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/portfolios/3/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-cafe.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/portfolios/4/story/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-kids.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/portfolios/4/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-kids.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/portfolios/5/story/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-office.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/portfolios/5/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-office.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/portfolios/6/story/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/razieh-textile-process.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/portfolios/6/story/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/razieh-textile-atelier.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/portfolios/6/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/razieh-textile-atelier.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/portfolioCategories/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/razieh-textile-atelier.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/education/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/education/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/education/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e03.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/education/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/education/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/education/5/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e03.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/stories/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-niloufar.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/stories/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-hossein.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/stories/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-sara.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/collections/0/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-linen.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/collections/1/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-botanical.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/collections/2/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-damask.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/banners/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/hero-02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/banners/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/banners/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-bedroom.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/banners/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/hero/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/portfolioProfile/portraitSrc",
+      "field": "portraitSrc",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portraits/razieh-founder.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/headerContent/photoLogoSrc",
+      "field": "photoLogoSrc",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/brand/rosy-atelier-lockup-filled.png",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/footerContent/logoSrc",
+      "field": "logoSrc",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/brand/rosy-atelier-lockup-filled.png",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/pages/portfolio/hero/slides/0/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/hero-01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/pages/portfolio/hero/slides/1/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-bedroom.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/pages/portfolio/hero/slides/2/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/hero-02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/pages/portfolio/hero/slides/3/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/hero-03.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/pages/academy/hero/slides/0/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/pages/academy/hero/slides/1/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/razieh-textile-process.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/pages/academy/hero/slides/2/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "live-content-local-backup",
+      "jsonPointer": "/pages/academy/hero/slides/3/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-preview-02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/categories/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s06.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/categories/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/categories/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/categories/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s03.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/categories/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s05.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/categories/5/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/categories/6/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s08.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/categories/7/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s07.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/categories/8/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/categories/9/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s05.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/spaces/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-botanical.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/spaces/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-bedroom.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/spaces/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-kids.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/spaces/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-office.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/spaces/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-hotel.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/spaces/5/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-cafe.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/artists/0/avatar",
+      "field": "avatar",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/artists/0/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/artists/1/avatar",
+      "field": "avatar",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/niloufar-rad.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/artists/1/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-niloufar.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/artists/1/services/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-botanical.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/artists/1/services/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-linen.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/artists/1/services/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/artists/2/avatar",
+      "field": "avatar",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/arman-kian.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/artists/2/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-arman.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/artists/2/services/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/artists/2/services/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-office.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/artists/3/avatar",
+      "field": "avatar",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/sara-mehr.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/artists/3/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-sara.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/artists/3/services/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-kids.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/artists/3/services/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s07.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/artists/4/avatar",
+      "field": "avatar",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/hossein-tabrizi.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/artists/4/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-hossein.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/artists/4/services/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-damask.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/artists/4/services/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-ivory.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/0/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-ivory.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/0/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-sage.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/0/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-slate.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/0/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/0/colorways/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-curtain-room.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/al-navy.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/1/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/al-navy.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/1/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-fabric-geometric.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/1/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-geometric.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/1/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-hotel.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/db-rose.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/2/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/db-rose.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/2/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/db-terra.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/2/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-floral.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/2/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/2/colorways/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-floral-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/le-lapis.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/3/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/le-lapis.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/3/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/le-gold.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/3/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/3/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/3/colorways/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/patterns/p04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-wallpaper-abstract.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/4/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-wallpaper-abstract.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/4/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/patterns/p05.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/4/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-cafe.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/4/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s05.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/5/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-wallpaper-minimal.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/5/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-wallpaper-minimal.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/5/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/patterns/p06.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/5/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-office.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/5/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-linen-minimal.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/6/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-kids-wallpaper.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/6/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-kids-wallpaper.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/6/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/patterns/p07.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/6/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-kids.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/6/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s07.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/7/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/cd-slate.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/7/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/cd-slate.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/7/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-damask.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/7/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/cd-navy.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/7/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-damask-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/patterns/7/colorways/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-velvet.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/0/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-ivory.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/0/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-sage.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/0/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-slate.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/0/colors/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/1/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/cd-slate.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/1/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/cd-navy.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/1/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-damask.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/1/colors/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-03.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/2/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/db-rose.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/2/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/db-terra.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/2/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-fabric-roll.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/2/colors/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-floral.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/3/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/al-navy.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/3/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-fabric-geometric.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/3/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-geometric.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/3/colors/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-hotel.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/4/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-curtain-room.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/4/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-linen-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/4/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-sheer.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/5/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-velvet.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/5/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-velvet-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/5/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/lamp-1.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/6/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-decor-set.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/6/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/cushion-0.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/6/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/decor-vase.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/7/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/decor-rug.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/7/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/rug-1.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/7/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/rug-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/8/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/le-lapis.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/8/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/le-gold.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/8/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/8/colors/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/9/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-lamp-decor.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/9/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/lamp-1.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/products/9/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/lamp-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/portfolios/0/story/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-penthouse.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/portfolios/0/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-penthouse.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/portfolios/1/story/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-hotel.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/portfolios/1/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-hotel.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/portfolios/2/story/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-bedroom.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/portfolios/2/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-bedroom.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/portfolios/3/story/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-cafe.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/portfolios/3/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-cafe.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/portfolios/4/story/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-kids.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/portfolios/4/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-kids.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/portfolios/5/story/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-office.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/portfolios/5/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-office.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/portfolios/6/story/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/razieh-textile-process.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/portfolios/6/story/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/razieh-textile-atelier.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/portfolios/6/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/razieh-textile-atelier.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/portfolioCategories/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/razieh-textile-atelier.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/education/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/education/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/education/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e03.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/education/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/education/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/education/5/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e03.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/stories/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-niloufar.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/stories/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-hossein.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/stories/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-sara.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/collections/0/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-linen.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/collections/1/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-botanical.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/collections/2/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-damask.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/banners/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/hero-02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/banners/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/banners/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/hero-01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/banners/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-bedroom.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/hero/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/pages/portfolio/hero/slides/0/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/hero-01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/pages/portfolio/hero/slides/1/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-bedroom.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/pages/portfolio/hero/slides/2/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/hero-02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/pages/portfolio/hero/slides/3/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/hero-03.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/pages/academy/hero/slides/0/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/pages/academy/hero/slides/1/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/razieh-textile-process.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/pages/academy/hero/slides/2/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "deploy-content-local-backup",
+      "jsonPointer": "/pages/academy/hero/slides/3/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-preview-02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/categories/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s06.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/categories/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/categories/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/categories/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s03.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/categories/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s05.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/categories/5/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/categories/6/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s08.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/categories/7/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s07.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/categories/8/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/categories/9/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s05.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/spaces/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-botanical.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/spaces/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-bedroom.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/spaces/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-kids.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/spaces/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-office.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/spaces/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-hotel.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/spaces/5/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-cafe.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/artists/0/avatar",
+      "field": "avatar",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/artists/0/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/artists/1/avatar",
+      "field": "avatar",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/niloufar-rad.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/artists/1/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-niloufar.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/artists/1/services/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-botanical.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/artists/1/services/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-linen.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/artists/1/services/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/artists/2/avatar",
+      "field": "avatar",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/arman-kian.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/artists/2/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-arman.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/artists/2/services/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/artists/2/services/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-office.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/artists/3/avatar",
+      "field": "avatar",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/sara-mehr.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/artists/3/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-sara.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/artists/3/services/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-kids.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/artists/3/services/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s07.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/artists/4/avatar",
+      "field": "avatar",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/hossein-tabrizi.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/artists/4/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-hossein.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/artists/4/services/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-damask.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/artists/4/services/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-ivory.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/0/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-ivory.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/0/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-sage.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/0/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-slate.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/0/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/0/colorways/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-curtain-room.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/al-navy.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/1/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/al-navy.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/1/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-fabric-geometric.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/1/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-geometric.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/1/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-hotel.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/db-rose.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/2/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/db-rose.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/2/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/db-terra.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/2/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-floral.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/2/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/2/colorways/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-floral-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/le-lapis.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/3/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/le-lapis.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/3/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/le-gold.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/3/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/3/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/3/colorways/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/patterns/p04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-wallpaper-abstract.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/4/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-wallpaper-abstract.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/4/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/patterns/p05.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/4/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-cafe.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/4/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s05.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/5/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-wallpaper-minimal.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/5/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-wallpaper-minimal.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/5/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/patterns/p06.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/5/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-office.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/5/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-linen-minimal.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/6/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-kids-wallpaper.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/6/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-kids-wallpaper.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/6/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/patterns/p07.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/6/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-kids.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/6/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s07.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/7/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/cd-slate.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/7/colorways/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/cd-slate.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/7/colorways/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-damask.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/7/colorways/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/cd-navy.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/7/colorways/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-damask-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/patterns/7/colorways/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-velvet.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/0/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-ivory.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/0/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-sage.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/0/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/qg-slate.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/0/colors/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/1/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/cd-slate.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/1/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/cd-navy.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/1/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-damask.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/1/colors/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-03.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/2/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/db-rose.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/2/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/db-terra.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/2/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-fabric-roll.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/2/colors/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-floral.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/3/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/al-navy.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/3/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-fabric-geometric.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/3/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/fabric-geometric.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/3/colors/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-hotel.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/4/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-curtain-room.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/4/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-linen-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/4/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-sheer.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/5/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-velvet.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/5/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-velvet-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/5/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/lamp-1.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/6/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-decor-set.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/6/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/cushion-0.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/6/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/decor-vase.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/7/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/decor-rug.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/7/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/rug-1.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/7/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/rug-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/8/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/le-lapis.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/8/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/colorways/le-gold.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/8/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/collections/s04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/8/colors/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/9/colors/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/new/new-lamp-decor.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/9/colors/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/lamp-1.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/products/9/colors/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/lamp-2.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/portfolios/0/story/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-penthouse.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/portfolios/0/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-penthouse.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/portfolios/1/story/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-hotel.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/portfolios/1/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-hotel.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/portfolios/2/story/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-bedroom.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/portfolios/2/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-bedroom.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/portfolios/3/story/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-cafe.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/portfolios/3/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-cafe.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/portfolios/4/story/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-kids.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/portfolios/4/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-kids.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/portfolios/5/story/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-office.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/portfolios/5/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-office.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/portfolios/6/story/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/razieh-textile-process.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/portfolios/6/story/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/razieh-textile-atelier.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/portfolios/6/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/razieh-textile-atelier.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/portfolioCategories/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/razieh-textile-atelier.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/education/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/education/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/education/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e03.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/education/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/education/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/education/5/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e03.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/stories/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-niloufar.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/stories/1/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-hossein.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/stories/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/artists/cover-sara.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/collections/0/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/curtain-linen.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/collections/1/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-botanical.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/collections/2/cover",
+      "field": "cover",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/products/wallpaper-damask.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/banners/0/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/hero-02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/banners/2/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/banners/3/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/hero-01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/banners/4/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-bedroom.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/hero/image",
+      "field": "image",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-bg-01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/pages/portfolio/hero/slides/0/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/hero-01.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/pages/portfolio/hero/slides/1/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/pf-bedroom.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/pages/portfolio/hero/slides/2/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/hero-02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/pages/portfolio/hero/slides/3/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/hero-03.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/pages/academy/hero/slides/0/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e04.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/pages/academy/hero/slides/1/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/portfolios/razieh-textile-process.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/pages/academy/hero/slides/2/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/education/e02.jpg",
+      "resolution": "resolved-in-public"
+    },
+    {
+      "source": "tracked-deploy-content",
+      "jsonPointer": "/pages/academy/hero/slides/3/src",
+      "field": "src",
+      "kind": "local_or_relative_media_path",
+      "reference": "/images/hero/hero-preview-02.jpg",
+      "resolution": "resolved-in-public"
+    }
+  ],
+  "countsByKind": {
+    "local_or_relative_media_path": 626
+  },
+  "countsByResolution": {
+    "resolved-in-public": 626
+  },
+  "workspaceRuntimeDirectories": [
+    {
+      "path": "uploads",
+      "present": false
+    },
+    {
+      "path": "public/uploads",
+      "present": false
+    },
+    {
+      "path": "data/uploads",
+      "present": false
+    },
+    {
+      "path": "var/uploads",
+      "present": false
+    },
+    {
+      "path": "tmp/uploads",
+      "present": false
+    },
+    {
+      "path": "storage",
+      "present": false
+    }
+  ],
+  "remoteProductionStorageInspected": false,
+  "notes": [
+    "External URLs are recorded as origin plus pathname; query strings and fragments are removed.",
+    "Private storage keys and inline media payloads are redacted rather than copied into the inventory.",
+    "A missing local public path is a review item; it may be a runtime API URL, remote upload, or stale reference and must not be auto-deleted."
+  ]
+}

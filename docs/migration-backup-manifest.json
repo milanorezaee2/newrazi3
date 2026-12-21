@@ -1,0 +1,90 @@
+{
+  "scope": "pre-migration local backup audit; no source files are modified",
+  "contentSources": [
+    {
+      "source": "data/content.json",
+      "backup": "data/content.pre-vite-supabase.json",
+      "bytes": 119960,
+      "sha256": "b5986ae021a8a20ecfa49a473fdf585ab61c8394a798e09b4b1c9503f4a712f0",
+      "etag": "694372f7dcbc8571",
+      "etagValid": true,
+      "collectionCounts": {
+        "productFamilies": 8,
+        "categories": 10,
+        "spaces": 6,
+        "artists": 5,
+        "patterns": 8,
+        "products": 10,
+        "portfolios": 7,
+        "portfolioCategories": 1,
+        "education": 6,
+        "stories": 3,
+        "collections": 3,
+        "homeSections": 16,
+        "banners": 6,
+        "seo": 5,
+        "announcementBars": 4,
+        "siteMigrations": 1,
+        "testimonials": 0
+      }
+    },
+    {
+      "source": "deploy/content.json",
+      "backup": "data/deploy-content.pre-vite-supabase.json",
+      "bytes": 102497,
+      "sha256": "8a787081652cbe89cb8619f8930225e36b63fe99dc11f80313fd23d01f11a808",
+      "etag": "5bdaafba6e406400",
+      "etagValid": true,
+      "collectionCounts": {
+        "productFamilies": 8,
+        "categories": 10,
+        "spaces": 6,
+        "artists": 5,
+        "patterns": 8,
+        "products": 10,
+        "portfolios": 7,
+        "portfolioCategories": 1,
+        "education": 6,
+        "stories": 3,
+        "collections": 3,
+        "homeSections": 16,
+        "banners": 5,
+        "seo": 5,
+        "announcementBars": 4,
+        "siteMigrations": 1,
+        "testimonials": 0
+      }
+    }
+  ],
+  "publicAssets": {
+    "count": 153,
+    "manifest": "docs/media-contract.json",
+    "manifestSha256": "33053b7e8bdb735f6df39836bf453dbb9d9610399cd62a8a33a21ab00d7f31dd"
+  },
+  "localUploadDirectories": [
+    {
+      "path": "data/objects",
+      "exists": false,
+      "files": 0
+    },
+    {
+      "path": "data/private",
+      "exists": false,
+      "files": 0
+    },
+    {
+      "path": "data/uploads",
+      "exists": false,
+      "files": 0
+    },
+    {
+      "path": "public/images/uploads",
+      "exists": false,
+      "files": 0
+    }
+  ],
+  "remoteStores": {
+    "upstashConfigured": false,
+    "marketplaceObjectStorageConfigured": false
+  }
+}

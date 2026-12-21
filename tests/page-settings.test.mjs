@@ -22,6 +22,11 @@ const {
 } = exports;
 
 const read = (file) => fs.readFileSync(file, "utf8");
+const academySource = () => [
+  "src/app/[locale]/academy/page.tsx",
+  "src/lib/academy/page-model.ts",
+  "src/components/pages/AcademyPageView.tsx",
+].map(read).join("\n");
 
 test("an empty document resolves to the shipped defaults", () => {
   const pages = resolvePages(undefined);
@@ -133,12 +138,12 @@ test("hero slides localize their captions", () => {
 });
 
 test("both public pages read the panel settings", () => {
-  const portfolio = read("src/app/[locale]/portfolio/page.tsx");
+  const portfolio = read("src/components/pages/PortfolioPageView.tsx");
   assert.match(portfolio, /resolvePages\(content\.pages\)/);
   assert.match(portfolio, /heroSlides\(pages, "portfolio", locale\)/);
   assert.match(portfolio, /isSectionVisible\(pages, "portfolio", "trust"\)/);
 
-  const academy = read("src/app/[locale]/academy/page.tsx");
+  const academy = academySource();
   assert.match(academy, /resolvePages\(site\.pages\)/);
   assert.match(academy, /heroSlides\(pages, "academy", locale\)/);
   assert.match(academy, /isSectionVisible\(pages, "academy", id\)/);
@@ -221,8 +226,8 @@ test("hero framing and safe minimum heights survive normalization and are bounde
 
 test("both hero renderers use the saved controls and zero disables automatic rotation", () => {
   const portfolio = read("src/components/portfolio/PortfolioHero.tsx");
-  const portfolioPage = read("src/app/[locale]/portfolio/page.tsx");
-  const academy = read("src/app/[locale]/academy/page.tsx");
+  const portfolioPage = read("src/components/pages/PortfolioPageView.tsx");
+  const academy = academySource();
   const backdrop = read("src/components/ui/CinematicBackdrop.tsx");
   const editor = read("src/components/admin/PageHeroManager.tsx");
   assert.match(portfolioPage, /heroControls=\{pages\.portfolio\.hero\}/);
@@ -286,12 +291,12 @@ test("unsafe or empty film sources are dropped instead of being rendered", () =>
 });
 
 test("both heroes resolve their film through the same chain and keep a built-in one", () => {
-  const academy = read("src/app/[locale]/academy/page.tsx");
+  const academy = academySource();
   assert.match(academy, /resolveHeroFilm\(pages, "academy"/);
   assert.match(academy, /featuredVideo\?\.url \?\? BUILT_IN_PREVIEW/, "the featured lesson is the academy floor");
   assert.match(academy, /const heroVideo = heroFilm\.src/);
 
-  const portfolio = read("src/app/[locale]/portfolio/page.tsx");
+  const portfolio = read("src/components/pages/PortfolioPageView.tsx");
   assert.match(portfolio, /resolveHeroFilm\(pages, "portfolio"/);
   assert.match(portfolio, /"\/videos\/academy\/preview\.mp4"/, "the built-in studio film stays the floor");
   assert.match(portfolio, /src: heroFilm\.src/, "the hero frame plays the resolved film");
@@ -352,7 +357,7 @@ test("section copy and rows fall back to the shipped defaults and survive a roun
 });
 
 test("the public pages read section copy and rows from the panel settings", () => {
-  const academy = read("src/app/[locale]/academy/page.tsx");
+  const academy = academySource();
   assert.match(academy, /sectionCopy\(pages, "academy", id\)/);
   /* The shipped rows are passed as the fallback, so an empty saved list stays empty. */
   for (const id of ["learn", "process", "trust"]) {
@@ -370,7 +375,7 @@ test("the public pages read section copy and rows from the panel settings", () =
   assert.match(academy, /\{processRows\.map/);
   assert.match(academy, /\{trustRows\.map/);
 
-  const portfolio = read("src/app/[locale]/portfolio/page.tsx");
+  const portfolio = read("src/components/pages/PortfolioPageView.tsx");
   assert.match(portfolio, /sectionCopy\(pages, "portfolio", id\)/);
   assert.match(portfolio, /localizedCopy\(copy\("works"\)/);
   assert.match(portfolio, /copy=\{copy\("intro"\)\}/);
@@ -421,7 +426,7 @@ test("the pages editor exposes every section with its visibility, order and cont
   assert.match(editor, /copy: undefined, items: undefined/);
   assert.doesNotMatch(editor, /حذف سکشن|افزودن دوبارهٔ سکشن حذف‌شده/);
 
-  const portfolioPage = read("src/app/[locale]/portfolio/page.tsx");
+  const portfolioPage = read("src/components/pages/PortfolioPageView.tsx");
   assert.match(portfolioPage, /!section\.deleted/);
   assert.doesNotMatch(portfolioPage, /customSection/);
 
@@ -504,7 +509,7 @@ test("misleading controls are gone: one text editor, honest fields, guarded togg
   /* The curriculum section only owns its eyebrow; the course keeps its name. */
   const curriculum = content.slice(content.indexOf('id: "curriculum"'), content.indexOf('id: "videos"'));
   assert.match(curriculum, /fields: \["eyebrow"\]/);
-  const academy = read("src/app/[locale]/academy/page.tsx");
+  const academy = academySource();
   assert.match(academy, /titleFa: t\(featured\.title, "fa"\)/);
   assert.match(academy, /titleEn: t\(featured\.title, "en"\)/);
   assert.doesNotMatch(academy, /localizedCopy\(copy\("curriculum"\), "title"/);

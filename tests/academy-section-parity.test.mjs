@@ -5,7 +5,7 @@ import fs from "node:fs";
 const read = (path) => fs.readFileSync(path, "utf8");
 
 test("academy section mastheads share the portfolio's ruled bilingual editorial treatment", () => {
-  const page = read("src/app/[locale]/academy/page.tsx");
+  const page = read("src/components/pages/AcademyPageView.tsx");
   const masthead = read("src/components/ui/EditorialSectionHeading.tsx");
   const testimonials = read("src/components/academy/Testimonials.tsx");
 
@@ -20,7 +20,7 @@ test("academy section mastheads share the portfolio's ruled bilingual editorial 
 });
 
 test("academy-only course, lesson, video, portfolio and registration content remains live", () => {
-  const page = read("src/app/[locale]/academy/page.tsx");
+  const page = read("src/components/pages/AcademyPageView.tsx");
   const client = read("src/app/[locale]/academy/AcademyClient.tsx");
   assert.match(page, /<AcademyClient/);
   assert.match(page, /featuredLessons\.map/);
