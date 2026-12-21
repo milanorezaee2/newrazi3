@@ -20,19 +20,43 @@ test("an empty Supabase content store fails closed and never imports legacy data
   assert.match(source, /const previousEtag = raw \? storedEtag\(raw\) : null/);
 });
 
+test("Supabase user and reservation reads never import legacy files or Redis", () => {
+  const users = read("src/lib/data/users.ts");
+  const reservations = read("src/lib/data/reservations.ts");
+  const userRead = users.slice(users.indexOf("export async function getAllUsers"), users.indexOf("export async function saveAllUsers"));
+  const reservationRead = reservations.slice(reservations.indexOf("async function read()"), reservations.indexOf("async function mutateSupabaseReservations"));
+  const userSupabaseRead = userRead.slice(userRead.indexOf("if (supabaseStateEnabled())"), userRead.indexOf("if (redisEnabled())"));
+  const reservationSupabaseRead = reservationRead.slice(reservationRead.indexOf("if (supabaseStateEnabled())"), reservationRead.indexOf("else if (redisEnabled())"));
+
+  assert.match(userSupabaseRead, /const raw = await supabaseState\.read\("users"\);[\s\S]*if \(raw === null\) return \[\]/);
+  assert.doesNotMatch(userSupabaseRead, /redisCmd\(|fs\.readFile\(|compareAndSet/);
+  assert.match(reservationSupabaseRead, /raw = await supabaseState\.read\("reservations"\);[\s\S]*if \(raw === null\) return \[\]/);
+  assert.doesNotMatch(reservationSupabaseRead, /redisCmd\(|fs\.readFile\(|compareAndSet/);
+});
+
+test("empty Supabase user and reservation stores initialize only inside explicit mutations", () => {
+  const users = read("src/lib/data/users.ts");
+  const reservations = read("src/lib/data/reservations.ts");
+  for (const [source, key] of [[users, "users"], [reservations, "reservations"]]) {
+    assert.match(source, new RegExp(`compareAndSet\\("${key}", null, JSON\\.stringify\\(empty\\)`));
+  }
+  assert.match(users, /explicit account mutation/);
+  assert.match(reservations, /explicit[\s\S]*reservation mutation/);
+});
+
 test("Supabase mutations re-apply changes against the latest row after CAS conflicts", () => {
   const users = read("src/lib/data/users.ts");
   const reservations = read("src/lib/data/reservations.ts");
   const adapter = read("src/lib/data/supabase-state.ts");
 
   assert.match(users, /for \(let attempt = 0; attempt < 12; attempt \+= 1\)/);
-  assert.match(users, /const versioned = await supabaseState\.readVersioned\("users"\)/);
+  assert.match(users, /let versioned = await supabaseState\.readVersioned\("users"\)/);
   assert.match(users, /const outcome = mutate\(current\)/);
   assert.match(users, /versioned\.etag,[\s\S]*JSON\.stringify\(outcome\.next\)/);
   assert.match(users, /await mutateAllUsers\(\(current\) =>/);
 
   assert.match(reservations, /for \(let attempt = 0; attempt < 12; attempt \+= 1\)/);
-  assert.match(reservations, /const versioned = await supabaseState\.readVersioned\("reservations"\)/);
+  assert.match(reservations, /let versioned = await supabaseState\.readVersioned\("reservations"\)/);
   assert.match(reservations, /const outcome = mutate\(current\)/);
   assert.match(reservations, /versioned\.etag,[\s\S]*JSON\.stringify\(outcome\.next\)/);
   assert.match(reservations, /if \(supabaseStateEnabled\(\)\) \{[\s\S]*?return mutateSupabaseReservations/);

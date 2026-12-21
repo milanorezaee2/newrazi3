@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
-import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useParams, useSearchParams } from "react-router-dom";
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { EnrollProvider } from "@/components/academy/EnrollProvider";
 import { Header } from "@/components/layout/Header";
@@ -135,7 +135,24 @@ function AcademyLivePreview() {
   );
 }
 
-function PreviewShell() {
+function RootPreview() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  useEffect(() => {
+    navigate(`/portfolio${location.search}${location.hash}`, { replace: true });
+  }, [location.hash, location.search, navigate]);
+  return <PortfolioPreview locale="fa" />;
+}
+
+function AdminRootPreview() {
+  const navigate = useNavigate();
+  useEffect(() => {
+    navigate("/admin/fa", { replace: true });
+  }, [navigate]);
+  return <AdminPreviewNotice />;
+}
+
+export function PreviewShell() {
   const location = useLocation();
   const metadata = resolvePreviewMetadata(location.pathname, PREVIEW_CONTENT);
   const footerCategories = previewFooterCategories("fa");
@@ -170,8 +187,8 @@ function PreviewShell() {
         )}
       >
         <Routes>
-          <Route path="/" element={<Navigate to="/portfolio" replace />} />
-          <Route path="/admin" element={<Navigate to="/admin/fa" replace />} />
+          <Route path="/" element={<RootPreview />} />
+          <Route path="/admin" element={<AdminRootPreview />} />
           <Route path="/admin/*" element={<AdminPreviewNotice />} />
           <Route path="/fa" element={<LegacyLocaleRedirect />} />
           <Route path="/en" element={<LegacyLocaleRedirect />} />

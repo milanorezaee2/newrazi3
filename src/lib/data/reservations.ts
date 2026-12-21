@@ -38,18 +38,9 @@ async function read(): Promise<AcademyReservation[]> {
   let raw: unknown;
   if (supabaseStateEnabled()) {
     raw = await supabaseState.read("reservations");
-    if (raw === null) {
-      const legacy = redisEnabled()
-        ? ((await redisCmd(["GET", KEY])).result as string | null)
-        : await fs.readFile(FILE, "utf8").catch(() => null);
-      const reservations = JSON.parse(legacy || "[]") as AcademyReservation[];
-      if (!Array.isArray(reservations)) throw new Error("invalid_reservations_store");
-      if (!(await supabaseState.compareAndSet("reservations", null, JSON.stringify(reservations), stateEtag(reservations)))) {
-        raw = await supabaseState.read("reservations");
-      } else {
-        return reservations;
-      }
-    }
+    // An absent state key means there are no reservations in this environment.
+    // Reads never import legacy local-file or Redis data into Supabase.
+    if (raw === null) return [];
   } else if (redisEnabled()) {
     raw = (await redisCmd(["GET", KEY])).result;
     if (raw === null || raw === undefined) return [];
@@ -71,13 +62,18 @@ async function read(): Promise<AcademyReservation[]> {
 async function mutateSupabaseReservations<T>(
   mutate: (current: AcademyReservation[]) => { next: AcademyReservation[]; result: T; changed: boolean },
 ): Promise<T> {
-  // Ensure legacy state is imported before the versioned CAS loop begins.
-  await read();
   for (let attempt = 0; attempt < 12; attempt += 1) {
     // Re-read and re-apply the operation after a conflict. Retrying the same
     // precomputed array would silently overwrite another instance's update.
-    const versioned = await supabaseState.readVersioned("reservations");
-    if (!versioned) continue;
+    let versioned = await supabaseState.readVersioned("reservations");
+    if (!versioned) {
+      // Start a new environment with an empty collection only during an explicit
+      // reservation mutation; a plain read never seeds or imports state.
+      const empty: AcademyReservation[] = [];
+      if (!(await supabaseState.compareAndSet("reservations", null, JSON.stringify(empty), stateEtag(empty)))) continue;
+      versioned = await supabaseState.readVersioned("reservations");
+      if (!versioned) continue;
+    }
     const current = JSON.parse(versioned.json) as AcademyReservation[];
     if (!Array.isArray(current)) throw new Error("invalid_reservations_store");
     const outcome = mutate(current);

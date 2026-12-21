@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 const app = readFileSync("migration/App.tsx", "utf8");
 const routeContract = JSON.parse(readFileSync("docs/route-contract.json", "utf8"));
 const routePatterns = [
-  ["/", /<Route path="\/" element=\{<Navigate to="\/portfolio" replace \/>} \/>/],
+  ["/", /<Route path="\/" element=\{<RootPreview \/>} \/>/],
   ["/academy", /<Route path="\/academy" element=\{<AcademyPreview \/>} \/>/],
   ["/academy/:slug", /<Route path="\/academy\/:slug" element=\{<AcademyDetailPreview \/>} \/>/],
   ["/academy/:slug/live", /<Route path="\/academy\/:slug\/live" element=\{<AcademyLivePreview \/>} \/>/],

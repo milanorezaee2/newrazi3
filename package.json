@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "node scripts/stackblitz/dev.mjs",
     "dev:vite": "vite --config vite.config.mts --host 0.0.0.0",
-    "build:vite": "vite --config vite.config.mts build",
+    "build:vite": "vite --config vite.config.mts build && node scripts/migration/prerender-vite.mjs",
     "preview:vite": "vite --config vite.config.mts preview --host 0.0.0.0",
     "migration:contracts": "node scripts/migration/update-phase0-contracts.mjs",
     "migration:import:staging": "node scripts/migration/import-content-to-supabase.mjs",

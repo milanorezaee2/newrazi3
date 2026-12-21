@@ -122,18 +122,12 @@ export async function getAllUsers(options: { strict?: boolean } = {}): Promise<S
   try {
     if (supabaseStateEnabled()) {
       const raw = await supabaseState.read("users");
-      const legacy = raw ?? (redisEnabled()
-        ? ((await redisCmd(["GET", USER_KEY])).result as string | null)
-        : await fs.readFile(FILE_PATH, "utf8").catch(() => null));
-      const parsed = JSON.parse(legacy || "[]") as unknown;
-      if (!raw) {
-        const users = Array.isArray(parsed) ? parsed as StoredUser[] : [];
-        if (!(await supabaseState.compareAndSet("users", null, JSON.stringify(users), stateEtag(users)))) {
-          const current = await supabaseState.read("users");
-          return current ? JSON.parse(current) as StoredUser[] : users;
-        }
-      }
-      return Array.isArray(parsed) ? parsed as StoredUser[] : [];
+      // Absence means "no accounts have been created in this environment yet".
+      // Reads never copy user records from a legacy file or Redis into Supabase.
+      if (raw === null) return [];
+      const parsed: unknown = JSON.parse(raw);
+      if (!Array.isArray(parsed)) throw new Error("invalid_users_store");
+      return parsed as StoredUser[];
     }
     if (redisEnabled()) {
       const { result } = await redisCmd(["GET", USER_KEY]);
@@ -149,9 +143,9 @@ export async function getAllUsers(options: { strict?: boolean } = {}): Promise<S
 
 export async function saveAllUsers(users: StoredUser[]): Promise<void> {
   if (supabaseStateEnabled()) {
-    await getAllUsers({ strict: true }); // ensure legacy state has been imported
     const current = await supabaseState.readVersioned("users");
-    if (!current || !(await supabaseState.compareAndSet("users", current.etag, JSON.stringify(users), stateEtag(users)))) {
+    const previousEtag = current?.etag ?? null;
+    if (!(await supabaseState.compareAndSet("users", previousEtag, JSON.stringify(users), stateEtag(users)))) {
       // A caller with a precomputed list must reload and re-apply its change;
       // retrying this same list could erase a concurrent account update.
       throw new Error("users_store_conflict");
@@ -169,10 +163,16 @@ async function mutateAllUsers<T>(
   mutate: (current: StoredUser[]) => { next: StoredUser[]; result: T; changed: boolean },
 ): Promise<T> {
   if (supabaseStateEnabled()) {
-    await getAllUsers({ strict: true }); // ensure legacy state has been imported
     for (let attempt = 0; attempt < 12; attempt += 1) {
-      const versioned = await supabaseState.readVersioned("users");
-      if (!versioned) continue;
+      let versioned = await supabaseState.readVersioned("users");
+      if (!versioned) {
+        // Initialize an empty staging/live environment only as part of an
+        // explicit account mutation, never as a side effect of a read.
+        const empty: StoredUser[] = [];
+        if (!(await supabaseState.compareAndSet("users", null, JSON.stringify(empty), stateEtag(empty)))) continue;
+        versioned = await supabaseState.readVersioned("users");
+        if (!versioned) continue;
+      }
       const current = JSON.parse(versioned.json) as StoredUser[];
       if (!Array.isArray(current)) throw new Error("invalid_users_store");
       const outcome = mutate(current);

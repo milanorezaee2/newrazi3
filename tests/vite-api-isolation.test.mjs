@@ -12,5 +12,5 @@ test("Vite dev and preview servers fail closed on API paths instead of serving t
     "only the API namespace is rejected, in both Vite server modes");
   assert.equal((config.match(/preview_api_disabled/g) ?? []).length, 2);
   assert.equal((config.match(/res\.statusCode = 404/g) ?? []).length, 4);
-  assert.match(config, /plugins: \[portfolioPreviewContent, previewApiBlocker, react\(\), tailwindcss\(\)\]/);
+  assert.match(config, /plugins: \[createPreviewContentPlugin\(previewSnapshot\), createPreviewApiBlocker\(previewSnapshot\), react\(\), tailwindcss\(\)\]/);
 });

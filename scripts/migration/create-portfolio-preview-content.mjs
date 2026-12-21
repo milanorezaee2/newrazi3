@@ -11,21 +11,16 @@ const scrub = (value) => {
   return Object.fromEntries(Object.entries(value).filter(([key]) => !PRIVATE_KEYS.test(key)).map(([key, item]) => [key, scrub(item)]));
 };
 
-/** Produce only the public fields the portfolio route needs; never ship the full local CMS document. */
-export function createPortfolioPreviewContent(sourcePath) {
-  const candidates = sourcePath ? [sourcePath] : [
-    path.join(root, "data/content.pre-vite-supabase.json"),
-    path.join(root, "data/content.json"),
-    path.join(root, "data/deploy-content.pre-vite-supabase.json"),
-    path.join(root, "deploy/content.json"),
-  ];
-  const file = candidates.find((candidate) => fs.existsSync(candidate));
-  if (!file) {
-    return { artists: [], categories: [], portfolioCategories: [], portfolios: [], patterns: [], products: [], education: [], banners: [], pages: null, portfolioHero: null, portfolioProfile: null, headerContent: null, footerContent: null, contact: null };
-  }
+const emptyPreviewContent = () => ({
+  artists: [], categories: [], portfolioCategories: [], portfolios: [], patterns: [], products: [],
+  education: [], banners: [], pages: null, portfolioHero: null, portfolioProfile: null,
+  headerContent: null, footerContent: null, contact: null,
+});
 
-  const document = JSON.parse(fs.readFileSync(file, "utf8"));
-  const source = document.data && typeof document.data === "object" ? document.data : document;
+/** Produce only public page fields; never place the full CMS document in browser code. */
+export function createPortfolioPreviewContentFromDocument(document) {
+  const source = document?.data && typeof document.data === "object" ? document.data : document;
+  if (!source || typeof source !== "object") throw new Error("invalid_preview_content_source");
   const artists = (source.artists ?? []).filter((artist) => artist.status ? artist.status === "approved" : !artist.userId);
   const artistIds = new Set(artists.map((artist) => artist.id));
   const safeArtists = artists.map((artist) => scrub({
@@ -43,7 +38,7 @@ export function createPortfolioPreviewContent(sourcePath) {
     isPublished(item) && availableArtist(item.authorId),
   ).map(scrub);
 
-  return scrub({
+  const preview = scrub({
     artists: safeArtists,
     categories: source.categories ?? [],
     portfolioCategories: source.portfolioCategories ?? [],
@@ -69,4 +64,23 @@ export function createPortfolioPreviewContent(sourcePath) {
     // Public route metadata is safe to ship; Vite remains noindex and read-only.
     seo: (source.seo ?? []).filter((entry) => ["/portfolio", "/academy", "/start"].includes(entry.path)).map(({ path, title, description }) => ({ path, title, description })),
   });
+  // The marker indicates availability to the preview model without exposing the
+  // underlying object-store key. Set it after the general private-key scrub.
+  preview.library = (source.library ?? [])
+    .filter((book) => book.published !== false && book.storageKey)
+    .map((book) => ({ ...scrub(book), storageKey: "preview-file-available" }));
+  return preview;
+}
+
+/** Read a local snapshot for ordinary preview builds; absent files fail closed to empty content. */
+export function createPortfolioPreviewContent(sourcePath) {
+  const candidates = sourcePath ? [sourcePath] : [
+    path.join(root, "data/content.pre-vite-supabase.json"),
+    path.join(root, "data/content.json"),
+    path.join(root, "data/deploy-content.pre-vite-supabase.json"),
+    path.join(root, "deploy/content.json"),
+  ];
+  const file = candidates.find((candidate) => fs.existsSync(candidate));
+  if (!file) return emptyPreviewContent();
+  return createPortfolioPreviewContentFromDocument(JSON.parse(fs.readFileSync(file, "utf8")));
 }

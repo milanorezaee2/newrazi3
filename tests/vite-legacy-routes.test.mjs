@@ -14,7 +14,8 @@ test("clean public entry and legacy locale URLs land on the same Vite routes", (
   assert.equal(legacyLocaleTarget("/fa/admin"), "/admin/fa");
   assert.equal(legacyLocaleTarget("/portfolio"), null);
 
-  assert.match(app, /<Route path="\/" element=\{<Navigate to="\/portfolio" replace \/>} \/>/);
+  assert.match(app, /<Route path="\/" element=\{<RootPreview \/>} \/>/);
+  assert.match(app, /function RootPreview\(\)[\s\S]*navigate\(`\/portfolio\$\{location\.search\}\$\{location\.hash\}`/);
   assert.match(app, /<Route path="\/academy\/category\/:category" element=\{<AcademyPreview \/>} \/>/);
   assert.match(app, /<Route path="\/portfolio\/category\/:category"/);
   assert.match(app, /<Route path="\/fa\/\*" element=\{<LegacyLocaleRedirect \/>} \/>/);

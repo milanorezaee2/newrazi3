@@ -34,10 +34,12 @@ test("route status returns not-found for unknown items and invalid category/broa
   ]) assert.equal(isKnownPreviewRoute(path, content), false, `${path} must be a 404`);
 });
 
-test("both Vite servers preserve the SPA shell while marking unknown pages as 404", () => {
+test("both Vite servers prerender known preview routes and mark unknown/API paths as 404", () => {
   const config = readFileSync("vite.config.mts", "utf8");
-  assert.equal((config.match(/isKnownPreviewRoute\(pathname, previewSnapshot\)/g) ?? []).length, 2);
+  assert.equal((config.match(/isKnownPreviewRoute\(pathname, previewSnapshot\)/g) ?? []).length, 3);
   assert.equal((config.match(/if \(isContentPagePath\(pathname\) && !isKnownPreviewRoute/g) ?? []).length, 2);
+  assert.match(config, /const output = path\.join\(projectRoot, "dist\/migration", \.\.\.segments, "index\.html"\)/);
+  assert.match(config, /res\.end\(readFileSync\(output, "utf8"\)\)/);
   assert.equal((config.match(/res\.statusCode = 404/g) ?? []).length, 4,
     "each server mode returns API JSON 404 and marks unknown page paths 404");
 });

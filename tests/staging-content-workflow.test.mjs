@@ -6,6 +6,7 @@ const workflow = readFileSync(".github/workflows/staging-content-migration.yml",
 const importer = readFileSync("scripts/migration/import-content-to-supabase.mjs", "utf8");
 const nextSmoke = readFileSync("scripts/migration/smoke-next-staging.mjs", "utf8");
 const casSmoke = readFileSync("scripts/migration/smoke-supabase-cas.mjs", "utf8");
+const viteStagingReader = readFileSync("scripts/migration/read-staging-preview-content.mjs", "utf8");
 
 test("staging content migration runs only by dispatch and defaults to a read-only dry run", () => {
   assert.match(workflow, /workflow_dispatch:/);
@@ -33,6 +34,15 @@ test("Next.js staging smoke test is read-only and checks the active Supabase bac
   assert.match(nextSmoke, /storage\?\.persistent !== true/);
   assert.match(nextSmoke, /GET-only/);
   assert.doesNotMatch(nextSmoke, /method:\s*["'](?:POST|PUT|PATCH|DELETE)["']/);
+});
+
+test("Vite staging smoke builds from the guarded read-only staging content row", () => {
+  assert.match(workflow, /- vite-smoke/);
+  assert.match(workflow, /inputs\.operation == 'vite-smoke'[\s\S]*?VITE_PREVIEW_CONTENT_SOURCE: staging[\s\S]*?npm run build:vite/);
+  assert.match(workflow, /inputs\.operation == 'vite-smoke'[\s\S]*?smoke-vite-preview\.mjs/);
+  assert.match(viteStagingReader, /target !== "staging"/);
+  assert.match(viteStagingReader, /method: "GET"/);
+  assert.doesNotMatch(viteStagingReader, /method: "(?:POST|PUT|PATCH|DELETE)"/);
 });
 
 test("CAS concurrency smoke uses a unique staging-only probe and always cleans it up", () => {

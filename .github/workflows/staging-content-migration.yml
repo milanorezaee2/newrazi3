@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: "dry-run does not write; import inserts once then verifies; verify only checks existing staging data"
+        description: "dry-run does not write; import inserts once then verifies; verify and smoke operations are read-only"
         required: true
         type: choice
         options:
@@ -12,6 +12,7 @@ on:
           - import
           - verify
           - next-smoke
+          - vite-smoke
           - cas-smoke
         default: dry-run
 
@@ -76,6 +77,16 @@ jobs:
       - name: Check Next.js server reads staging content
         if: inputs.operation == 'next-smoke'
         run: node scripts/migration/smoke-next-staging.mjs
+
+      - name: Build and prerender Vite from staging content
+        if: inputs.operation == 'vite-smoke'
+        env:
+          VITE_PREVIEW_CONTENT_SOURCE: staging
+        run: npm run build:vite
+
+      - name: Smoke test the read-only Vite staging build
+        if: inputs.operation == 'vite-smoke'
+        run: node scripts/migration/smoke-vite-preview.mjs
 
       - name: Test staging ETag compare-and-set concurrency
         if: inputs.operation == 'cas-smoke'
