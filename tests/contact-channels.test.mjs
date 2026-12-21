@@ -115,6 +115,7 @@ test("self-hosted deployment builds use the standalone runtime and preserve cont
   assert.match(media, /throw new Error\("media_read_only"\)/);
 
   const health = read("src/app/api/health/route.ts");
+  assert.match(health, /const persistent = backend === "redis" \|\| backend === "supabase"/);
   assert.match(health, /writable: storeWritable\(\)/);
   assert.match(health, /connect_upstash_to_save_edits/);
 });

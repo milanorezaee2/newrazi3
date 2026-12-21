@@ -30,6 +30,7 @@ test("Next.js staging smoke test is read-only and checks the active Supabase bac
   assert.match(workflow, /inputs\.operation == 'next-smoke'[\s\S]*?smoke-next-staging\.mjs/);
   assert.match(nextSmoke, /SUPABASE_TARGET_ENV: "staging"/);
   assert.match(nextSmoke, /storage\?\.backend !== "supabase"/);
+  assert.match(nextSmoke, /storage\?\.persistent !== true/);
   assert.match(nextSmoke, /GET-only/);
   assert.doesNotMatch(nextSmoke, /method:\s*["'](?:POST|PUT|PATCH|DELETE)["']/);
 });
