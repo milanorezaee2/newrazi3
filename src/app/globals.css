@@ -3275,6 +3275,49 @@ html[lang="fa"] .pf-hero-title span {
   animation: auth-auto-fade-in 0.4s 0.1s var(--ease-out) both;
 }
 
+/* Portfolio hero layout is explicit CSS so the isolated Vite entry does not depend
+   on Tailwind discovering Next-shared arbitrary grid/width utilities. */
+.portfolio-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: 0.25rem;
+}
+@media (min-width: 768px) {
+  .portfolio-hero-grid { padding-block: 1.5rem; }
+}
+@media (min-width: 1024px) {
+  .portfolio-hero-grid {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    align-items: center;
+    gap: 3.5rem;
+    padding-block: 0.25rem;
+  }
+}
+
+.portfolio-hero-video-column {
+  width: calc(100% - min(96px, 16%));
+  min-width: 0;
+  margin-inline: auto;
+}
+@media (min-width: 1024px) {
+  .portfolio-hero-video-column { width: max(70%, calc(94% - 132px)); }
+}
+
+/* Portfolio editorial grids use explicit rules for reliable Vite/Next parity. */
+@media (min-width: 1024px) {
+  .portfolio-intro-spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 348px;
+    align-items: end;
+    gap: 3rem;
+  }
+  .portfolio-profile-reading-grid {
+    grid-template-columns: minmax(0, 640px) minmax(0, 1fr);
+    gap: 4rem;
+  }
+}
+
 /* Portfolio-only sizing: expand the preview toward the left on wide desktops.
    The instructor card and tablet/mobile layout remain at the original column width. */
 .portfolio-hero-video-frame {

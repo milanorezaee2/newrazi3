@@ -27,13 +27,14 @@ type Access = {
   signedIn: boolean;
 };
 
-export function LibrarySidebar({ books }: { books: PublicBook[] }) {
+export function LibrarySidebar({ books, previewOnly = false }: { books: PublicBook[]; previewOnly?: boolean }) {
   const { locale } = useLocale();
   const isFA = locale === "fa";
   const [access, setAccess] = useState<Record<string, Access>>({});
   const [openId, setOpenId] = useState<string | null>(null);
 
   useEffect(() => {
+    if (previewOnly) return;
     let active = true;
     const load = async () => {
       const priced = books.filter((book) => book.price && book.price.fa > 0);
@@ -60,7 +61,7 @@ export function LibrarySidebar({ books }: { books: PublicBook[] }) {
     return () => {
       active = false;
     };
-  }, [books]);
+  }, [books, previewOnly]);
 
   if (!books.length) return null;
 
@@ -131,7 +132,11 @@ export function LibrarySidebar({ books }: { books: PublicBook[] }) {
                   )}
                   {book.author && <p className="text-[10.5px] text-muted">{book.author}</p>}
 
-                  {mayOpen ? (
+                  {previewOnly ? (
+                    <p className="rounded-lg border border-dashed border-border px-3 py-2 text-center text-[11px] leading-5 text-foreground-secondary">
+                      {isFA ? "دسترسی و دریافت فایل در پیش‌نمایش فعال نیست." : "Book access and file delivery are disabled in this preview."}
+                    </p>
+                  ) : mayOpen ? (
                     <a
                       href={`/api/academy/library/${encodeURIComponent(book.slug)}/file`}
                       className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-accent px-3 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-accent-hover"

@@ -18,11 +18,14 @@ export function AcademyHeroPreview({
   poster,
   children,
   className,
+  previewOnly = false,
 }: {
   src: string;
   poster: string;
   children: ReactNode;
   className?: string;
+  /** Keep the Vite snapshot from requesting media APIs or external stream URLs. */
+  previewOnly?: boolean;
 }) {
   const { locale } = useLocale();
   const fa = locale === "fa";
@@ -73,7 +76,10 @@ export function AcademyHeroPreview({
 
   return (
     <div className={cn("group/preview relative flex min-h-[340px] flex-col overflow-hidden rounded-2xl border border-white/10 shadow-elevated sm:min-h-[420px]", className)}>
-      {failed && poster ? (
+      {previewOnly && poster ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover brightness-75" />
+      ) : failed && poster ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover brightness-75" />
       ) : src ? (
@@ -94,6 +100,7 @@ export function AcademyHeroPreview({
       ) : null}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c1018]/95 via-[#0c1018]/30 to-transparent" />
 
+      {!previewOnly && <>
       {/* Play / pause */}
       <button
         type="button"
@@ -122,6 +129,7 @@ export function AcademyHeroPreview({
           {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
         </button>
       )}
+      </>}
 
       <div className="relative z-20 mt-auto p-7">{children}</div>
     </div>

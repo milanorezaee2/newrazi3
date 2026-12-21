@@ -25,6 +25,11 @@ function load(path, externals = {}) {
 }
 
 const read = (path) => fs.readFileSync(path, "utf8");
+const academySource = () => [
+  "src/app/[locale]/academy/page.tsx",
+  "src/lib/academy/page-model.ts",
+  "src/components/pages/AcademyPageView.tsx",
+].map(read).join("\n");
 
 const pages = load("src/lib/page-settings.ts", { "@/lib/types": {}, react: {} });
 const banners = load("src/lib/banners.ts", { "./types": {}, "./i18n/types": {} });
@@ -68,7 +73,7 @@ test("hero copy, the halo switch and both buttons survive a round trip", () => {
 });
 
 test("the hero renders the panel's labels and honours the halo switch", () => {
-  const academy = read("src/app/[locale]/academy/page.tsx");
+  const academy = academySource();
   assert.match(academy, /heroGlow/);
   assert.match(academy, /primaryCta\.label/);
   assert.match(academy, /secondaryCta\.href/);
@@ -91,7 +96,7 @@ test("the hero headline has an entrance effect the panel can pick", () => {
   assert.equal(pages.resolvePages({ academy: { hero: { textEffect: "reveal" } } }).academy.hero.textEffect, "reveal");
   assert.equal(pages.resolvePages({ academy: { hero: { textEffect: "explode" } } }).academy.hero.textEffect, undefined);
   /* Both heroes render it through the one helper. */
-  assert.match(read("src/app/[locale]/academy/page.tsx"), /heroTextEffect\(pages\.academy\.hero\.textEffect\)/);
+  assert.match(academySource(), /heroTextEffect\(pages\.academy\.hero\.textEffect\)/);
   assert.match(read("src/components/portfolio/PortfolioHero.tsx"), /heroTextEffect\(copy\?\.effect\)/);
   assert.match(read("src/components/admin/PageHeroManager.tsx"), /HERO_TEXT_EFFECTS\.map/);
 });
@@ -148,7 +153,7 @@ test("the category is typed, not picked from a dropdown", () => {
   assert.match(enrich, /typedCategory\(e\) \?\? categoryOf/);
 
   /* …and the sidebar strip and the filter both know its key. */
-  assert.match(read("src/app/[locale]/academy/page.tsx"), /typedCategories/);
+  assert.match(academySource(), /typedCategories/);
   assert.match(read("src/app/[locale]/academy/AcademyClient.tsx"), /custom:\$\{item\.slug\}/);
 
   const types = read("src/lib/types.ts");
@@ -221,7 +226,7 @@ test("the library keeps a book's file behind one access check", () => {
   }
 
   /* The page ships the shelf without storage keys, and the panel owns it. */
-  assert.match(read("src/app/[locale]/academy/page.tsx"), /site\.library/);
+  assert.match(academySource(), /site\.library/);
   assert.match(read("src/components/academy/LibrarySidebar.tsx"), /api\/academy\/library/);
   const manager = read("src/components/admin/LibraryManager.tsx");
   assert.match(manager, /api\/admin\/library/);

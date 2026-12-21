@@ -13,6 +13,7 @@ import type { LiveEventStatus } from "@/lib/types";
 interface Props {
   event: EnrichedEducation;
   registeredCount?: number;
+  previewOnly?: boolean;
 }
 
 function msUntil(iso: string) {
@@ -43,7 +44,7 @@ function pad(n: number) {
   return String(n).padStart(2, "0");
 }
 
-export function LiveEventBanner({ event, registeredCount: actualRegisteredCount }: Props) {
+export function LiveEventBanner({ event, registeredCount: actualRegisteredCount, previewOnly = false }: Props) {
   const { locale, dict } = useLocale();
   const isFA = locale === "fa";
   const [now, setNow] = useState<number | null>(null);
@@ -57,7 +58,7 @@ export function LiveEventBanner({ event, registeredCount: actualRegisteredCount 
   }, [hasLiveEvent]);
   useEffect(() => {
     setRoomStatus(null);
-    if (!hasLiveEvent || (event.type !== "webinar" && event.type !== "workshop")) return;
+    if (previewOnly || !hasLiveEvent || (event.type !== "webinar" && event.type !== "workshop")) return;
     let active = true;
     const refreshStatus = async () => {
       try {
@@ -77,7 +78,7 @@ export function LiveEventBanner({ event, registeredCount: actualRegisteredCount 
       active = false;
       clearInterval(timer);
     };
-  }, [event.slug, event.type, hasLiveEvent]);
+  }, [event.slug, event.type, hasLiveEvent, previewOnly]);
   const eventStatus = roomStatus ?? (now === null
     ? event.liveEvent?.status
     : effectiveLiveStatus(event.liveEvent, now));

@@ -21,13 +21,22 @@ test("portfolio profile and shared footer are saved through page management", ()
 });
 
 test("portfolio consumes saved introduction and sticky CTA while retaining shipped fallback copy", () => {
-  const page = read("src/app/[locale]/portfolio/page.tsx");
+  const page = read("src/components/pages/PortfolioPageView.tsx");
   const intro = read("src/components/portfolio/PortfolioIntro.tsx");
   assert.match(page, /content\.portfolioProfile \?\? DEFAULT_PORTFOLIO_PROFILE/);
   assert.match(page, /profile=\{portfolioProfile\}/);
   assert.match(intro, /DEFAULT_PORTFOLIO_PROFILE/);
   assert.match(page, /portfolioProfile\.stickyCta\.primaryLabel\[locale\]/);
   assert.match(page, /portfolioContentHref\(locale, portfolioProfile\.stickyCta\.secondaryHref/);
+});
+
+test("portfolio editorial columns use explicit responsive CSS in the Vite build", () => {
+  const intro = read("src/components/portfolio/PortfolioIntro.tsx");
+  const css = read("src/app/globals.css");
+  assert.match(intro, /portfolio-intro-spread/);
+  assert.match(intro, /portfolio-profile-reading-grid/);
+  assert.match(css, /\.portfolio-intro-spread\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\) 348px/);
+  assert.match(css, /\.portfolio-profile-reading-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0, 640px\) minmax\(0, 1fr\)/);
 });
 
 test("footer settings are read by the global layout and dynamic manager data stays linked", () => {

@@ -77,7 +77,7 @@ export function useAuth() {
   return ctx;
 }
 
-export function AppProviders({ locale, children }: { locale: Locale; children: React.ReactNode }) {
+export function AppProviders({ locale, children, previewOnly = false }: { locale: Locale; children: React.ReactNode; previewOnly?: boolean }) {
   // Keep <html lang/dir> in sync with the active locale (the root layout
   // cannot see the [locale] param; middleware forwards it per request, and
   // this guards any statically prerendered shell).
@@ -114,6 +114,10 @@ export function AppProviders({ locale, children }: { locale: Locale; children: R
   }, []);
 
   useEffect(() => {
+    if (previewOnly) {
+      setServerUser(null);
+      return;
+    }
     const version = sessionVersionRef.current;
     let active = true;
     const isAdminArea = window.location.pathname === "/admin" || window.location.pathname.startsWith("/admin/");
@@ -129,7 +133,7 @@ export function AppProviders({ locale, children }: { locale: Locale; children: R
         setServerUser(null);
       });
     return () => { active = false; };
-  }, []);
+  }, [previewOnly]);
 
   const user = serverUser === undefined ? null : serverUser;
   const authValue = useMemo<AuthCtx>(
@@ -138,6 +142,7 @@ export function AppProviders({ locale, children }: { locale: Locale; children: R
       ready: serverUser !== undefined,
       login: async (email, password) => {
         if (!email.includes("@") || password.length < 4) return { ok: false, error: "invalid" };
+        if (previewOnly) return { ok: false, error: "preview_only" };
         try {
           const r = await fetch("/api/auth/login", withCsrf({
             ...SESSION_FETCH,
@@ -157,6 +162,7 @@ export function AppProviders({ locale, children }: { locale: Locale; children: R
       },
       signup: async (name, email, password, role = "user", extra) => {
         if (!name || !email.includes("@") || password.length < 6) return { ok: false, error: "invalid" };
+        if (previewOnly) return { ok: false, error: "preview_only" };
         try {
           const r = await fetch("/api/auth/signup", withCsrf({
             ...SESSION_FETCH,
@@ -176,10 +182,10 @@ export function AppProviders({ locale, children }: { locale: Locale; children: R
       },
       logout: () => {
         commitServerUser(null);
-        fetch("/api/auth/logout", withCsrf({ ...SESSION_FETCH, method: "POST" })).catch(() => undefined);
+        if (!previewOnly) fetch("/api/auth/logout", withCsrf({ ...SESSION_FETCH, method: "POST" })).catch(() => undefined);
       },
     }),
-    [user, serverUser, commitServerUser],
+    [user, serverUser, commitServerUser, previewOnly],
   );
 
   return (

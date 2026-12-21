@@ -33,7 +33,7 @@ test("draft, pending-review, and rejected academy records are excluded", () => {
 
 test("public academy surfaces consistently apply the publication filter", () => {
   const checks = [
-    ["src/app/[locale]/academy/page.tsx", /publicEducationItems\(site\.education\)/],
+    ["src/lib/academy/page-model.ts", /publicEducationItems\(site\.education\)/],
     ["src/app/[locale]/academy/[slug]/page.tsx", /isPublishedEducation/],
     ["src/app/[locale]/academy/[slug]/live/page.tsx", /isPublishedEducation/],
     ["src/app/sitemap.ts", /publicEducationItems\(content\.education\)/],
@@ -41,7 +41,7 @@ test("public academy surfaces consistently apply the publication filter", () => 
     ["src/app/api/academy/videos/[id]/route.ts", /isPublishedEducation/],
     ["src/app/api/webinar/[slug]/stream/route.ts", /isPublishedEducation/],
     ["src/app/api/webinar/[slug]/signal/route.ts", /isPublishedEducation/],
-    ["src/lib/data/academy.ts", /publicEducationItems\(site\.education\)/],
+    ["src/lib/academy/overview.ts", /publicEducationItems\(site\.education\)/],
     ["src/lib/data/enrich.ts", /publicEducationItems\(site\.education\)/],
   ];
   for (const [file, pattern] of checks) assert.match(fs.readFileSync(file, "utf8"), pattern, file);
@@ -64,7 +64,7 @@ test("the academy catalogue is a sidebar that indexes the content column", () =>
   assert.match(client, /<main className="min-w-0">/);
   assert.match(client, /aria-label=\{isFA \? "ترتیب"/);
   /* The categories row above the page is folded in: only one index exists. */
-  const page = fs.readFileSync("src/app/[locale]/academy/page.tsx", "utf8");
+  const page = fs.readFileSync("src/components/pages/AcademyPageView.tsx", "utf8");
   assert.doesNotMatch(page, /Categories strip/);
   assert.doesNotMatch(page, /no-scrollbar/);
   assert.match(page, /showCategories=\{show\("categories"\)\}/);

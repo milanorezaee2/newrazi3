@@ -40,6 +40,8 @@ interface Props {
   video: { src: string; poster: string };
   /** تنظیمات ظاهری از CMS — اگر ارسال نشود مقادیر پیش‌فرض استفاده می‌شود */
   settings?: PortfolioHeroSettings;
+  /** Extra flow clearance for the isolated migration preview only. */
+  previewOnly?: boolean;
 }
 
 /**
@@ -50,7 +52,7 @@ interface Props {
  * vertically inside a full-height section. The photograph stays a dimmed
  * backdrop so the typography — not the photo — carries the page.
  */
-export function PortfolioHero({ locale, background, slides, intervalMs, scrim, heroControls, copy, video, settings }: Props) {
+export function PortfolioHero({ locale, background, slides, intervalMs, scrim, heroControls, copy, video, settings, previewOnly = false }: Props) {
   const fa = locale === "fa";
   const cfg = { ...defaultSettings, ...settings };
 
@@ -75,7 +77,7 @@ export function PortfolioHero({ locale, background, slides, intervalMs, scrim, h
       data-portfolio-hero
       data-hero
       className="hero-managed-height relative isolate flex flex-col justify-center overflow-hidden bg-[#0d1512] text-white"
-      style={heightStyle}
+      style={{ ...heightStyle, ...(previewOnly ? { marginBlockEnd: "2rem" } : {}) }}
     >
       {/* ── Backdrop: a short sequence of related photographs ── */}
       <CinematicBackdrop
@@ -96,7 +98,7 @@ export function PortfolioHero({ locale, background, slides, intervalMs, scrim, h
       )}
 
       <div className="container-x relative pb-[14px] pt-[calc(var(--header-h-mobile)+1rem)] md:pb-[22px] md:pt-[calc(var(--header-h)+1.75rem)]">
-        <div className="grid gap-6 py-1 md:py-6 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:items-center lg:gap-14 lg:py-1">
+        <div className="portfolio-hero-grid">
           {/* ── Editorial column: one column of copy, start-aligned ── */}
           <div className={`min-w-0 ${effect.wrapper}`}>
             <div className="flex items-center gap-4">
@@ -130,7 +132,7 @@ export function PortfolioHero({ locale, background, slides, intervalMs, scrim, h
           </div>
 
           {/* ── The film: the opposite column, the left in Persian ── */}
-          <div className="mx-auto w-[calc(100%-min(96px,16%))] min-w-0 lg:w-[max(70%,calc(94%-132px))]">
+          <div className="portfolio-hero-video-column">
             <PortfolioHeroVideo
               src={video.src}
               poster={video.poster}

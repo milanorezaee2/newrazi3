@@ -1,0 +1,350 @@
+[
+  {
+    "kind": "page",
+    "path": "/",
+    "methods": [],
+    "source": "src/app/[locale]/page.tsx"
+  },
+  {
+    "kind": "page",
+    "path": "/",
+    "methods": [],
+    "source": "src/app/page.tsx"
+  },
+  {
+    "kind": "robots",
+    "path": "/",
+    "methods": [],
+    "source": "src/app/robots.ts"
+  },
+  {
+    "kind": "sitemap",
+    "path": "/",
+    "methods": [],
+    "source": "src/app/sitemap.ts"
+  },
+  {
+    "kind": "page",
+    "path": "/academy",
+    "methods": [],
+    "source": "src/app/[locale]/academy/page.tsx"
+  },
+  {
+    "kind": "page",
+    "path": "/academy/:slug",
+    "methods": [],
+    "source": "src/app/[locale]/academy/[slug]/page.tsx"
+  },
+  {
+    "kind": "page",
+    "path": "/academy/:slug/broadcast",
+    "methods": [],
+    "source": "src/app/[locale]/academy/[slug]/broadcast/page.tsx"
+  },
+  {
+    "kind": "page",
+    "path": "/academy/:slug/live",
+    "methods": [],
+    "source": "src/app/[locale]/academy/[slug]/live/page.tsx"
+  },
+  {
+    "kind": "page",
+    "path": "/academy/category/:category",
+    "methods": [],
+    "source": "src/app/[locale]/academy/category/[category]/page.tsx"
+  },
+  {
+    "kind": "page",
+    "path": "/admin/:locale",
+    "methods": [],
+    "source": "src/app/admin/[locale]/page.tsx"
+  },
+  {
+    "kind": "page",
+    "path": "/admin/:locale/login",
+    "methods": [],
+    "source": "src/app/admin/[locale]/login/page.tsx"
+  },
+  {
+    "kind": "api",
+    "path": "/api/academy/enroll",
+    "methods": [
+      "POST"
+    ],
+    "source": "src/app/api/academy/enroll/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/academy/library",
+    "methods": [
+      "GET"
+    ],
+    "source": "src/app/api/academy/library/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/academy/library/:slug/file",
+    "methods": [
+      "GET"
+    ],
+    "source": "src/app/api/academy/library/[slug]/file/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/academy/videos/:id",
+    "methods": [
+      "GET"
+    ],
+    "source": "src/app/api/academy/videos/[id]/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/admin/academy/upload-video",
+    "methods": [
+      "POST"
+    ],
+    "source": "src/app/api/admin/academy/upload-video/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/admin/academy/upload-video/complete",
+    "methods": [
+      "POST"
+    ],
+    "source": "src/app/api/admin/academy/upload-video/complete/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/admin/academy/upload-video/session",
+    "methods": [
+      "POST"
+    ],
+    "source": "src/app/api/admin/academy/upload-video/session/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/admin/content",
+    "methods": [
+      "DELETE",
+      "GET",
+      "PUT"
+    ],
+    "source": "src/app/api/admin/content/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/admin/intake",
+    "methods": [
+      "GET"
+    ],
+    "source": "src/app/api/admin/intake/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/admin/library",
+    "methods": [
+      "DELETE",
+      "POST"
+    ],
+    "source": "src/app/api/admin/library/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/admin/media-library",
+    "methods": [
+      "GET"
+    ],
+    "source": "src/app/api/admin/media-library/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/admin/reservations",
+    "methods": [
+      "GET",
+      "PATCH"
+    ],
+    "source": "src/app/api/admin/reservations/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/admin/session",
+    "methods": [
+      "GET"
+    ],
+    "source": "src/app/api/admin/session/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/admin/upload",
+    "methods": [
+      "POST"
+    ],
+    "source": "src/app/api/admin/upload/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/auth/email/request",
+    "methods": [
+      "POST"
+    ],
+    "source": "src/app/api/auth/email/request/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/auth/email/status",
+    "methods": [
+      "GET"
+    ],
+    "source": "src/app/api/auth/email/status/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/auth/email/verify",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "source": "src/app/api/auth/email/verify/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/auth/google/callback",
+    "methods": [
+      "GET"
+    ],
+    "source": "src/app/api/auth/google/callback/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/auth/google/start",
+    "methods": [
+      "POST"
+    ],
+    "source": "src/app/api/auth/google/start/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/auth/google/status",
+    "methods": [
+      "GET"
+    ],
+    "source": "src/app/api/auth/google/status/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/auth/login",
+    "methods": [
+      "POST"
+    ],
+    "source": "src/app/api/auth/login/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/auth/logout",
+    "methods": [
+      "POST"
+    ],
+    "source": "src/app/api/auth/logout/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/auth/me",
+    "methods": [
+      "GET"
+    ],
+    "source": "src/app/api/auth/me/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/auth/signup",
+    "methods": [
+      "POST"
+    ],
+    "source": "src/app/api/auth/signup/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/health",
+    "methods": [
+      "GET"
+    ],
+    "source": "src/app/api/health/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/media/:id",
+    "methods": [
+      "GET"
+    ],
+    "source": "src/app/api/media/[id]/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/media/legacy",
+    "methods": [
+      "GET"
+    ],
+    "source": "src/app/api/media/legacy/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/webinar/:slug/signal",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "source": "src/app/api/webinar/[slug]/signal/route.ts"
+  },
+  {
+    "kind": "api",
+    "path": "/api/webinar/:slug/stream",
+    "methods": [
+      "GET"
+    ],
+    "source": "src/app/api/webinar/[slug]/stream/route.ts"
+  },
+  {
+    "kind": "page",
+    "path": "/login",
+    "methods": [],
+    "source": "src/app/[locale]/login/page.tsx"
+  },
+  {
+    "kind": "api",
+    "path": "/og",
+    "methods": [
+      "GET"
+    ],
+    "source": "src/app/og/route.ts"
+  },
+  {
+    "kind": "page",
+    "path": "/portfolio",
+    "methods": [],
+    "source": "src/app/[locale]/portfolio/page.tsx"
+  },
+  {
+    "kind": "page",
+    "path": "/portfolio/:slug",
+    "methods": [],
+    "source": "src/app/[locale]/portfolio/[slug]/page.tsx"
+  },
+  {
+    "kind": "page",
+    "path": "/portfolio/category/:category",
+    "methods": [],
+    "source": "src/app/[locale]/portfolio/category/[category]/page.tsx"
+  },
+  {
+    "kind": "page",
+    "path": "/signup",
+    "methods": [],
+    "source": "src/app/[locale]/signup/page.tsx"
+  },
+  {
+    "kind": "page",
+    "path": "/start",
+    "methods": [],
+    "source": "src/app/[locale]/start/page.tsx"
+  }
+]

@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 1,
+  "generatedFrom": [
+    "next.config.ts",
+    "src/middleware.ts",
+    "src/lib/seo/urls.ts"
+  ],
+  "nextRedirects": [
+    {
+      "from": "/admin",
+      "to": "/admin/fa",
+      "status": 307,
+      "temporary": true
+    },
+    {
+      "from": "/fa/admin",
+      "to": "/admin/fa",
+      "status": 307,
+      "temporary": true
+    },
+    {
+      "from": "/en/admin",
+      "to": "/admin/en",
+      "status": 307,
+      "temporary": true
+    },
+    {
+      "from": "/:locale/patterns",
+      "to": "/:locale/academy",
+      "status": 301,
+      "group": "RETIRED_TO_ACADEMY"
+    },
+    {
+      "from": "/:locale/patterns/:path*",
+      "to": "/:locale/academy",
+      "status": 301,
+      "group": "RETIRED_TO_ACADEMY"
+    },
+    {
+      "from": "/:locale/styles",
+      "to": "/:locale/academy",
+      "status": 301,
+      "group": "RETIRED_TO_ACADEMY"
+    },
+    {
+      "from": "/:locale/styles/:path*",
+      "to": "/:locale/academy",
+      "status": 301,
+      "group": "RETIRED_TO_ACADEMY"
+    },
+    {
+      "from": "/:locale/spaces",
+      "to": "/:locale/academy",
+      "status": 301,
+      "group": "RETIRED_TO_ACADEMY"
+    },
+    {
+      "from": "/:locale/spaces/:path*",
+      "to": "/:locale/academy",
+      "status": 301,
+      "group": "RETIRED_TO_ACADEMY"
+    },
+    {
+      "from": "/:locale/collections",
+      "to": "/:locale/academy",
+      "status": 301,
+      "group": "RETIRED_TO_ACADEMY"
+    },
+    {
+      "from": "/:locale/collections/:path*",
+      "to": "/:locale/academy",
+      "status": 301,
+      "group": "RETIRED_TO_ACADEMY"
+    },
+    {
+      "from": "/:locale/contact",
+      "to": "/:locale/start",
+      "status": 301,
+      "group": "RETIRED_TO_START"
+    },
+    {
+      "from": "/:locale/contact/:path*",
+      "to": "/:locale/start",
+      "status": 301,
+      "group": "RETIRED_TO_START"
+    },
+    {
+      "from": "/:locale/custom-order",
+      "to": "/:locale/start",
+      "status": 301,
+      "group": "RETIRED_TO_START"
+    },
+    {
+      "from": "/:locale/custom-order/:path*",
+      "to": "/:locale/start",
+      "status": 301,
+      "group": "RETIRED_TO_START"
+    },
+    {
+      "from": "/:locale/collaborate",
+      "to": "/:locale/start",
+      "status": 301,
+      "group": "RETIRED_TO_START"
+    },
+    {
+      "from": "/:locale/collaborate/:path*",
+      "to": "/:locale/start",
+      "status": 301,
+      "group": "RETIRED_TO_START"
+    },
+    {
+      "from": "/:locale/hire",
+      "to": "/:locale/start",
+      "status": 301,
+      "group": "RETIRED_TO_START"
+    },
+    {
+      "from": "/:locale/hire/:path*",
+      "to": "/:locale/start",
+      "status": 301,
+      "group": "RETIRED_TO_START"
+    },
+    {
+      "from": "/:locale/about",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/about/:path*",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/razieh",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/razieh/:path*",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/artists",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/artists/:path*",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/artist",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/artist/:path*",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/projects",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/projects/:path*",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/custom",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/custom/:path*",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/stories",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/stories/:path*",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/shop",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/shop/:path*",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/marketplace",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/marketplace/:path*",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/checkout",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/checkout/:path*",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/account",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/account/:path*",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/favorites",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/favorites/:path*",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/delivery",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/delivery/:path*",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/verify",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/verify/:path*",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/faq",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/faq/:path*",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/returns",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/returns/:path*",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/legal",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/legal/:path*",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/search",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/search/:path*",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/creators/join",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    },
+    {
+      "from": "/:locale/creators/join/:path*",
+      "to": "/:locale/portfolio",
+      "status": 301,
+      "group": "RETIRED_TO_PORTFOLIO"
+    }
+  ],
+  "middlewareBehavior": {
+    "legacyLocalePrefixes": [
+      {
+        "from": "/fa/:path*",
+        "to": "/:path*",
+        "status": 308,
+        "note": "Persian legacy prefix is removed"
+      },
+      {
+        "from": "/en/:path*",
+        "to": "/:path*",
+        "status": 308,
+        "note": "English legacy paths resolve to the Persian public route"
+      }
+    ],
+    "cleanPublicPaths": {
+      "behavior": "internal-rewrite",
+      "destinationTemplate": "/fa/:path*",
+      "rootDestination": "/fa/portfolio",
+      "visibleUrlChanges": false
+    },
+    "legacyFilters": [
+      {
+        "from": "/academy?category=:slug",
+        "to": "/academy/category/:slug",
+        "status": 301,
+        "queryRemoved": true
+      },
+      {
+        "from": "/portfolio?discipline=:slug",
+        "to": "/portfolio/category/:slug",
+        "status": 301,
+        "queryRemoved": true
+      },
+      {
+        "from": "/?discipline=:slug",
+        "to": "/portfolio/category/:slug",
+        "status": 301,
+        "queryRemoved": true
+      }
+    ],
+    "admin": {
+      "shortPath": "/admin -> /admin/fa",
+      "legacyLocalePaths": [
+        "/fa/admin -> /admin/fa",
+        "/en/admin -> /admin/en"
+      ],
+      "accessControlledByMiddleware": true,
+      "temporaryLoginBypassFlag": "ADMIN_LOGIN_DISABLED"
+    },
+    "matcherExclusions": [
+      "/((?!api|og|_next|fonts|images|favicon.ico|.*\\\\..*).*)"
+    ]
+  }
+}

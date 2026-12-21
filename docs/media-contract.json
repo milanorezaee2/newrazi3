@@ -1,0 +1,767 @@
+[
+  {
+    "path": "/fonts/instrument-serif/instrument-serif-latin-400-italic.woff2",
+    "bytes": 22128,
+    "sha256": "5a51946dfffa82972bc98745359c46761515641fda557c25116459a9f83da4a7"
+  },
+  {
+    "path": "/fonts/instrument-serif/instrument-serif-latin-400-normal.woff2",
+    "bytes": 21032,
+    "sha256": "5eb09b5ac0e28b67c2f041c8ba6d244604ca0c0980d65912ab2d47fed84ddc31"
+  },
+  {
+    "path": "/fonts/inter/inter-latin-wght-normal.woff2",
+    "bytes": 48256,
+    "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+  },
+  {
+    "path": "/fonts/iransanse-web/IRANSansWeb_Bold.woff2",
+    "bytes": 51020,
+    "sha256": "836fae7d42d83faa249bc00e0099592be98a1fa260d22d82f269b6091e585627"
+  },
+  {
+    "path": "/fonts/iransanse-web/IRANSansWeb_Medium.woff2",
+    "bytes": 51128,
+    "sha256": "3333e31188a2b628db8780ca22fd5aad85bc083ccee9beb8d4d52db18cb98d48"
+  },
+  {
+    "path": "/fonts/iransanse-web/IRANSansWeb_SemiBold.woff2",
+    "bytes": 51032,
+    "sha256": "6a39a3c25eb18503cad590527b95bb5d4062b889a7ebbd3f01b0488d239e0499"
+  },
+  {
+    "path": "/fonts/iransanse-web/IRANSansWeb.woff2",
+    "bytes": 50684,
+    "sha256": "e382101336c6eb32cfb31381c027d02d2e0354bad08f6a395d4088beb3db3d91"
+  },
+  {
+    "path": "/fonts/iransanse-web/README.md",
+    "bytes": 788,
+    "sha256": "72bd9578eb644d06cc8a6c2325ae0c5d02cd0b7d81a567205dfda42ac0e251cd"
+  },
+  {
+    "path": "/fonts/lalezar/Lalezar-arabic.woff2",
+    "bytes": 52128,
+    "sha256": "661cc9e7a8587ed75167fb58907ee8a016b9c95fedf9a78d0fa94f6250116af7"
+  },
+  {
+    "path": "/fonts/lalezar/Lalezar-latin.woff2",
+    "bytes": 16572,
+    "sha256": "226ae39f5275dcfee3c298317d16bdd20dbc81186b9935151c782ee6e354b6ae"
+  },
+  {
+    "path": "/icons/apple-touch-icon.png",
+    "bytes": 2368,
+    "sha256": "80d9f14b8921a8b9c28ee73ce170f7f95133512dd775baa8564c4282b38e3088"
+  },
+  {
+    "path": "/icons/favicon-16.png",
+    "bytes": 228,
+    "sha256": "939871e77f5dae177c73989e95e9b5f644a118ec3658bc00a71cfbeff9b45799"
+  },
+  {
+    "path": "/icons/favicon-32.png",
+    "bytes": 432,
+    "sha256": "c6218eb984f5f1b2531713c6d1c7b4e0498656766b34e9b5e0099cba1ea81707"
+  },
+  {
+    "path": "/icons/icon-192.png",
+    "bytes": 2573,
+    "sha256": "f0caa41a6d51caf887e01f5974423822ea619c79233337f0e6f766abec329351"
+  },
+  {
+    "path": "/icons/icon-512.png",
+    "bytes": 7321,
+    "sha256": "d03ec28a2e096dbcdd7094b5916e733708cbb34ebc5cd3ca9175a8c8dc8ffa20"
+  },
+  {
+    "path": "/icons/icon-maskable-512.png",
+    "bytes": 7195,
+    "sha256": "7a75597f1dd99bebe1432ddf2deb6480c45168e0fbdede42c3bcda6ba0025232"
+  },
+  {
+    "path": "/images/artists/arman-kian.jpg",
+    "bytes": 308687,
+    "sha256": "f30bb4d3934e145fe219897f4b3042c693a20aeb4956d786a90f1b4405cbb529"
+  },
+  {
+    "path": "/images/artists/cover-arman.jpg",
+    "bytes": 623563,
+    "sha256": "07fdd9f60d4ed16c6f66cd4eb908bb38aaa478e6180cc287a0f1949b975f2faf"
+  },
+  {
+    "path": "/images/artists/cover-hossein.jpg",
+    "bytes": 851419,
+    "sha256": "717e32b5ff33d6b614f784700e47529181ed3ad9c445cdc9e658505623ddb37d"
+  },
+  {
+    "path": "/images/artists/cover-niloufar.jpg",
+    "bytes": 904182,
+    "sha256": "da287637b654e3cd4871db8995e6321fe5073dd443a119bcb3b3cb64da8c1c62"
+  },
+  {
+    "path": "/images/artists/cover-sara.jpg",
+    "bytes": 887638,
+    "sha256": "d7eb8f48613088e7f2624ecac1c1e2f453197d3bc1bfb8ab0d58b69f4a6bfe55"
+  },
+  {
+    "path": "/images/artists/hossein-tabrizi.jpg",
+    "bytes": 379230,
+    "sha256": "8b465a7bf312ef10cc9a843664e31c8dbb344ff72c6a180dcfa850f2a516e92f"
+  },
+  {
+    "path": "/images/artists/niloufar-rad.jpg",
+    "bytes": 439332,
+    "sha256": "ec78b5fdf57474e367c1cdad4a568ca2eb653b75125626153676bd10a42d7499"
+  },
+  {
+    "path": "/images/artists/sara-mehr.jpg",
+    "bytes": 326457,
+    "sha256": "935f1aa1ba18ffac2d5977a9bcecc7542e132099e561483f2881d4c57e7c22d6"
+  },
+  {
+    "path": "/images/brand/rosy-atelier-lockup-filled.png",
+    "bytes": 2046,
+    "sha256": "a06f741cf061a9683c1a88912fd3ce616919415a4599ceac3d735c3f77cd8a79"
+  },
+  {
+    "path": "/images/collections/s01.jpg",
+    "bytes": 1036997,
+    "sha256": "343c47cf7e707627fa95e4ce533df8f9543fa8bd59fa31e90792857841420e9c"
+  },
+  {
+    "path": "/images/collections/s02.jpg",
+    "bytes": 856031,
+    "sha256": "45fa5895177be3208eecf366b81368d84bd6166aea5d7a7a8dffdddd3e0bd62b"
+  },
+  {
+    "path": "/images/collections/s03.jpg",
+    "bytes": 965497,
+    "sha256": "fa314a9927f7a7424c6e3aa1aac329ddef6b741fa7adb833c175c4c0399e2a8b"
+  },
+  {
+    "path": "/images/collections/s04.jpg",
+    "bytes": 1525970,
+    "sha256": "943a772c907bb3b46d1c9389d5c9856ae46969d2d8cf23b4f27201ebd95a9bff"
+  },
+  {
+    "path": "/images/collections/s05.jpg",
+    "bytes": 935609,
+    "sha256": "952d9ef641ba659ee97341e974ff0ff120db413e1a616cd98c7ba5c3a082fdfe"
+  },
+  {
+    "path": "/images/collections/s06.jpg",
+    "bytes": 319764,
+    "sha256": "e6023e8bc99f4acc1e38df64ec8e6aa3acb73c7ca787e86d002046fd34af0d98"
+  },
+  {
+    "path": "/images/collections/s07.jpg",
+    "bytes": 529605,
+    "sha256": "13d00fbb587701a4651763cc14134958e6556b05c191cb49f440344c92076d5d"
+  },
+  {
+    "path": "/images/collections/s08.jpg",
+    "bytes": 1169717,
+    "sha256": "307fdf29cdc5e7a2d4841727341ae6fff05ef87c8cdb01fd5887f7c7e6b7ed8d"
+  },
+  {
+    "path": "/images/colorways/al-navy.jpg",
+    "bytes": 1133615,
+    "sha256": "59dca14c8c1088e3c7310bcaf8204ba736df58e5bc10805e191141bda11d5034"
+  },
+  {
+    "path": "/images/colorways/cd-navy.jpg",
+    "bytes": 1427983,
+    "sha256": "86851a958a1bc8da212394332fccd47276d422cf3aecec8b23375975ffd101cf"
+  },
+  {
+    "path": "/images/colorways/cd-slate.jpg",
+    "bytes": 1146522,
+    "sha256": "4554692e7944cbe9a816d47e2d8daf7a6a2d064a546ba9c4920795b4cca54818"
+  },
+  {
+    "path": "/images/colorways/db-rose.jpg",
+    "bytes": 1009507,
+    "sha256": "394e7ed4c8b26b6bab3f2ba81e6ca296afceca430dbbc206a633ee1e13ca7b7e"
+  },
+  {
+    "path": "/images/colorways/db-terra.jpg",
+    "bytes": 1250701,
+    "sha256": "19b4111e691ec62c8e51cc94df05b2ecd3e4f6ce563da6320ccf5d0a4067df55"
+  },
+  {
+    "path": "/images/colorways/le-gold.jpg",
+    "bytes": 1328163,
+    "sha256": "b2b4f5a31280d331bb551937e2d487fc5c63c3761002cef83eced5f170ca43ed"
+  },
+  {
+    "path": "/images/colorways/le-lapis.jpg",
+    "bytes": 1717974,
+    "sha256": "2cb99fc21297ab691f8d23956c97346b73995393da52ca50e7c586c6d7fd9445"
+  },
+  {
+    "path": "/images/colorways/qg-ivory.jpg",
+    "bytes": 983323,
+    "sha256": "af78baee909e2c3ede5c8bb5764ae710100b086cefaf3cdec964aaf40871e847"
+  },
+  {
+    "path": "/images/colorways/qg-sage.jpg",
+    "bytes": 1174823,
+    "sha256": "c643f56224f1a3f2ce24a491f67413fff159f69f7192d9ce50ddc59da97173e6"
+  },
+  {
+    "path": "/images/colorways/qg-slate.jpg",
+    "bytes": 1293649,
+    "sha256": "98f5a343e1b1d27544f77cf428ed419e0469a20d378080a80b4f1551942d7e72"
+  },
+  {
+    "path": "/images/education/e01.jpg",
+    "bytes": 881242,
+    "sha256": "f5006f9b5722087f2b9a5db2764a387ae246ac9e0a78d10754a4e8919001ee18"
+  },
+  {
+    "path": "/images/education/e02.jpg",
+    "bytes": 921191,
+    "sha256": "cf034240e3a4e849cccb5c5da2b2b9d815e9f0a39f80518c35d816f4eda586d7"
+  },
+  {
+    "path": "/images/education/e03.jpg",
+    "bytes": 711830,
+    "sha256": "39b5bb609d8fbc40b7ce6a7747009a252a171e66427d7ef246886418bb16b1b0"
+  },
+  {
+    "path": "/images/education/e04.jpg",
+    "bytes": 1308701,
+    "sha256": "4e6c4b20e373f66affb5d6d2ab040d53c74959385e4a7e604fc6f60aa8115b5d"
+  },
+  {
+    "path": "/images/education/e05.jpg",
+    "bytes": 291074,
+    "sha256": "7e1ee3ea52c126777a170cb24645c16ba3370b0357eb8dda611ea2bcff42cbf7"
+  },
+  {
+    "path": "/images/education/e06.jpg",
+    "bytes": 963172,
+    "sha256": "0ed191f1167f3ad80dfb268946557d30f2b2a2bf1b4754c7947da511127679fb"
+  },
+  {
+    "path": "/images/hero/hero-back.webp",
+    "bytes": 502356,
+    "sha256": "99b6073b24440460e375a69077a911adca4816840744ddaca9863ab3caebbcd3"
+  },
+  {
+    "path": "/images/hero/hero-bg-01.jpg",
+    "bytes": 914438,
+    "sha256": "d9c5246c53888ca3dd190b2debf8b01ee87fbb8dc9ecce7d6b15c464d7784b92"
+  },
+  {
+    "path": "/images/hero/hero-bg-02.jpg",
+    "bytes": 1147505,
+    "sha256": "319186356a460284a38283847823b85dac4460f9512a5b6abf8fcf35c735c11d"
+  },
+  {
+    "path": "/images/hero/hero-bg-03.jpg",
+    "bytes": 704488,
+    "sha256": "9cded37dfac5b62af851181f7bf23931d5e04cb0b2a8f66edbaeb38d3df4c789"
+  },
+  {
+    "path": "/images/hero/hero-bg-04.jpg",
+    "bytes": 717465,
+    "sha256": "5cdbec97a14e63e485f9fceafb4361de20a7253293b4be223fa6f24b1cb8847a"
+  },
+  {
+    "path": "/images/hero/hero-clock.jpg",
+    "bytes": 569354,
+    "sha256": "320a8824d0a05e2ba01331903e47e48bbe0f06b1ce086d4f8ae97edd25b142bf"
+  },
+  {
+    "path": "/images/hero/hero-clock1.jpg",
+    "bytes": 524791,
+    "sha256": "6785bf8187c486da1b97d6cf43008f003a329761553d1085f11bc3d973c4c720"
+  },
+  {
+    "path": "/images/hero/hero-main.jpg",
+    "bytes": 913539,
+    "sha256": "f5d599a6b9903325cf3cae3b6fe511634accb49ad7123bd9687d5ba991eb4309"
+  },
+  {
+    "path": "/images/hero/hero-preview-01.jpg",
+    "bytes": 734463,
+    "sha256": "8c98afe10a6a64f81af82e5b4214fa4dcef2da595f9e73a1f278581daf5ca2db"
+  },
+  {
+    "path": "/images/hero/hero-preview-02.jpg",
+    "bytes": 1633502,
+    "sha256": "e459fd170fdb52d3bf33b105111fa573d5e1d66f942b5463b7885295be7da290"
+  },
+  {
+    "path": "/images/hero/hero-preview-03.jpg",
+    "bytes": 1096169,
+    "sha256": "47b603a77b6c55b191e06e529c85780fb412e9664a9ec10595228a6cc807afbd"
+  },
+  {
+    "path": "/images/hero/hero-preview-04.jpg",
+    "bytes": 820483,
+    "sha256": "9eddf244a7f14199607bbb5481b86e1e574562de36d8ed46fbbbca28bb42fbd3"
+  },
+  {
+    "path": "/images/hero/hero-shof.jpg",
+    "bytes": 544401,
+    "sha256": "95a70fddea26b52f7390c9fb16944194e00d79da0918fc2338588a1eeb5bcde3"
+  },
+  {
+    "path": "/images/new/new-curtain-room.jpg",
+    "bytes": 940192,
+    "sha256": "86e490f47b7e5fba11a942640c72d9cbaca96c90693e3b620204d0de88bfd139"
+  },
+  {
+    "path": "/images/new/new-decor-set.jpg",
+    "bytes": 736666,
+    "sha256": "fcea44e09ea1bcf848dba139160d00b04781f26d3ba1b0e4dbb2f4e2bc39e0cf"
+  },
+  {
+    "path": "/images/new/new-fabric-geometric.jpg",
+    "bytes": 920965,
+    "sha256": "57235938a51a1a398f678851452e13042dc71c99f8ca49fdd41954055bb68ccd"
+  },
+  {
+    "path": "/images/new/new-fabric-roll.jpg",
+    "bytes": 636142,
+    "sha256": "c26cc0c782a192886db9eb31419b127f4dd7414c65b8ebea84905eec0e4cfe10"
+  },
+  {
+    "path": "/images/new/new-kids-wallpaper.jpg",
+    "bytes": 565235,
+    "sha256": "2b0acf790a5d69d6fc633a1eeba6e8f4623eda60dbae19afc2902dfdc9d525d2"
+  },
+  {
+    "path": "/images/new/new-lamp-decor.jpg",
+    "bytes": 725689,
+    "sha256": "ff91314e56e67fd8e407005c6f775b2c4eb5cde1f349443ce8e13a34a94e187b"
+  },
+  {
+    "path": "/images/new/new-wallpaper-abstract.jpg",
+    "bytes": 790620,
+    "sha256": "601ae4fab5002455b00242d22b331b6e65f0458120f407fa095e037c2a95fb89"
+  },
+  {
+    "path": "/images/new/new-wallpaper-minimal.jpg",
+    "bytes": 723938,
+    "sha256": "127c358c77ca20211fb0c7ec9c667b292a515d795ed78ad58b055bd5a21ebb92"
+  },
+  {
+    "path": "/images/patterns/p01.jpg",
+    "bytes": 1423098,
+    "sha256": "b5951bda5652fb9b19a41cc237c70855b590e7d2c9ba15a7858b6e29de28be9d"
+  },
+  {
+    "path": "/images/patterns/p02.jpg",
+    "bytes": 1184197,
+    "sha256": "bf5c4ac420c3149993ef28aaac40707a269844f16fcdf964bfb610bb2829d31e"
+  },
+  {
+    "path": "/images/patterns/p03.jpg",
+    "bytes": 1334691,
+    "sha256": "d4a9fde982058413ab1a9d67d69f097872c6b2ba06ae22a1864d680cb87d7829"
+  },
+  {
+    "path": "/images/patterns/p04.jpg",
+    "bytes": 2092465,
+    "sha256": "8a2b3a7673a81e0cf9ff7d5c850eec7cff23f86ba8aa2bc028ddd23994613b14"
+  },
+  {
+    "path": "/images/patterns/p05.jpg",
+    "bytes": 1303633,
+    "sha256": "c2e8b948f16a55d833d921f894f5a43d6047bd7bbab6e060acde60fb2928759c"
+  },
+  {
+    "path": "/images/patterns/p06.jpg",
+    "bytes": 456987,
+    "sha256": "29580c03114336ba2099b04f6283fa4dfeb2e2a650811e32243571ff1a8f3c7d"
+  },
+  {
+    "path": "/images/patterns/p07.jpg",
+    "bytes": 753399,
+    "sha256": "1c3427f891a9db3946ef82835c61d4535fdb979d6f5c0d862459facc8f99227b"
+  },
+  {
+    "path": "/images/patterns/p08.jpg",
+    "bytes": 1600692,
+    "sha256": "a6c1d87cd8bc1677d32053312fd2a6a4858ad4658b1d29e0286284994b7b2572"
+  },
+  {
+    "path": "/images/placeholders/artist-avatar.svg",
+    "bytes": 688,
+    "sha256": "4d3a6dbcaf00ffe01309b4dcbf07113bd13a82f3669f80db11a93e6652ec3ab7"
+  },
+  {
+    "path": "/images/placeholders/artist-cover.svg",
+    "bytes": 833,
+    "sha256": "aab723b48e9252159dba532f2d97841a4d6fe30a4373d163790212b073a2ea5e"
+  },
+  {
+    "path": "/images/placeholders/product-unavailable.svg",
+    "bytes": 784,
+    "sha256": "5b383998bea58acd32f633d48dc0aac265b5795bcb10f874faca2e575f95928d"
+  },
+  {
+    "path": "/images/portfolios/hero-01.jpg",
+    "bytes": 548506,
+    "sha256": "82ebde59222303a72341c3b10524b956f4cbe7729822a0a54ceec8c05339ee4e"
+  },
+  {
+    "path": "/images/portfolios/hero-02.jpg",
+    "bytes": 422973,
+    "sha256": "0b89765ebf88ba58a3f1d7af5e4edb02e931d9f2ecf4814bfac92ee7d0e6849c"
+  },
+  {
+    "path": "/images/portfolios/hero-03.jpg",
+    "bytes": 785752,
+    "sha256": "bae029937c6360c914a9152b28e3adbe54e5317f549496975bbd266caf24824e"
+  },
+  {
+    "path": "/images/portfolios/hero-04.jpg",
+    "bytes": 694961,
+    "sha256": "ca3c591516a9945d623f6f7f77a980c3007901d68649596dc6b41501b127f7ff"
+  },
+  {
+    "path": "/images/portfolios/hero-05.jpg",
+    "bytes": 573856,
+    "sha256": "eea5f340cb1f57eb1bc5c07fa9e715e2bcb61a9809eb861ba526a35f02d204b2"
+  },
+  {
+    "path": "/images/portfolios/hero-06.jpg",
+    "bytes": 405957,
+    "sha256": "4e9d09fb979729f5c1c56eb7618def59fc317a34638c65f91c07e43e35335536"
+  },
+  {
+    "path": "/images/portfolios/hero-07.jpg",
+    "bytes": 319780,
+    "sha256": "c4bf3bf69ce9ed0fa0bfc2e147713a226d5688c543a0eb6fb43a1128bc8cf2a2"
+  },
+  {
+    "path": "/images/portfolios/hero-08.jpg",
+    "bytes": 562908,
+    "sha256": "73a159ce934298c70524941a5b6b0aaa1cb4e82aa22b2fc97471f283abae12f5"
+  },
+  {
+    "path": "/images/portfolios/hero-09.jpg",
+    "bytes": 883146,
+    "sha256": "7712978683eb595c8718508007d665361eb5ea66161b1f0c10a39ec021960291"
+  },
+  {
+    "path": "/images/portfolios/hero-10.jpg",
+    "bytes": 468111,
+    "sha256": "f852857aa8c20c7d8d82ed95dcc6d5cdb55da74bcdd66dbe37f5e470d82af696"
+  },
+  {
+    "path": "/images/portfolios/hero-11.jpg",
+    "bytes": 615517,
+    "sha256": "f80f27040d7c9b41362882378399484364b8ec75763352a4305819180754dc91"
+  },
+  {
+    "path": "/images/portfolios/hero-12.jpg",
+    "bytes": 528203,
+    "sha256": "ab9fbecbca6716e947ab8b2b2e10055e1263ff1916fbf4e1ef46e6d9a4955d0a"
+  },
+  {
+    "path": "/images/portfolios/hero-13.jpg",
+    "bytes": 431534,
+    "sha256": "1da9f2ba33e4cf9513a3999bfc296c79220623e5b6bd7a01defb5c6ff107cd9d"
+  },
+  {
+    "path": "/images/portfolios/hero-14.jpg",
+    "bytes": 629424,
+    "sha256": "ae63a17741458718fcc4d34fc331fe132de710ea5c283d59c0b033bb581d39e8"
+  },
+  {
+    "path": "/images/portfolios/hero-15.jpg",
+    "bytes": 723108,
+    "sha256": "445a8c1123ee5c16754d3fdd14a2f97ef8fc74ab901927b01c5ce51f079a1969"
+  },
+  {
+    "path": "/images/portfolios/pf-bedroom.jpg",
+    "bytes": 811094,
+    "sha256": "ebeda7e05dd604bfe9309fc24841963878cf08ed6402eb8ba14f54590dcb6168"
+  },
+  {
+    "path": "/images/portfolios/pf-cafe.jpg",
+    "bytes": 1304243,
+    "sha256": "80bfefa6be8a308c8ce06a4134a89f92480aaa0a5731c6e6556ce5496193fd7f"
+  },
+  {
+    "path": "/images/portfolios/pf-hotel.jpg",
+    "bytes": 1228088,
+    "sha256": "53189a17f7789437acb0f1e7ec1c23cfdbcdc586c3bbdf1dd4d60487235223b8"
+  },
+  {
+    "path": "/images/portfolios/pf-kids.jpg",
+    "bytes": 702710,
+    "sha256": "593d940d875291ddd18fe964c541b240baeaa06d75ba1fd3a79080c1143bfe11"
+  },
+  {
+    "path": "/images/portfolios/pf-office.jpg",
+    "bytes": 674067,
+    "sha256": "c9a2d447fcfbf4be6a6a7535493567bc53672088b958467c564b7a339995f5b2"
+  },
+  {
+    "path": "/images/portfolios/pf-penthouse.jpg",
+    "bytes": 1134470,
+    "sha256": "2d73594f8ca9ff0f51f50d993ebd92df7433573a5c06fdb52f94f4339cc58324"
+  },
+  {
+    "path": "/images/portfolios/pf-process.jpg",
+    "bytes": 1587108,
+    "sha256": "8406cdb6a330341b5c225d8dfd497648896d6e135d3bb2c825e7dcd991c09de4"
+  },
+  {
+    "path": "/images/portfolios/pf-products.jpg",
+    "bytes": 1226278,
+    "sha256": "786230f4375ad6bdd827a8dbc9455e0915269350a48222136530f858009c3eb9"
+  },
+  {
+    "path": "/images/portfolios/razieh-textile-atelier.jpg",
+    "bytes": 882115,
+    "sha256": "6b3b2be7e72c99aac0d4be93f92f2348968b024e3e9ee3d3bbbe0307a610587e"
+  },
+  {
+    "path": "/images/portfolios/razieh-textile-process.jpg",
+    "bytes": 822706,
+    "sha256": "7f2a2a89a5a84c48a31bcc87016caa9107f66bebbeca6dcf7bd06eecb58bc8dd"
+  },
+  {
+    "path": "/images/portraits/razieh-founder.jpg",
+    "bytes": 231315,
+    "sha256": "12759ec1a5c346949229731ab26b7460708bf4e5540e46e676180bf8c5607858"
+  },
+  {
+    "path": "/images/products/curtain-linen-2.jpg",
+    "bytes": 781044,
+    "sha256": "4bdfd42678f0d5f81d353e06c22e81fbc33694ea11369bf70a34aa292bcff8f6"
+  },
+  {
+    "path": "/images/products/curtain-linen.jpg",
+    "bytes": 781044,
+    "sha256": "4bdfd42678f0d5f81d353e06c22e81fbc33694ea11369bf70a34aa292bcff8f6"
+  },
+  {
+    "path": "/images/products/curtain-sheer.jpg",
+    "bytes": 913539,
+    "sha256": "f5d599a6b9903325cf3cae3b6fe511634accb49ad7123bd9687d5ba991eb4309"
+  },
+  {
+    "path": "/images/products/curtain-velvet-2.jpg",
+    "bytes": 706703,
+    "sha256": "2bbe2ad1fda6c0754bd334565fe4c1b64060bcbe51d0870d26729e5c38da8dee"
+  },
+  {
+    "path": "/images/products/curtain-velvet.jpg",
+    "bytes": 706703,
+    "sha256": "2bbe2ad1fda6c0754bd334565fe4c1b64060bcbe51d0870d26729e5c38da8dee"
+  },
+  {
+    "path": "/images/products/cushion-0.jpg",
+    "bytes": 1348475,
+    "sha256": "6f15255be5855c6d800dc741fe01f5cd5596eac00fb3825ce32f1bbe06e60c5e"
+  },
+  {
+    "path": "/images/products/cushion-1.jpg",
+    "bytes": 1348036,
+    "sha256": "1cfd503e408bdf1bcc1adb9002a4ebfdf521c72f05326fdf839e91a7a21b42f8"
+  },
+  {
+    "path": "/images/products/cushion-2.jpg",
+    "bytes": 1344694,
+    "sha256": "cbe822cfa410015e2bd5dbf1d50c45df9133a816dea3b7d62b4163bc1cbf0324"
+  },
+  {
+    "path": "/images/products/decor-cushion-set.jpg",
+    "bytes": 751939,
+    "sha256": "0cc74df054cf58d5431fa8aa708156c8888857365be2ec07b612b77aeb94d0a9"
+  },
+  {
+    "path": "/images/products/decor-lamp.jpg",
+    "bytes": 551959,
+    "sha256": "34a2f80a04d118049fb319e42a2b06cc2611d43d643b1ec7093362ddb3ceaf6a"
+  },
+  {
+    "path": "/images/products/decor-rug.jpg",
+    "bytes": 1946555,
+    "sha256": "620c5fba9d61a0d5df0ed7cdce810518199b4b4352c999e6e115a492e0b5e76f"
+  },
+  {
+    "path": "/images/products/decor-tray.jpg",
+    "bytes": 1215616,
+    "sha256": "8fe78127ceae55a029b3d21f807b05286ee56e1a80e907ecfe0d3fc282cebee8"
+  },
+  {
+    "path": "/images/products/decor-vase.jpg",
+    "bytes": 676213,
+    "sha256": "0830b839479b2deaaa60c096073cc069f39f12c129910f601b291f37da803d51"
+  },
+  {
+    "path": "/images/products/fabric-floral-2.jpg",
+    "bytes": 720058,
+    "sha256": "c6abce42cff3ecf68ce534e85046850a5b80f9d85e8cb7ceb20696180f57b4a5"
+  },
+  {
+    "path": "/images/products/fabric-floral.jpg",
+    "bytes": 720058,
+    "sha256": "c6abce42cff3ecf68ce534e85046850a5b80f9d85e8cb7ceb20696180f57b4a5"
+  },
+  {
+    "path": "/images/products/fabric-geometric-2.jpg",
+    "bytes": 644755,
+    "sha256": "60ebdea39cf562cb15e45f73862363810b24ee9f92b14d44a0988b3dedfdfca9"
+  },
+  {
+    "path": "/images/products/fabric-geometric.jpg",
+    "bytes": 644755,
+    "sha256": "60ebdea39cf562cb15e45f73862363810b24ee9f92b14d44a0988b3dedfdfca9"
+  },
+  {
+    "path": "/images/products/fabric-linen-minimal.jpg",
+    "bytes": 674067,
+    "sha256": "c9a2d447fcfbf4be6a6a7535493567bc53672088b958467c564b7a339995f5b2"
+  },
+  {
+    "path": "/images/products/lamp-0.jpg",
+    "bytes": 1455015,
+    "sha256": "6263087f33c8ad930467a62b3fb79864e9b7f0ec62f57219eb36340cbc71e7db"
+  },
+  {
+    "path": "/images/products/lamp-1.jpg",
+    "bytes": 1441504,
+    "sha256": "f0ee13820b397011f38408ac26dff41187e0681993d45efbfc52a8d4053eacfa"
+  },
+  {
+    "path": "/images/products/lamp-2.jpg",
+    "bytes": 1414452,
+    "sha256": "92d2aebd5827428e25f76003b61b20c635fdb7bc2e74d87c43f5274d167a9c09"
+  },
+  {
+    "path": "/images/products/poster-0.jpg",
+    "bytes": 1111495,
+    "sha256": "3787e26c41ee7fe9d4d982843fed677070151a29e427381fc654cd2912d6e42b"
+  },
+  {
+    "path": "/images/products/poster-1.jpg",
+    "bytes": 1134866,
+    "sha256": "96785e6270c3354a03d81573fb59ba379d9a89bc880ba9482927fae8c203eab4"
+  },
+  {
+    "path": "/images/products/poster-2.jpg",
+    "bytes": 1194602,
+    "sha256": "04ce45bfe5f60baea4d75ca735e3ecf42cf7650fd589b20d3dd7bb1604ca2394"
+  },
+  {
+    "path": "/images/products/rug-0.jpg",
+    "bytes": 1946555,
+    "sha256": "620c5fba9d61a0d5df0ed7cdce810518199b4b4352c999e6e115a492e0b5e76f"
+  },
+  {
+    "path": "/images/products/rug-1.jpg",
+    "bytes": 1913682,
+    "sha256": "d2b2d8bde95ce89dc206ac288ee989d8edcef21a8bf1244620175f71da80f0aa"
+  },
+  {
+    "path": "/images/products/rug-2.jpg",
+    "bytes": 1966158,
+    "sha256": "a730fae5c6279058026bee89869a7fc05ef395074dd21c61ed63726a13653c46"
+  },
+  {
+    "path": "/images/products/throw-0.jpg",
+    "bytes": 1255979,
+    "sha256": "61e951c40e17bec853cc06ab72262b320fb39dd3da162951fb8fab23e2dcbdf4"
+  },
+  {
+    "path": "/images/products/throw-1.jpg",
+    "bytes": 1247174,
+    "sha256": "8bf1d14f924f939b19a876d749f53de9a0556633f07c3d513351144d16c0d43e"
+  },
+  {
+    "path": "/images/products/throw-2.jpg",
+    "bytes": 1249857,
+    "sha256": "61d2d34f0359a9991d957f77cfe1ba316c83134e08e726bf9cbf6e4eddfdf4eb"
+  },
+  {
+    "path": "/images/products/tray-0.jpg",
+    "bytes": 1215616,
+    "sha256": "8fe78127ceae55a029b3d21f807b05286ee56e1a80e907ecfe0d3fc282cebee8"
+  },
+  {
+    "path": "/images/products/tray-1.jpg",
+    "bytes": 1210286,
+    "sha256": "9e4dc2d6c7f4548efa7d6f91b0b67a104d907d634115ac19c8582875d33a9f5b"
+  },
+  {
+    "path": "/images/products/tray-2.jpg",
+    "bytes": 1217369,
+    "sha256": "15dcc2ff4ac89d30057c92b1eb6ceeafb632ca4235705566d9531a11cb56fd8c"
+  },
+  {
+    "path": "/images/products/wallpaper-botanical-2.jpg",
+    "bytes": 635256,
+    "sha256": "3ed192b4050e7b96cda8b25864a370879beb02798ecbf8cce24d355f338cff90"
+  },
+  {
+    "path": "/images/products/wallpaper-botanical.jpg",
+    "bytes": 841615,
+    "sha256": "5c8118e9a37b813178ad514dc9923055888de6081f22f04edca63815462df1e3"
+  },
+  {
+    "path": "/images/products/wallpaper-damask-2.jpg",
+    "bytes": 765913,
+    "sha256": "dfd9532c930b3b34fb812cf70186f96341098e6a5600901816bf170f3f1007ef"
+  },
+  {
+    "path": "/images/products/wallpaper-damask.jpg",
+    "bytes": 765913,
+    "sha256": "dfd9532c930b3b34fb812cf70186f96341098e6a5600901816bf170f3f1007ef"
+  },
+  {
+    "path": "/images/products/wallpaper-kids.jpg",
+    "bytes": 702710,
+    "sha256": "593d940d875291ddd18fe964c541b240baeaa06d75ba1fd3a79080c1143bfe11"
+  },
+  {
+    "path": "/images/products/wallpaper-persian.jpg",
+    "bytes": 1058337,
+    "sha256": "b797130699240231a05322c5c84c924fbb95e0f0558617794a4091a9eb58c83a"
+  },
+  {
+    "path": "/manifest.webmanifest",
+    "bytes": 1525,
+    "sha256": "19c31b4bac1b032725b61a7e79b5a9ab9898711edce1ab7ca332ce510a524d6d"
+  },
+  {
+    "path": "/pwa-offline-en.html",
+    "bytes": 1190,
+    "sha256": "4b4937a05f1380f7985645f71ba2fe4319bc7c1f09f76580988f7e71308166c8"
+  },
+  {
+    "path": "/pwa-offline-fa.html",
+    "bytes": 1362,
+    "sha256": "933448bca2180a0fc4b7e1d07140ea938180a3278671a1504925218d94a8a15c"
+  },
+  {
+    "path": "/site-manifest-en.webmanifest",
+    "bytes": 1070,
+    "sha256": "0033f079de2fd652cfa7a4c5cc031445e9a28af03c5b88e0287fda27e4096deb"
+  },
+  {
+    "path": "/site-manifest-fa.webmanifest",
+    "bytes": 1136,
+    "sha256": "2c4fba75dc4d41526ced7002ea5687a507abb209393465b9ae8b5db40aa4e736"
+  },
+  {
+    "path": "/sw.js",
+    "bytes": 1342,
+    "sha256": "9193b275a67f00201842b4568a57e0ad45477b4ce1516d97569962f9140e1145"
+  },
+  {
+    "path": "/videos/academy/preview.mp4",
+    "bytes": 3867118,
+    "sha256": "614cef2bbc6eab2e62850d7541ffb95fee601e835c2fde825a1e23fb2613967b"
+  }
+]

@@ -1,0 +1,149 @@
+{
+  "navItems": [
+    {
+      "id": "dashboard",
+      "label": "داشبورد"
+    },
+    {
+      "id": "intake",
+      "label": "ورودی‌ها"
+    },
+    {
+      "id": "education",
+      "label": "آکادمی"
+    },
+    {
+      "id": "portfolios",
+      "label": "پورتفولیو"
+    },
+    {
+      "id": "pages",
+      "label": "مدیریت صفحه‌ها"
+    },
+    {
+      "id": "banners",
+      "label": "بنرها و اعلان‌ها"
+    },
+    {
+      "id": "contact",
+      "label": "Social Media"
+    },
+    {
+      "id": "header",
+      "label": "هدر"
+    },
+    {
+      "id": "footer",
+      "label": "فوتر"
+    },
+    {
+      "id": "seo",
+      "label": "متادیتای SEO"
+    }
+  ],
+  "componentFiles": [
+    "src/components/admin/AcademyAnalytics.tsx",
+    "src/components/admin/AcademyManager.tsx",
+    "src/components/admin/AdminAcademyHeroPreview.tsx",
+    "src/components/admin/AdminApp.tsx",
+    "src/components/admin/BannersManager.tsx",
+    "src/components/admin/FooterManager.tsx",
+    "src/components/admin/HeaderManager.tsx",
+    "src/components/admin/HeroFilmEditor.tsx",
+    "src/components/admin/IntakePanel.tsx",
+    "src/components/admin/JalaliDateInput.tsx",
+    "src/components/admin/LibraryManager.tsx",
+    "src/components/admin/MediaUploadControl.tsx",
+    "src/components/admin/MobileAdminNav.tsx",
+    "src/components/admin/OverviewDashboard.tsx",
+    "src/components/admin/PageHeroManager.tsx",
+    "src/components/admin/PagePreviewFilmsEditor.tsx",
+    "src/components/admin/PageSectionsEditor.tsx",
+    "src/components/admin/PagesManager.tsx",
+    "src/components/admin/PortfolioEditorialManager.tsx",
+    "src/components/admin/PortfolioExactPreview.tsx",
+    "src/components/admin/PortfolioHeroManager.tsx",
+    "src/components/admin/PortfoliosManager.tsx",
+    "src/components/admin/SocialMediaManager.tsx",
+    "src/components/admin/TabRail.tsx",
+    "src/components/admin/TestimonialsEditor.tsx",
+    "src/components/admin/WebinarAttendeesPanel.tsx"
+  ],
+  "referencedEndpoints": [
+    "/api/admin/academy/upload-video",
+    "/api/admin/academy/upload-video/complete",
+    "/api/admin/academy/upload-video/session",
+    "/api/admin/content",
+    "/api/admin/intake",
+    "/api/admin/library",
+    "/api/admin/media-library",
+    "/api/admin/reservations",
+    "/api/admin/upload"
+  ],
+  "serverEndpoints": [
+    {
+      "path": "/api/admin/academy/upload-video",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "/api/admin/academy/upload-video/complete",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "/api/admin/academy/upload-video/session",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "path": "/api/admin/content",
+      "methods": [
+        "DELETE",
+        "GET",
+        "PUT"
+      ]
+    },
+    {
+      "path": "/api/admin/intake",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "/api/admin/library",
+      "methods": [
+        "DELETE",
+        "POST"
+      ]
+    },
+    {
+      "path": "/api/admin/media-library",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "/api/admin/reservations",
+      "methods": [
+        "GET",
+        "PATCH"
+      ]
+    },
+    {
+      "path": "/api/admin/session",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "/api/admin/upload",
+      "methods": [
+        "POST"
+      ]
+    }
+  ]
+}

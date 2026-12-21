@@ -19,7 +19,9 @@ const { ogImageUrl } = ogExports;
 
 test("the start page is the single extra entry point and offers both real paths", () => {
   assert.ok(exists("src/app/[locale]/start/page.tsx"), "the start page exists");
-  const page = read("src/app/[locale]/start/page.tsx");
+  const page = read("src/components/pages/StartPageView.tsx");
+  const route = read("src/app/[locale]/start/page.tsx");
+  assert.match(route, /<StartPageView locale=\{locale\} \/>/);
   assert.match(page, /\/academy"\)\}\?from=start/);
   assert.match(page, /\/portfolio"\)\}\?from=start/);
   assert.match(page, /mailto:/);
@@ -86,16 +88,17 @@ test("detail pages declare their own canonical and their own social card", () =>
 });
 
 test("structured data covers the work, the course, the event and the person", () => {
-  assert.match(read("src/app/[locale]/portfolio/[slug]/page.tsx"), /"@type": "CreativeWork"/);
-  assert.match(read("src/app/[locale]/academy/[slug]/page.tsx"), /"@type": "Course"/);
-  assert.match(read("src/app/[locale]/academy/[slug]/page.tsx"), /"@type": "Event"/);
-  assert.match(read("src/app/[locale]/start/page.tsx"), /"@type": "Person"/);
+  assert.match(read("src/components/pages/PortfolioDetailView.tsx"), /"@type": "CreativeWork"/);
+  assert.match(read("src/lib/academy/detail-model.ts"), /"@type": "Course"/);
+  assert.match(read("src/lib/academy/detail-model.ts"), /"@type": "Event"/);
+  assert.match(read("src/components/pages/StartPageView.tsx"), /"@type": "Person"/);
   assert.match(read("src/components/ui/Breadcrumb.tsx"), /BreadcrumbList/);
 });
 
 test("portfolio listing filters by discipline through the URL", () => {
-  const page = read("src/app/[locale]/portfolio/page.tsx");
-  assert.match(page, /searchParams/);
+  const page = read("src/components/pages/PortfolioPageView.tsx");
+  const route = read("src/app/[locale]/portfolio/page.tsx");
+  assert.match(route, /searchParams/);
   assert.match(page, /initialDiscipline/);
 
   /* A category is a page of its own: `/portfolio/category/<slug>`, not a query. */
@@ -150,10 +153,10 @@ test("both editors can schedule a publish time", () => {
 });
 
 test("cross-links carry the attribution parameter both ways", () => {
-  assert.match(read("src/app/[locale]/portfolio/page.tsx"), /from=portfolio/);
-  assert.match(read("src/app/[locale]/academy/page.tsx"), /from=academy/);
-  assert.match(read("src/app/[locale]/portfolio/[slug]/page.tsx"), /from=portfolio/);
-  assert.match(read("src/app/[locale]/academy/[slug]/page.tsx"), /from=academy/);
+  assert.match(read("src/components/pages/PortfolioPageView.tsx"), /from=portfolio/);
+  assert.match(read("src/components/pages/AcademyPageView.tsx"), /from=academy/);
+  assert.match(read("src/components/pages/PortfolioDetailView.tsx"), /from=portfolio/);
+  assert.match(read("src/components/pages/AcademyDetailView.tsx"), /from=academy/);
 });
 
 test("the sticky call to action is dismissible and does not cover a viewed section", () => {
@@ -236,9 +239,9 @@ test("no public surface is dark any more — heroes, sub-pages and lists are pap
    * scrim instead of a light film.
    */
   const photographic = [
-    "src/app/[locale]/academy/[slug]/page.tsx",
-    "src/app/[locale]/portfolio/[slug]/page.tsx",
-    "src/app/[locale]/academy/page.tsx",
+    "src/components/pages/AcademyDetailView.tsx",
+    "src/components/pages/PortfolioDetailView.tsx",
+    "src/components/pages/AcademyPageView.tsx",
     "src/components/portfolio/PortfolioHero.tsx",
   ];
   for (const file of photographic) {
@@ -286,9 +289,9 @@ test("the header stays white for the whole hero and turns solid past it", () => 
   /* Every page-opening cover is marked, so the measurement finds it. */
   for (const file of [
     "src/components/portfolio/PortfolioHero.tsx",
-    "src/app/[locale]/academy/page.tsx",
-    "src/app/[locale]/portfolio/[slug]/page.tsx",
-    "src/app/[locale]/academy/[slug]/page.tsx",
+    "src/components/pages/AcademyPageView.tsx",
+    "src/components/pages/PortfolioDetailView.tsx",
+    "src/components/pages/AcademyDetailView.tsx",
   ]) {
     assert.match(read(file), /data-hero/, `${file} marks its cover`);
   }
@@ -327,12 +330,12 @@ test("every content section is a raised plate with a hover, never a hero", () =>
 
   /* Every page marks its content sections, and no hero is plated. */
   const pages = [
-    "src/app/[locale]/portfolio/page.tsx",
-    "src/app/[locale]/portfolio/[slug]/page.tsx",
-    "src/app/[locale]/academy/page.tsx",
-    "src/app/[locale]/academy/[slug]/page.tsx",
+    "src/components/pages/PortfolioPageView.tsx",
+    "src/components/pages/PortfolioDetailView.tsx",
+    "src/components/pages/AcademyPageView.tsx",
+    "src/components/pages/AcademyDetailView.tsx",
     "src/app/[locale]/academy/AcademyClient.tsx",
-    "src/app/[locale]/start/page.tsx",
+    "src/components/pages/StartPageView.tsx",
     "src/components/portfolio/PortfolioIntro.tsx",
     "src/components/portfolio/TrustBar.tsx",
     "src/components/portfolio/CaseStudySection.tsx",
@@ -347,7 +350,7 @@ test("every content section is a raised plate with a hover, never a hero", () =>
 });
 
 test("no banner sits above the academy hero", () => {
-  const page = read("src/app/[locale]/academy/page.tsx");
+  const page = read("src/components/pages/AcademyPageView.tsx");
   /* The page opens with its hero: no banner, no bar, no card before it. */
   assert.doesNotMatch(page, /<SiteBanner/, "the academy renders no site banner");
   assert.doesNotMatch(page, /activeBanners\(/, "nothing is resolved to sit above the hero");

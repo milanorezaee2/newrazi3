@@ -40,10 +40,12 @@ export function EnrollProvider({
   items,
   locale,
   children,
+  previewOnly = false,
 }: {
   items: AcademyPickerItem[] | undefined;
   locale: Locale;
   children: React.ReactNode;
+  previewOnly?: boolean;
 }) {
   const [pending, setPending] = useState<{ target: EnrollTarget; source?: string } | null>(null);
 
@@ -56,6 +58,8 @@ export function EnrollProvider({
       }
       const hit = bannerEventTarget(banner, items);
       if (!hit) return { target: null, href: "/academy" };
+      // Read-only preview CTAs link to the detail page; never open a dead registration dialog.
+      if (previewOnly) return { target: null, href: `/academy/${hit.slug}` };
       return {
         target: {
           id: hit.id,
@@ -68,7 +72,7 @@ export function EnrollProvider({
         source,
       };
     },
-    [items],
+    [items, previewOnly],
   );
 
   const value = useMemo<EnrollCtx>(
@@ -76,23 +80,24 @@ export function EnrollProvider({
       items: (items ?? []) as AcademyPickerItem[],
       resolve,
       open: (banner, source) => {
+        if (previewOnly) return;
         const { target } = resolve(banner, source);
         if (target) setPending({ target, source });
       },
     }),
-    [items, resolve],
+    [items, resolve, previewOnly],
   );
 
   return (
     <Context.Provider value={value}>
       {children}
-      <EventEnrollDialog
+      {!previewOnly && <EventEnrollDialog
         target={pending?.target ?? null}
         locale={locale}
         source={pending?.source}
         open={Boolean(pending)}
         onClose={() => setPending(null)}
-      />
+      />}
     </Context.Provider>
   );
 }

@@ -74,11 +74,11 @@ test("the 404 page offers exactly the two destinations the site still has", () =
 });
 
 test("each page links to the other so the two sections form a loop", () => {
-  const portfolio = read("src/app/[locale]/portfolio/page.tsx");
+  const portfolio = read("src/components/pages/PortfolioPageView.tsx");
   assert.match(portfolio, /href\(locale, "\/academy"\)/, "portfolio links to the academy");
   assert.match(portfolio, /<EducationCard item=\{item\}/, "portfolio shows academy courses");
 
-  const academy = read("src/app/[locale]/academy/page.tsx");
+  const academy = read("src/components/pages/AcademyPageView.tsx");
   assert.match(academy, /href\(locale, "\/portfolio"\)/, "academy links to the portfolio");
   assert.match(academy, /<PortfolioCard item=\{work\}/, "academy shows portfolio works");
 });
