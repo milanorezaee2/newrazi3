@@ -80,8 +80,8 @@ The content/asset inventory is limited to local snapshots and checked-in public 
 - [x] Add a read-only staging parity verifier for exact JSONB/ETag comparison; validate it against a local mock server and use it immediately after the staging import (`npm run migration:verify:staging -- --source=deploy/content.json`).
 - [x] Provision a dedicated Supabase staging project and store its URL, project ref, and service-role key in the GitHub `staging` environment; no credentials are committed.
 - [x] Apply the SQL migrations, import `deploy/content.json` insert-only, and verify exact JSONB/ETag parity in GitHub Actions run `50836993165`.
-- [ ] Test concurrent ETag writes in staging before any cutover (`cas-smoke` GitHub workflow operation).
-- [x] Prove the Next server can read public content through the staging adapter using the read-only `next-smoke` GitHub workflow operation; run `50838247903` passed.
+- [x] Test concurrent ETag writes in staging using a unique temporary row; exactly one of two same-ETag writers won and the row was cleaned up in run `50839255953` (`cas-smoke`).
+- [x] Prove the Next server reads public content through the staging adapter using the read-only `next-smoke` operation; run `50838247903` passed. The health endpoint reports Supabase as persistent.
 - [ ] Migrate admin authorization, uploads/storage, email/Google auth, enrollments, media access, live sessions, and other protected operations to Supabase Auth, Storage, Realtime, and Edge Functions with equivalent policies.
 - [ ] Keep public asset URLs and private-media access semantics stable; use compatibility redirects/proxies where necessary.
 - [ ] Test backup restore and rollback from the staging database.

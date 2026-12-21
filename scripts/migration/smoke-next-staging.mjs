@@ -89,8 +89,9 @@ try {
   if (!health?.ok) throw new Error("next_dev_server_not_ready");
 
   const healthBody = await health.json();
-  if (healthBody?.storage?.backend !== "supabase" || healthBody?.storage?.writable !== true) {
-    throw new Error("next_app_did_not_select_staging_supabase");
+  if (healthBody?.storage?.backend !== "supabase" || healthBody?.storage?.writable !== true
+    || healthBody?.storage?.persistent !== true) {
+    throw new Error("next_app_did_not_select_persistent_staging_supabase");
   }
 
   // This known public case-study route forces the Next server to read content
