@@ -68,14 +68,35 @@ async function read(): Promise<AcademyReservation[]> {
   return parsed as AcademyReservation[];
 }
 
+async function mutateSupabaseReservations<T>(
+  mutate: (current: AcademyReservation[]) => { next: AcademyReservation[]; result: T; changed: boolean },
+): Promise<T> {
+  // Ensure legacy state is imported before the versioned CAS loop begins.
+  await read();
+  for (let attempt = 0; attempt < 12; attempt += 1) {
+    // Re-read and re-apply the operation after a conflict. Retrying the same
+    // precomputed array would silently overwrite another instance's update.
+    const versioned = await supabaseState.readVersioned("reservations");
+    if (!versioned) continue;
+    const current = JSON.parse(versioned.json) as AcademyReservation[];
+    if (!Array.isArray(current)) throw new Error("invalid_reservations_store");
+    const outcome = mutate(current);
+    if (!outcome.changed) return outcome.result;
+    if (await supabaseState.compareAndSet(
+      "reservations",
+      versioned.etag,
+      JSON.stringify(outcome.next),
+      stateEtag(outcome.next),
+    )) return outcome.result;
+  }
+  throw new Error("reservation_store_conflict");
+}
+
 async function writeLocal(reservations: AcademyReservation[]) {
   if (supabaseStateEnabled()) {
-    for (let attempt = 0; attempt < 12; attempt += 1) {
-      const current = await supabaseState.read("reservations");
-      const previous = current ? stateEtag(JSON.parse(current) as AcademyReservation[]) : null;
-      if (await supabaseState.compareAndSet("reservations", previous, JSON.stringify(reservations), stateEtag(reservations))) return;
-    }
-    throw new Error("reservation_store_conflict");
+    // Supabase modifications must use mutateSupabaseReservations so every retry
+    // re-evaluates business rules against the latest row.
+    throw new Error("reservation_mutation_required");
   }
   await fs.mkdir(path.dirname(FILE), { recursive: true });
   const temporary = `${FILE}.${process.pid}.${crypto.randomBytes(6).toString("hex")}.tmp`;
@@ -210,7 +231,17 @@ export async function getAllReservations(): Promise<AcademyReservation[]> {
 }
 
 export async function updateReservationStatus(id: string, status: ReservationStatus): Promise<AcademyReservation | null> {
-  if (redisEnabled() && !supabaseStateEnabled()) return updateRedisReservation(id, "status", status);
+  if (supabaseStateEnabled()) {
+    return mutateSupabaseReservations((current) => {
+      const index = current.findIndex((reservation) => reservation.id === id);
+      if (index < 0) return { next: current, result: null, changed: false };
+      const updated = { ...current[index], status };
+      const next = current.slice();
+      next[index] = updated;
+      return { next, result: updated, changed: true };
+    });
+  }
+  if (redisEnabled()) return updateRedisReservation(id, "status", status);
   return withFileLock(async () => {
     const reservations = await read();
     const index = reservations.findIndex((reservation) => reservation.id === id);
@@ -223,7 +254,17 @@ export async function updateReservationStatus(id: string, status: ReservationSta
 }
 
 export async function updateReservationAccess(id: string, accessGranted: boolean): Promise<AcademyReservation | null> {
-  if (redisEnabled() && !supabaseStateEnabled()) return updateRedisReservation(id, "accessGranted", accessGranted);
+  if (supabaseStateEnabled()) {
+    return mutateSupabaseReservations((current) => {
+      const index = current.findIndex((reservation) => reservation.id === id);
+      if (index < 0) return { next: current, result: null, changed: false };
+      const updated = { ...current[index], accessGranted };
+      const next = current.slice();
+      next[index] = updated;
+      return { next, result: updated, changed: true };
+    });
+  }
+  if (redisEnabled()) return updateRedisReservation(id, "accessGranted", accessGranted);
   return withFileLock(async () => {
     const reservations = await read();
     const index = reservations.findIndex((reservation) => reservation.id === id);
@@ -274,7 +315,37 @@ export async function createReservation(input: {
     ...(input.source ? { source: input.source } : {}),
   };
 
-  if (redisEnabled() && !supabaseStateEnabled()) {
+  if (supabaseStateEnabled()) {
+    return mutateSupabaseReservations((reservations) => {
+      const duplicate = reservations.find((existing) =>
+        existing.eventSlug === input.eventSlug &&
+        existing.status !== "cancelled" &&
+        (existing.email.trim().toLowerCase() === email || (input.userId && existing.userId === input.userId)),
+      );
+      if (duplicate) {
+        const updated = {
+          ...duplicate,
+          ...(input.accessGranted ? { accessGranted: true } : {}),
+          ...(input.paymentRequired !== undefined ? { paymentRequired: input.paymentRequired } : {}),
+        };
+        const changed = updated.accessGranted !== duplicate.accessGranted || updated.paymentRequired !== duplicate.paymentRequired;
+        return {
+          next: changed ? reservations.map((existing) => existing.id === duplicate.id ? updated : existing) : reservations,
+          result: updated,
+          changed,
+        };
+      }
+
+      const activeCount = reservations.filter(
+        (existing) => existing.eventSlug === input.eventSlug && existing.status !== "cancelled",
+      ).length;
+      // Courses are self-paced: unlimited seats, no schedule.
+      if (capacity > 0 && activeCount >= capacity) throw new Error("event_full");
+      return { next: [...reservations, reservation], result: reservation, changed: true };
+    });
+  }
+
+  if (redisEnabled()) {
     const { result } = await redisCmd([
       "EVAL", CREATE_RESERVATION_LUA, "1", KEY, JSON.stringify(reservation), String(capacity),
     ]);

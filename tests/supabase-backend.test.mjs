@@ -8,7 +8,8 @@ test("Supabase adapter requires explicit staging target and project host gate", 
   const source = read("src/lib/data/supabase-state.ts");
   assert.match(source, /target !== "staging"/);
   assert.match(source, /SUPABASE_STAGING_PROJECT_REF/);
-  assert.match(source, /host !== `\$\{stagingProjectRef\}\.supabase\.co`/);
+  assert.match(source, /parsed\.hostname !== `\$\{stagingProjectRef\}\.supabase\.co`/);
+  assert.match(source, /parsed\.protocol !== "https:"/);
 });
 
 test("content migrates the legacy backend before the first Supabase write", () => {
@@ -18,12 +19,27 @@ test("content migrates the legacy backend before the first Supabase write", () =
   assert.match(source, /const previousEtag = raw \? storedEtag\(raw\) : null/);
 });
 
-test("users and reservations use CAS retry loops and do not split reads from writes", () => {
+test("Supabase mutations re-apply changes against the latest row after CAS conflicts", () => {
   const users = read("src/lib/data/users.ts");
   const reservations = read("src/lib/data/reservations.ts");
+  const adapter = read("src/lib/data/supabase-state.ts");
+
   assert.match(users, /for \(let attempt = 0; attempt < 12; attempt \+= 1\)/);
-  assert.match(users, /supabaseState\.compareAndSet\("users"/);
+  assert.match(users, /const versioned = await supabaseState\.readVersioned\("users"\)/);
+  assert.match(users, /const outcome = mutate\(current\)/);
+  assert.match(users, /versioned\.etag,[\s\S]*JSON\.stringify\(outcome\.next\)/);
+  assert.match(users, /await mutateAllUsers\(\(current\) =>/);
+
   assert.match(reservations, /for \(let attempt = 0; attempt < 12; attempt \+= 1\)/);
-  assert.match(reservations, /supabaseState\.compareAndSet\("reservations"/);
-  assert.match(reservations, /redisEnabled\(\) && !supabaseStateEnabled\(\)/);
+  assert.match(reservations, /const versioned = await supabaseState\.readVersioned\("reservations"\)/);
+  assert.match(reservations, /const outcome = mutate\(current\)/);
+  assert.match(reservations, /versioned\.etag,[\s\S]*JSON\.stringify\(outcome\.next\)/);
+  assert.match(reservations, /if \(supabaseStateEnabled\(\)\) \{[\s\S]*?return mutateSupabaseReservations/);
+  const create = reservations.slice(reservations.indexOf("export async function createReservation"));
+  assert.ok(create.indexOf("if (supabaseStateEnabled())") < create.indexOf("if (redisEnabled())"));
+
+  // JSONB can reorder object keys, so the CAS filter must use the ETag persisted
+  // in the row rather than recomputing it from the decoded payload.
+  assert.match(adapter, /readVersioned\(key: string\): Promise<\{ json: string; etag: string \} \| null>/);
+  assert.match(adapter, /json: serialize\(row\.state_json\), etag: row\.etag/);
 });

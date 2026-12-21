@@ -11,8 +11,17 @@ function config() {
   const stagingProjectRef = process.env.SUPABASE_STAGING_PROJECT_REF?.trim();
   if (!url || !key || target !== "staging" || !stagingProjectRef) return null;
   try {
-    const host = new URL(url).hostname;
-    if (host !== `${stagingProjectRef}.supabase.co`) return null;
+    const parsed = new URL(url);
+    if (
+      parsed.protocol !== "https:"
+      || parsed.hostname !== `${stagingProjectRef}.supabase.co`
+      || parsed.port !== ""
+      || (parsed.pathname !== "" && parsed.pathname !== "/")
+      || parsed.username !== ""
+      || parsed.password !== ""
+      || parsed.search !== ""
+      || parsed.hash !== ""
+    ) return null;
   } catch {
     return null;
   }
@@ -59,6 +68,10 @@ export const supabaseState = {
   async read(key: string): Promise<string | null> {
     const row = await readRow(key);
     return row ? serialize(row.state_json) : null;
+  },
+  async readVersioned(key: string): Promise<{ json: string; etag: string } | null> {
+    const row = await readRow(key);
+    return row ? { json: serialize(row.state_json), etag: row.etag } : null;
   },
   async write(key: string, json: string, etag: string): Promise<void> {
     const response = await fetch(endpoint(key), {
