@@ -50,15 +50,41 @@ async function checkPage(route, expectedText) {
   assert.match(html, /rel="canonical"/, `${route} should include canonical metadata in initial HTML`);
   if (expectedText) assert.ok(html.includes(expectedText), `${route} should contain its rendered page content`);
   assert.doesNotMatch(html, /SUPABASE_STAGING_SERVICE_ROLE_KEY|test-only-secret/);
+  return html;
 }
 
 try {
   await waitForServer();
-  await checkPage("/", "<title>");
+  await checkPage("/", "پورتفولیو");
   await checkPage("/portfolio", "پورتفولیو");
   await checkPage("/academy", "آکادمی");
   await checkPage("/start", "شروع همکاری");
-  await checkPage("/admin", "پنل مدیریت در پیش‌نمایش فعال نیست");
+  await checkPage("/login", "ورود در پیش‌نمایش فعال نیست");
+  await checkPage("/signup", "ثبت‌نام در پیش‌نمایش فعال نیست");
+  for (const route of ["/admin/fa", "/admin/en", "/admin/fa/login", "/admin/en/login"]) {
+    await checkPage(route, "پنل مدیریت در پیش‌نمایش فعال نیست");
+  }
+
+  const portfolioCategoryRoute = manifest.routes.find((route) => route.startsWith("/portfolio/category/"));
+  if (portfolioCategoryRoute) {
+    const html = await checkPage(portfolioCategoryRoute);
+    assert.match(html, /aria-label="Breadcrumb"/);
+    assert.match(html, /"@type":"CollectionPage"/);
+  }
+  const academyCategoryRoute = manifest.routes.find((route) => route.startsWith("/academy/category/"));
+  if (academyCategoryRoute) {
+    const html = await checkPage(academyCategoryRoute);
+    assert.match(html, /aria-label="Breadcrumb"/);
+    assert.match(html, /"@type":"CollectionPage"/);
+  }
+
+  const adminRoot = await fetch(new URL("/admin?from=smoke", base), { redirect: "manual" });
+  assert.equal(adminRoot.status, 307);
+  assert.equal(adminRoot.headers.get("location"), "/admin/fa?from=smoke");
+
+  const legacyLocale = await fetch(new URL("/fa/portfolio?ref=smoke", base), { redirect: "manual" });
+  assert.equal(legacyLocale.status, 308);
+  assert.equal(legacyLocale.headers.get("location"), "/portfolio?ref=smoke");
   const courseRoute = manifest.routes.find((route) => /^\/academy\/[^/]+$/.test(route));
   if (courseRoute) await checkPage(courseRoute);
 

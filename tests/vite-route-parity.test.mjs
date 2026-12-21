@@ -29,6 +29,17 @@ test("every contracted Next public page route is implemented or deliberately blo
     "admin and admin-login paths are deliberately blocked by the read-only notice");
 });
 
+test("category routes reproduce the Next breadcrumb and collection-page markup while sharing the real catalogue views", () => {
+  assert.match(app, /function PortfolioPreview[\s\S]*<Breadcrumb locale=\{locale\} items=\{/);
+  assert.match(app, /function PortfolioPreview[\s\S]*"@type": "CollectionPage"[\s\S]*numberOfItems: works\.length/);
+  assert.match(app, /function AcademyPreview[\s\S]*<Breadcrumb locale=\{locale\} items=\{/);
+  assert.match(app, /function AcademyPreview[\s\S]*"@type": "CollectionPage"/);
+  assert.match(app, /<PortfolioPageView locale=\{locale\} content=\{PREVIEW_CONTENT\} discipline=\{category \?\? searchParams\.get\("discipline"\)/);
+  assert.match(app, /createAcademyPageModel\(\{[\s\S]*category: category \?\? searchParams\.get\("category"\)/);
+  assert.match(app, /function RootPreview\(\)[\s\S]*return <PortfolioPreview locale="fa" \/>/,
+    "the clean root URL internally renders the portfolio instead of changing the browser URL");
+});
+
 test("invalid public slugs and category paths use the branded not-found view while unported routes remain explicit notices", () => {
   assert.match(app, /if \(category && !PREVIEW_CONTENT\.categories\.some\(\(entry\) => entry\.slug === category\)\) return <NotFoundView \/>/);
   assert.match(app, /const work = PREVIEW_CONTENT\.portfolios\.find\(\(item\) => item\.slug === slug && isStudioPortfolio\(item\) && isPublishedPortfolio\(item\)\)/);

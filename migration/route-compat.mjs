@@ -15,7 +15,7 @@ export function legacyLocaleTarget(pathname) {
   const match = pathname.match(/^\/(fa|en)(?=\/|$)/);
   if (!match) return null;
   const rest = pathname.slice(match[0].length) || "/";
-  return rest === "/" ? "/portfolio" : rest;
+  return rest === "/" ? "/" : rest;
 }
 
 /** Match the retired public-section redirects in next.config.ts, including nested legacy URLs. */

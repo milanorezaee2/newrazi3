@@ -9,7 +9,7 @@ test("the Vite shell uses an isolated provider and read-only enrollment context"
   assert.match(app, /const previewOnly = !STAGING_API_ENABLED/);
   assert.match(app, /<AppProviders locale="fa" previewOnly=\{previewOnly\}>/);
   assert.match(app, /<EnrollProvider items=\{PREVIEW_CONTENT\.education\} locale="fa" previewOnly=\{previewOnly\}>/);
-  assert.match(app, /STAGING_API_ENABLED && location\.pathname\.startsWith\("\/admin"\)/);
+  assert.ok(app.includes('STAGING_API_ENABLED && /^\\/admin(?:\\/|$)/.test(location.pathname)'));
   assert.match(app, /<AcademyPageView model=\{model\} previewOnly \/>/);
   assert.match(app, /<AcademyDetailView model=\{model\} previewOnly \/>/);
   assert.match(app, /<PagePopups banners=\{PREVIEW_CONTENT\.banners\} locale="fa" \/>/);

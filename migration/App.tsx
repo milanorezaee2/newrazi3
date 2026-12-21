@@ -20,6 +20,8 @@ import { legacyLocaleTarget, retiredPublicTarget } from "./route-compat.mjs";
 import { resolvePreviewMetadata } from "./preview-metadata";
 import { publicEducationItems } from "@/lib/academy/publication";
 import { isPublishedPortfolio, isStudioPortfolio } from "@/lib/artist/portfolio";
+import { absoluteUrl, breadcrumbLd, categoryPath, url as siteUrl } from "@/lib/seo/urls";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { dictionaries } from "@/lib/i18n/dictionary";
 import type { Locale } from "@/lib/i18n/types";
 
@@ -87,10 +89,38 @@ function PortfolioPreview({ locale }: { locale: Locale }) {
   const [searchParams] = useSearchParams();
   const { category } = useParams();
   if (category && !PREVIEW_CONTENT.categories.some((entry) => entry.slug === category)) return <NotFoundView />;
+  const categoryEntry = category ? PREVIEW_CONTENT.categories.find((entry) => entry.slug === category) : null;
+  const categoryName = categoryEntry?.name[locale] || categoryEntry?.name.fa || "";
+  const categoryDescription = categoryEntry?.description?.[locale] || categoryEntry?.description?.fa || "";
+  const categoryHref = categoryEntry ? siteUrl(locale, categoryPath("portfolio", categoryEntry.slug)) : "";
+  const works = categoryEntry
+    ? PREVIEW_CONTENT.portfolios.filter((item) => isStudioPortfolio(item) && isPublishedPortfolio(item) && item.categoryId === categoryEntry.id)
+    : [];
+  const crumbs = [
+    { label: dictionaries[locale].nav.home, path: "/" },
+    { label: dictionaries[locale].nav.portfolio, path: "/portfolio" },
+    { label: categoryName },
+  ];
   return (
-    <Suspense fallback={<div className="container-x py-24 text-center text-foreground-secondary">در حال بارگذاری…</div>}>
-      <PortfolioPageView locale={locale} content={PREVIEW_CONTENT} discipline={category ?? searchParams.get("discipline") ?? undefined} previewOnly />
-    </Suspense>
+    <>
+      {categoryEntry && <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(crumbs, locale)) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org", "@type": "CollectionPage", name: categoryName,
+          description: categoryDescription, url: absoluteUrl(categoryHref), numberOfItems: works.length,
+        }) }} />
+        <div className="container-x pt-[calc(var(--header-h-compact)+1rem)]">
+          <Breadcrumb locale={locale} items={[
+            { label: dictionaries[locale].nav.home, href: siteUrl(locale, "/") },
+            { label: dictionaries[locale].nav.portfolio, href: siteUrl(locale, "/portfolio") },
+            { label: categoryName },
+          ]} />
+        </div>
+      </>}
+      <Suspense fallback={<div className="container-x py-24 text-center text-foreground-secondary">در حال بارگذاری…</div>}>
+        <PortfolioPageView locale={locale} content={PREVIEW_CONTENT} discipline={category ?? searchParams.get("discipline") ?? undefined} previewOnly />
+      </Suspense>
+    </>
   );
 }
 
@@ -109,18 +139,44 @@ function PortfolioDetailPreview() {
 function AcademyPreview() {
   const [searchParams] = useSearchParams();
   const { category } = useParams();
-  if (category && !PREVIEW_CONTENT.categories.some((entry) => entry.slug === category)) return <NotFoundView />;
+  const locale: Locale = "fa";
+  const categoryEntry = category ? PREVIEW_CONTENT.categories.find((entry) => entry.slug === category) : null;
+  if (category && !categoryEntry) return <NotFoundView />;
+  const categoryName = categoryEntry?.name[locale] || categoryEntry?.name.fa || "";
+  const categoryDescription = categoryEntry?.description?.[locale] || categoryEntry?.description?.fa || "";
+  const categoryHref = categoryEntry ? siteUrl(locale, categoryPath("academy", categoryEntry.slug)) : "";
+  const crumbs = [
+    { label: dictionaries[locale].nav.home, path: "/" },
+    { label: dictionaries[locale].nav.education, path: "/academy" },
+    { label: categoryName },
+  ];
   const model = createAcademyPageModel({
-    locale: "fa",
+    locale,
     site: PREVIEW_CONTENT,
     category: category ?? searchParams.get("category") ?? undefined,
     reservations: [],
     session: null,
   });
   return (
-    <Suspense fallback={<div className="container-x py-24 text-center text-foreground-secondary">در حال بارگذاری…</div>}>
-      <AcademyPageView model={model} previewOnly />
-    </Suspense>
+    <>
+      {categoryEntry && <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(crumbs, locale)) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org", "@type": "CollectionPage", name: categoryName,
+          description: categoryDescription, url: absoluteUrl(categoryHref),
+        }) }} />
+        <div className="container-x pt-[calc(var(--header-h-compact)+1rem)]">
+          <Breadcrumb locale={locale} items={[
+            { label: dictionaries[locale].nav.home, href: siteUrl(locale, "/") },
+            { label: dictionaries[locale].nav.education, href: siteUrl(locale, "/academy") },
+            { label: categoryName },
+          ]} />
+        </div>
+      </>}
+      <Suspense fallback={<div className="container-x py-24 text-center text-foreground-secondary">در حال بارگذاری…</div>}>
+        <AcademyPageView model={model} previewOnly />
+      </Suspense>
+    </>
   );
 }
 
@@ -145,7 +201,7 @@ function AcademyDetailPreview() {
 function AcademyLivePreview() {
   const { slug = "" } = useParams();
   const item = publicEducationItems(PREVIEW_CONTENT.education).find((entry) => entry.slug === slug);
-  if (!item) return <NotFoundView />;
+  if (!item || (item.type !== "webinar" && item.type !== "workshop")) return <NotFoundView />;
   const model = createAcademyLiveModel({ locale: "fa", item, reservations: [], session: null });
   return (
     <Suspense fallback={<div className="container-x py-24 text-center text-foreground-secondary">در حال بارگذاری…</div>}>
@@ -155,11 +211,8 @@ function AcademyLivePreview() {
 }
 
 function RootPreview() {
-  const location = useLocation();
-  const navigate = useNavigate();
-  useEffect(() => {
-    navigate(`/portfolio${location.search}${location.hash}`, { replace: true });
-  }, [location.hash, location.search, navigate]);
+  // Next rewrites `/` internally to the Persian portfolio while keeping the
+  // browser URL at `/`; only legacy filter queries get an HTTP redirect.
   return <PortfolioPreview locale="fa" />;
 }
 
@@ -185,8 +238,8 @@ function StagingAuthPage({ mode }: { mode: "login" | "signup" }) {
   );
 }
 
-function StagingAdminLogin() {
-  const params = useMemo(() => Promise.resolve({ locale: "fa" }), []);
+function StagingAdminLogin({ locale }: { locale: Locale }) {
+  const params = useMemo(() => Promise.resolve({ locale }), [locale]);
   return (
     <Suspense fallback={<div className="min-h-dvh grid place-items-center">در حال بارگذاری…</div>}>
       <AdminLoginPage params={params} />
@@ -194,13 +247,13 @@ function StagingAdminLogin() {
   );
 }
 
-function StagingAdminRoutes({ metadata }: { metadata: ReturnType<typeof resolvePreviewMetadata> }) {
+function StagingAdminRoutes({ metadata, locale }: { metadata: ReturnType<typeof resolvePreviewMetadata>; locale: Locale }) {
   return (
-    <AppProviders locale="fa">
+    <AppProviders locale={locale}>
       <PreviewDocumentMetadata metadata={metadata} />
       <Routes>
         <Route path="/admin" element={<AdminRootPreview />} />
-        <Route path="/admin/:locale/login" element={<StagingAdminLogin />} />
+        <Route path="/admin/:locale/login" element={<StagingAdminLogin locale={locale} />} />
         <Route path="/admin/:locale" element={<Suspense fallback={<div className="min-h-dvh grid place-items-center">در حال بارگذاری…</div>}><AdminApp loginDisabled={false} /></Suspense>} />
         <Route path="/admin/:locale/*" element={<Suspense fallback={<div className="min-h-dvh grid place-items-center">در حال بارگذاری…</div>}><AdminApp loginDisabled={false} /></Suspense>} />
         <Route path="/admin/*" element={<AdminPreviewNotice />} />
@@ -217,8 +270,9 @@ export function PreviewShell() {
   const footerBanner = activeBanners(PREVIEW_CONTENT.banners, { scope: "all" }, { limit: 20 })
     .filter((banner) => banner.placement === "footer")
     .slice(0, 1);
-  if (STAGING_API_ENABLED && location.pathname.startsWith("/admin")) {
-    return <StagingAdminRoutes metadata={metadata} />;
+  if (STAGING_API_ENABLED && /^\/admin(?:\/|$)/.test(location.pathname)) {
+    const adminLocale: Locale = location.pathname.match(/^\/admin\/en(?:\/|$)/) ? "en" : "fa";
+    return <StagingAdminRoutes metadata={metadata} locale={adminLocale} />;
   }
   const previewOnly = !STAGING_API_ENABLED;
   return (

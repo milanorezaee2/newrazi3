@@ -14,7 +14,10 @@ function safeSlug(value) {
 }
 
 export function collectStaticRoutes(content) {
-  const routes = new Set(["/", "/portfolio", "/start", "/academy", "/login", "/signup", "/admin"]);
+  const routes = new Set([
+    "/", "/portfolio", "/start", "/academy", "/login", "/signup",
+    "/admin", "/admin/fa", "/admin/en", "/admin/fa/login", "/admin/en/login",
+  ]);
   for (const category of content.categories ?? []) {
     if (!safeSlug(category.slug)) continue;
     routes.add(`/portfolio/category/${category.slug}`);
