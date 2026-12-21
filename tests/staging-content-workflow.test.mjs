@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 const workflow = readFileSync(".github/workflows/staging-content-migration.yml", "utf8");
 const importer = readFileSync("scripts/migration/import-content-to-supabase.mjs", "utf8");
+const nextSmoke = readFileSync("scripts/migration/smoke-next-staging.mjs", "utf8");
 
 test("staging content migration runs only by dispatch and defaults to a read-only dry run", () => {
   assert.match(workflow, /workflow_dispatch:/);
@@ -21,4 +22,13 @@ test("staging writes are explicit, insert-only, and followed by read-only verifi
   assert.match(importer, /parsedUrl\.hostname !== `\$\{projectRef\}\.supabase\.co`/);
   assert.match(importer, /\.from\("rosie_admin_state"\)\.insert\(/);
   assert.doesNotMatch(importer, /\.upsert\(/);
+});
+
+test("Next.js staging smoke test is read-only and checks the active Supabase backend", () => {
+  assert.match(workflow, /- next-smoke/);
+  assert.match(workflow, /inputs\.operation == 'next-smoke'[\s\S]*?smoke-next-staging\.mjs/);
+  assert.match(nextSmoke, /SUPABASE_TARGET_ENV: "staging"/);
+  assert.match(nextSmoke, /storage\?\.backend !== "supabase"/);
+  assert.match(nextSmoke, /GET-only/);
+  assert.doesNotMatch(nextSmoke, /method:\s*["'](?:POST|PUT|PATCH|DELETE)["']/);
 });

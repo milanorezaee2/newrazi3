@@ -11,6 +11,7 @@ on:
           - dry-run
           - import
           - verify
+          - next-smoke
         default: dry-run
 
 permissions:
@@ -70,3 +71,7 @@ jobs:
       - name: Verify imported staging content
         if: inputs.operation == 'import' || inputs.operation == 'verify'
         run: npm run migration:verify:staging -- --source=deploy/content.json
+
+      - name: Check Next.js server reads staging content
+        if: inputs.operation == 'next-smoke'
+        run: node scripts/migration/smoke-next-staging.mjs
