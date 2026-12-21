@@ -12,10 +12,11 @@ test("Supabase adapter requires explicit staging target and project host gate", 
   assert.match(source, /parsed\.protocol !== "https:"/);
 });
 
-test("content migrates the legacy backend before the first Supabase write", () => {
+test("an empty Supabase content store fails closed and never imports legacy data during reads", () => {
   const source = read("src/lib/data/store.ts");
-  assert.match(source, /const legacy = redis\.enabled\(\) \? await redis\.read\(\) : await file\.read\(\)/);
-  assert.match(source, /supabase\.compareAndSet\(null, serialized, etag\)/);
+  const contentRead = source.slice(source.indexOf("export async function getContentWithEtag"), source.indexOf("export async function getContent()"));
+  assert.match(contentRead, /if \(!remote\)[\s\S]*throw new Error\("supabase_content_not_imported"\)/);
+  assert.doesNotMatch(contentRead, /redis\.read\(|file\.read\(|supabase\.compareAndSet\(/);
   assert.match(source, /const previousEtag = raw \? storedEtag\(raw\) : null/);
 });
 

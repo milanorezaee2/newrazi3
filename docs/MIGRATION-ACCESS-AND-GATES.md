@@ -7,6 +7,8 @@ This checklist records prerequisites for the remaining work. It contains no cred
 - Run the Vite and Next checks, route/content contract tests, isolated preview smoke tests, and staging-tool mock tests.
 - Improve shared route/page parity only when it preserves Next production behavior and keeps the Vite preview on the sanitized local snapshot.
 - Keep API, auth, enrollment, private-media, admin, and live-event actions disabled in Vite until their staging implementations pass parity and security checks.
+- In a clean checkout without the ignored owner-controlled pre-migration JSON backups, local migration tests verify the tracked deploy-content slice only. They do not establish parity with the missing live-content backup; provide both backups in the local workspace to run the complete inventory comparison.
+- The server-side Supabase content adapter now fails closed when its `content` row is absent. It does not seed from Redis/local files on a read; staging data must be inserted through the explicit staging-only importer and then verified before the app is pointed at it.
 
 ## External prerequisites
 

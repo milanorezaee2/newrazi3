@@ -425,16 +425,12 @@ function contentFromRaw(raw: string | null): [SiteContent, string] {
 export async function getContentWithEtag(): Promise<[SiteContent, string]> {
   if (storeBackendName() === "supabase") {
     const remote = await supabase.read();
-    if (remote) return contentFromRaw(remote);
-
-    // First Supabase read: preserve the existing Redis/file document and copy it
-    // once, rather than silently starting from seed content.
-    const legacy = redis.enabled() ? await redis.read() : await file.read();
-    const [content] = contentFromRaw(legacy);
-    const etag = makeEtag(JSON.stringify(content, null, 2));
-    const serialized = JSON.stringify({ etag, data: content } satisfies Envelope);
-    if (await supabase.compareAndSet(null, serialized, etag)) return [content, etag];
-    return contentFromRaw(await supabase.read());
+    if (!remote) {
+      // Import is an explicit, staging-only operator action. Never copy local or
+      // legacy-store content into Supabase as a side effect of a page/API read.
+      throw new Error("supabase_content_not_imported");
+    }
+    return contentFromRaw(remote);
   }
   return contentFromRaw(await backend().read());
 }

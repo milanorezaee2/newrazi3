@@ -1,0 +1,24 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const workflow = readFileSync(".github/workflows/staging-content-migration.yml", "utf8");
+const importer = readFileSync("scripts/migration/import-content-to-supabase.mjs", "utf8");
+
+test("staging content migration runs only by dispatch and defaults to a read-only dry run", () => {
+  assert.match(workflow, /workflow_dispatch:/);
+  assert.doesNotMatch(workflow, /^\s+(?:push|pull_request|schedule):/m);
+  assert.match(workflow, /default: dry-run/);
+  assert.match(workflow, /environment: staging/);
+  assert.match(workflow, /permissions:\n  contents: read/);
+});
+
+test("staging writes are explicit, insert-only, and followed by read-only verification", () => {
+  assert.match(workflow, /inputs\.operation == 'import'[\s\S]*?--apply/);
+  assert.match(workflow, /inputs\.operation == 'import' \|\| inputs\.operation == 'verify'[\s\S]*?migration:verify:staging/);
+  assert.match(workflow, /SUPABASE_STAGING_PROJECT_REF/);
+  assert.match(importer, /SUPABASE_STAGING_PROJECT_REF/);
+  assert.match(importer, /parsedUrl\.hostname !== `\$\{projectRef\}\.supabase\.co`/);
+  assert.match(importer, /\.from\("rosie_admin_state"\)\.insert\(/);
+  assert.doesNotMatch(importer, /\.upsert\(/);
+});

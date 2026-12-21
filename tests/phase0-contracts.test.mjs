@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { collectMediaReferenceInventory } from "../scripts/migration/media-reference-inventory.mjs";
 import { collectRouteBehaviorContract } from "../scripts/migration/route-behavior-contract.mjs";
 
@@ -18,13 +18,30 @@ test("legacy redirects, locale handling, filters, and middleware exclusions are 
 
 test("data-referenced media inventory resolves local public paths and redacts private values", () => {
   const contract = readJson("docs/media-reference-inventory.json");
-  assert.deepEqual(collectMediaReferenceInventory(), contract);
-  assert.ok(contract.inputSources.some((source) => source.label === "live-content-local-backup"));
-  assert.ok(contract.inputSources.some((source) => source.label === "deploy-content-local-backup"));
-  assert.ok(contract.references.length > 0);
-  assert.ok(contract.references.some((entry) => entry.resolution === "resolved-in-public"));
-  assert.ok(contract.references.every((entry) => !/[?&](?:token|key|secret|signature)=/i.test(entry.reference)));
-  assert.ok(contract.references.every((entry) => entry.kind !== "private_storage_key" || entry.reference.startsWith("<redacted")));
-  assert.equal(contract.remoteProductionStorageInspected, false);
-  assert.ok(contract.workspaceRuntimeDirectories.every((entry) => entry.present === false));
+  const actual = collectMediaReferenceInventory();
+  const localBackupPaths = [
+    "data/content.pre-vite-supabase.json",
+    "data/deploy-content.pre-vite-supabase.json",
+  ];
+  if (localBackupPaths.every(existsSync)) {
+    // The complete pinned inventory includes ignored local backups when the owner has supplied them.
+    assert.deepEqual(actual, contract);
+    assert.ok(contract.inputSources.some((source) => source.label === "live-content-local-backup"));
+    assert.ok(contract.inputSources.some((source) => source.label === "deploy-content-local-backup"));
+  } else {
+    // Those backups are intentionally not committed. In a clean checkout, still
+    // verify the reproducible tracked-deploy slice rather than failing on data
+    // that is unavailable to CI or a fresh migration workspace.
+    const tracked = (inventory) => ({
+      source: inventory.inputSources.filter((entry) => entry.label === "tracked-deploy-content"),
+      references: inventory.references.filter((entry) => entry.source === "tracked-deploy-content"),
+    });
+    assert.deepEqual(tracked(actual), tracked(contract));
+  }
+  assert.ok(actual.references.length > 0);
+  assert.ok(actual.references.some((entry) => entry.resolution === "resolved-in-public"));
+  assert.ok(actual.references.every((entry) => !/[?&](?:token|key|secret|signature)=/i.test(entry.reference)));
+  assert.ok(actual.references.every((entry) => entry.kind !== "private_storage_key" || entry.reference.startsWith("<redacted")));
+  assert.equal(actual.remoteProductionStorageInspected, false);
+  assert.ok(actual.workspaceRuntimeDirectories.every((entry) => entry.present === false));
 });

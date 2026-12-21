@@ -28,6 +28,8 @@ test("content importer is dry-run by default, staging-only, and never upserts ov
   assert.match(importer, /SUPABASE_MIGRATION_TARGET !== "staging"/);
   assert.match(importer, /SUPABASE_STAGING_URL/);
   assert.match(importer, /SUPABASE_STAGING_SERVICE_ROLE_KEY/);
+  assert.match(importer, /SUPABASE_STAGING_PROJECT_REF/);
+  assert.match(importer, /parsedUrl\.hostname !== `\$\{projectRef\}\.supabase\.co`/);
   assert.match(importer, /\.insert\(/);
   assert.doesNotMatch(importer, /\.upsert\(/);
 

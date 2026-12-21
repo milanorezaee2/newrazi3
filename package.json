@@ -11,6 +11,7 @@
     "build:vite": "vite --config vite.config.mts build",
     "preview:vite": "vite --config vite.config.mts preview --host 0.0.0.0",
     "migration:contracts": "node scripts/migration/update-phase0-contracts.mjs",
+    "migration:import:staging": "node scripts/migration/import-content-to-supabase.mjs",
     "migration:verify:staging": "node scripts/migration/verify-staging-content.mjs",
     "prebuild": "node scripts/preserve-data.mjs --snapshot && node scripts/prepare-deploy.mjs",
     "build": "next build",
