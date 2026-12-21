@@ -93,21 +93,21 @@ try {
 } catch {
   stop("approved source is not valid JSON");
 }
-const envelope = parsed && typeof parsed === "object" && typeof parsed.etag === "string"
+const sourceEnvelope = parsed && typeof parsed === "object" && typeof parsed.etag === "string"
   && parsed.data && typeof parsed.data === "object" && !Array.isArray(parsed.data);
-const expectedData = envelope ? parsed.data : parsed;
+const expectedData = sourceEnvelope ? parsed.data : parsed;
 if (!expectedData || typeof expectedData !== "object" || Array.isArray(expectedData)) stop("source document must be a JSON object");
 const expectedEtag = createHash("sha1").update(JSON.stringify(expectedData, null, 2)).digest("hex").slice(0, 16);
-if (envelope && parsed.etag !== expectedEtag) stop("source envelope ETag does not match its content");
+if (sourceEnvelope && parsed.etag !== expectedEtag) stop("source envelope ETag does not match its content");
 const sourceSha256 = createHash("sha256").update(raw).digest("hex");
 const collectionCounts = Object.fromEntries(
   Object.entries(expectedData).filter(([, value]) => Array.isArray(value)).map(([key, value]) => [key, value.length]),
 );
 
-target.pathname = "/rest/v1/site_content_store";
+target.pathname = "/rest/v1/rosie_admin_state";
 target.search = "";
-target.searchParams.set("id", "eq.primary");
-target.searchParams.set("select", "id,etag,data");
+target.searchParams.set("state_key", "eq.content");
+target.searchParams.set("select", "state_key,etag,state_json");
 let response;
 try {
   response = await fetch(target, {
@@ -127,12 +127,17 @@ try {
 } catch {
   stop("staging response was not valid JSON");
 }
-if (!Array.isArray(rows) || rows.length !== 1 || rows[0]?.id !== "primary") {
-  stop("staging must contain exactly one primary content row before parity can be confirmed");
+if (!Array.isArray(rows) || rows.length !== 1 || rows[0]?.state_key !== "content") {
+  stop("staging must contain exactly one content state row before parity can be confirmed");
 }
 const row = rows[0];
-const differences = differencePaths(canonical(expectedData), canonical(row.data));
-const etagMatches = row.etag === expectedEtag;
+const envelope = row.state_json;
+if (!envelope || typeof envelope !== "object" || Array.isArray(envelope)
+  || !envelope.data || typeof envelope.data !== "object" || Array.isArray(envelope.data)) {
+  stop("staging content state has an invalid envelope");
+}
+const differences = differencePaths(canonical(expectedData), canonical(envelope.data));
+const etagMatches = row.etag === expectedEtag && envelope.etag === expectedEtag;
 if (differences.length || !etagMatches) {
   console.error(JSON.stringify({
     mode: "read-only staging parity check",

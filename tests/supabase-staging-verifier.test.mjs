@@ -16,7 +16,7 @@ function executeAgainst(row) {
   return new Promise((resolve, reject) => {
     const server = createServer((request, response) => {
       assert.equal(request.method, "GET", "the parity verifier must never write");
-      assert.match(request.url, /^\/rest\/v1\/site_content_store\?id=eq\.primary&select=id%2Cetag%2Cdata$/);
+      assert.match(request.url, /^\/rest\/v1\/rosie_admin_state\?state_key=eq\.content&select=state_key%2Cetag%2Cstate_json$/);
       assert.equal(request.headers.apikey, "local-test-key");
       assert.equal(request.headers.authorization, "Bearer local-test-key");
       response.setHeader("Content-Type", "application/json");
@@ -46,7 +46,7 @@ function executeAgainst(row) {
 }
 
 test("staging parity verifier is read-only and accepts an exact row from a local test server", async () => {
-  const result = await executeAgainst({ id: "primary", etag: expectedEtag, data: expectedData });
+  const result = await executeAgainst({ state_key: "content", etag: expectedEtag, state_json: { etag: expectedEtag, data: expectedData } });
   assert.equal(result.status, 0, result.stderr);
   const summary = JSON.parse(result.stdout);
   assert.equal(summary.mode, "read-only staging parity check");
@@ -58,7 +58,7 @@ test("staging parity verifier is read-only and accepts an exact row from a local
 
 test("staging parity verifier fails safely on content mismatch without printing content values", async () => {
   const changed = { ...expectedData, __testMismatch: "must-not-be-logged" };
-  const result = await executeAgainst({ id: "primary", etag: "wrong-etag", data: changed });
+  const result = await executeAgainst({ state_key: "content", etag: "wrong-etag", state_json: { etag: "wrong-etag", data: changed } });
   assert.equal(result.status, 1);
   assert.match(result.stderr, /etagMatches/);
   assert.match(result.stderr, /differencePaths/);

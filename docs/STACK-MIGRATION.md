@@ -75,7 +75,7 @@ The content/asset inventory is limited to local snapshots and checked-in public 
 - [ ] Complete browser-level visual and interaction comparison for every route, responsive breakpoint, image crop, focus flow, and reduced-motion setting; HTTP smoke checks are not a substitute.
 
 ### Phase 3 — Supabase data, auth, and server capabilities
-- [x] Add a private JSONB content-store schema with row-level security and atomic ETag compare-and-set (`supabase/migrations/202612180001_site_content_store.sql`).
+- [x] Reuse the existing server-side `rosie_admin_state` JSONB/CAS table as the single store for content, users, and reservations; the staging import and parity tools target the `content` state key rather than creating a second content table.
 - [x] Add an explicit-source, staging-only importer that defaults to dry-run and uses insert-only semantics; its dry-run was verified against the backed-up live content.
 - [x] Add a read-only staging parity verifier for exact JSONB/ETag comparison; validate it against a local mock server only and ensure mismatches report paths, not content values (`npm run migration:verify:staging -- --source=...`). It has not contacted Supabase; running it requires the dedicated staging variables and remains gated on staging provisioning.
 - [ ] Provision a dedicated Supabase staging project using secure environment values (never commit service-role keys or ask for them in chat).

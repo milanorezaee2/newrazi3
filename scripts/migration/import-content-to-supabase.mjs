@@ -85,6 +85,12 @@ const supabase = createClient(supabaseUrl, serviceRoleKey, {
 });
 
 // INSERT (never upsert) refuses to overwrite a record already in the target.
-const { error } = await supabase.from("site_content_store").insert({ id: "primary", etag, data });
+// This is the same state row used by the server adapter; do not create a second
+// content table with a separate source of truth.
+const { error } = await supabase.from("rosie_admin_state").insert({
+  state_key: "content",
+  state_json: { etag, data },
+  etag,
+});
 if (error) fail(`staging insert failed (${error.code ?? "supabase_error"}); no overwrite was attempted`);
-console.log("Content copied to the empty staging table. Source files remain untouched.");
+console.log("Content copied to the empty staging state key. Source files remain untouched.");

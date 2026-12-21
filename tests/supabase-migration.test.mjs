@@ -3,17 +3,24 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 
-const migration = readFileSync("supabase/migrations/202612180001_site_content_store.sql", "utf8");
+const migration = readFileSync("supabase/migrations/20261221170000_create_rosie_admin_state.sql", "utf8");
+const hardeningMigration = readFileSync("supabase/migrations/20261221180000_restrict_rosie_admin_state.sql", "utf8");
 const importer = readFileSync("scripts/migration/import-content-to-supabase.mjs", "utf8");
+const verifier = readFileSync("scripts/migration/verify-staging-content.mjs", "utf8");
 
-test("the first Supabase schema keeps the full content document private and supports atomic ETag writes", () => {
-  assert.match(migration, /data jsonb not null/);
+test("content import shares the server adapter state table and restricts it to trusted server access", () => {
+  assert.match(migration, /create table if not exists public\.rosie_admin_state/i);
+  assert.match(migration, /state_key text primary key/i);
+  assert.match(migration, /state_json jsonb not null/i);
   assert.match(migration, /enable row level security/i);
-  assert.match(migration, /revoke all on table public\.site_content_store from public, anon, authenticated/i);
-  assert.match(migration, /grant select, insert, update, delete on table public\.site_content_store to service_role/i);
-  assert.match(migration, /compare_and_set_site_content/);
-  assert.match(migration, /for update/i);
-  assert.match(migration, /revoke all on function .* from public, anon, authenticated/i);
+  assert.match(hardeningMigration, /revoke all on table public\.rosie_admin_state from public, anon, authenticated/i);
+  assert.match(hardeningMigration, /grant select, insert, update, delete on table public\.rosie_admin_state to service_role/i);
+  assert.match(importer, /from\("rosie_admin_state"\)/);
+  assert.match(importer, /state_key: "content"/);
+  assert.match(importer, /state_json: \{ etag, data \}/);
+  assert.match(verifier, /rest\/v1\/rosie_admin_state/);
+  assert.match(verifier, /searchParams\.set\("state_key", "eq\.content"\)/);
+  assert.doesNotMatch(importer + verifier, /site_content_store/);
 });
 
 test("content importer is dry-run by default, staging-only, and never upserts over existing content", () => {
