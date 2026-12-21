@@ -16,7 +16,7 @@ test("Vite header and footer read the same sanitized saved settings as the Next 
   assert.match(app, /banner\.placement === "footer"/);
   assert.match(app, /<SiteBanner key=\{banner\.id\} banner=\{banner\} locale="fa" surface="footer" \/>/);
   assert.ok(app.indexOf("<SiteBanner key=") < app.indexOf("<Footer"), "footer banner precedes the footer itself");
-  assert.match(app, /<EnrollProvider items=\{PREVIEW_CONTENT\.education\} locale="fa" previewOnly>/);
+  assert.match(app, /<EnrollProvider items=\{PREVIEW_CONTENT\.education\} locale="fa" previewOnly=\{previewOnly\}>/);
   assert.match(app, /settings=\{PREVIEW_CONTENT\.footerContent\}/);
   assert.match(app, /contact=\{PREVIEW_CONTENT\.contact\}/);
   assert.match(app, /portfolioCategories=\{footerCategories\.portfolio\}/);

@@ -1,6 +1,6 @@
 import { createPortfolioPreviewContentFromDocument } from "./create-portfolio-preview-content.mjs";
 
-function stagingConfiguration(env) {
+export function stagingSupabaseCredentials(env = process.env) {
   const target = env.SUPABASE_MIGRATION_TARGET?.trim().toLowerCase();
   const ref = env.SUPABASE_STAGING_PROJECT_REF?.trim();
   const rawUrl = env.SUPABASE_STAGING_URL?.trim();
@@ -17,12 +17,12 @@ function stagingConfiguration(env) {
     || (url.pathname !== "" && url.pathname !== "/")
     || url.username || url.password || url.search || url.hash
   ) throw new Error("staging_preview_target_mismatch");
-  return { url: url.origin, key };
+  return { url: url.origin, key, projectRef: ref };
 }
 
 /** Read only the staging content row, validate the exact staging host, then strip private data. */
 export async function readStagingPreviewContent({ env = process.env, fetchImpl = fetch } = {}) {
-  const { url, key } = stagingConfiguration(env);
+  const { url, key } = stagingSupabaseCredentials(env);
   const endpoint = new URL(`${url}/rest/v1/rosie_admin_state`);
   endpoint.searchParams.set("state_key", "eq.content");
   endpoint.searchParams.set("select", "state_json");

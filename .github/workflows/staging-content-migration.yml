@@ -13,6 +13,7 @@ on:
           - verify
           - next-smoke
           - vite-smoke
+          - vite-api-smoke
           - cas-smoke
         default: dry-run
 
@@ -33,6 +34,9 @@ jobs:
       SUPABASE_STAGING_URL: ${{ secrets.SUPABASE_STAGING_URL }}
       SUPABASE_STAGING_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_STAGING_SERVICE_ROLE_KEY }}
       SUPABASE_STAGING_PROJECT_REF: ${{ vars.SUPABASE_STAGING_PROJECT_REF }}
+      STAGING_AUTH_SECRET: ${{ secrets.STAGING_AUTH_SECRET }}
+      STAGING_ADMIN_EMAIL: ${{ secrets.STAGING_ADMIN_EMAIL }}
+      STAGING_ADMIN_PASSWORD: ${{ secrets.STAGING_ADMIN_PASSWORD }}
     steps:
       - name: Check out selected branch
         uses: actions/checkout@v4
@@ -87,6 +91,13 @@ jobs:
       - name: Smoke test the read-only Vite staging build
         if: inputs.operation == 'vite-smoke'
         run: node scripts/migration/smoke-vite-preview.mjs
+
+      - name: Smoke test Vite staging API reads
+        if: inputs.operation == 'vite-api-smoke'
+        env:
+          VITE_PREVIEW_CONTENT_SOURCE: staging
+          VITE_API_MODE: staging
+        run: node scripts/migration/smoke-vite-api-staging.mjs
 
       - name: Test staging ETag compare-and-set concurrency
         if: inputs.operation == 'cas-smoke'

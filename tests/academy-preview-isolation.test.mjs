@@ -6,8 +6,10 @@ const read = (path) => fs.readFileSync(path, "utf8");
 
 test("the Vite shell uses an isolated provider and read-only enrollment context", () => {
   const app = read("migration/App.tsx");
-  assert.match(app, /<AppProviders locale="fa" previewOnly>/);
-  assert.match(app, /<EnrollProvider items=\{PREVIEW_CONTENT\.education\} locale="fa" previewOnly>/);
+  assert.match(app, /const previewOnly = !STAGING_API_ENABLED/);
+  assert.match(app, /<AppProviders locale="fa" previewOnly=\{previewOnly\}>/);
+  assert.match(app, /<EnrollProvider items=\{PREVIEW_CONTENT\.education\} locale="fa" previewOnly=\{previewOnly\}>/);
+  assert.match(app, /STAGING_API_ENABLED && location\.pathname\.startsWith\("\/admin"\)/);
   assert.match(app, /<AcademyPageView model=\{model\} previewOnly \/>/);
   assert.match(app, /<AcademyDetailView model=\{model\} previewOnly \/>/);
   assert.match(app, /<PagePopups banners=\{PREVIEW_CONTENT\.banners\} locale="fa" \/>/);

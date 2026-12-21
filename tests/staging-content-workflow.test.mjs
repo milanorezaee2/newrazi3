@@ -7,6 +7,8 @@ const importer = readFileSync("scripts/migration/import-content-to-supabase.mjs"
 const nextSmoke = readFileSync("scripts/migration/smoke-next-staging.mjs", "utf8");
 const casSmoke = readFileSync("scripts/migration/smoke-supabase-cas.mjs", "utf8");
 const viteStagingReader = readFileSync("scripts/migration/read-staging-preview-content.mjs", "utf8");
+const viteApiSmoke = readFileSync("scripts/migration/smoke-vite-api-staging.mjs", "utf8");
+const viteConfig = readFileSync("vite.config.mts", "utf8");
 
 test("staging content migration runs only by dispatch and defaults to a read-only dry run", () => {
   assert.match(workflow, /workflow_dispatch:/);
@@ -43,6 +45,18 @@ test("Vite staging smoke builds from the guarded read-only staging content row",
   assert.match(viteStagingReader, /target !== "staging"/);
   assert.match(viteStagingReader, /method: "GET"/);
   assert.doesNotMatch(viteStagingReader, /method: "(?:POST|PUT|PATCH|DELETE)"/);
+});
+
+test("Vite API handlers are enabled only for explicit host-verified staging and have a GET-only smoke", () => {
+  assert.match(viteConfig, /mode !== "staging"/);
+  assert.match(viteConfig, /VITE_API_MODE/);
+  assert.match(viteConfig, /process\.env\.SUPABASE_URL = staging\.url/);
+  assert.match(viteConfig, /createViteApiRuntime\(\{ projectRoot, enabled: stagingApiEnabled \}\)/);
+  assert.match(workflow, /- vite-api-smoke/);
+  assert.match(workflow, /inputs\.operation == 'vite-api-smoke'[\s\S]*?VITE_API_MODE: staging[\s\S]*?smoke-vite-api-staging\.mjs/);
+  assert.match(viteApiSmoke, /SUPABASE_MIGRATION_TARGET !== "staging"/);
+  assert.match(viteApiSmoke, /method: "GET"/);
+  assert.doesNotMatch(viteApiSmoke, /method:\s*["'](?:POST|PUT|PATCH|DELETE)["']/);
 });
 
 test("CAS concurrency smoke uses a unique staging-only probe and always cleans it up", () => {

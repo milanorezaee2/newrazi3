@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useMemo } from "react";
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { EnrollProvider } from "@/components/academy/EnrollProvider";
@@ -20,6 +20,10 @@ import { legacyLocaleTarget, retiredPublicTarget } from "./route-compat.mjs";
 import { resolvePreviewMetadata } from "./preview-metadata";
 import { publicEducationItems } from "@/lib/academy/publication";
 import { isPublishedPortfolio, isStudioPortfolio } from "@/lib/artist/portfolio";
+import { dictionaries } from "@/lib/i18n/dictionary";
+import type { Locale } from "@/lib/i18n/types";
+
+const STAGING_API_ENABLED = import.meta.env.DEV && import.meta.env.VITE_API_MODE === "staging";
 
 const AcademyLivePreviewView = lazy(async () => {
   const pageModule = await import("@/components/pages/AcademyLivePreviewView");
@@ -41,9 +45,24 @@ const PortfolioDetailView = lazy(async () => {
   const pageModule = await import("@/components/pages/PortfolioDetailView");
   return { default: pageModule.PortfolioDetailView };
 });
+const LoginShell = lazy(async () => {
+  const pageModule = await import("@/components/profile/LoginShell");
+  return { default: pageModule.LoginShell };
+});
+const SignupShell = lazy(async () => {
+  const pageModule = await import("@/components/profile/SignupShell");
+  return { default: pageModule.SignupShell };
+});
+const AdminApp = lazy(async () => {
+  const pageModule = await import("@/components/admin/AdminApp");
+  return { default: pageModule.AdminApp };
+});
+const AdminLoginPage = lazy(async () => {
+  const pageModule = await import("@/app/admin/[locale]/login/page");
+  return { default: pageModule.default };
+});
 import contentSnapshot from "virtual:portfolio-preview-content";
 import type { SiteContent } from "@/lib/types";
-import type { Locale } from "@/lib/i18n/types";
 
 const PREVIEW_CONTENT = contentSnapshot as SiteContent;
 
@@ -152,6 +171,44 @@ function AdminRootPreview() {
   return <AdminPreviewNotice />;
 }
 
+function StagingAuthPage({ mode }: { mode: "login" | "signup" }) {
+  const dict = dictionaries.fa.nav;
+  const image = mode === "login"
+    ? PREVIEW_CONTENT.portfolios[5]?.cover ?? "/images/hero/hero-main.jpg"
+    : PREVIEW_CONTENT.portfolios[2]?.cover ?? "/images/hero/hero-main.jpg";
+  return (
+    <Suspense fallback={<div className="container-x py-24 text-center">در حال بارگذاری…</div>}>
+      {mode === "login"
+        ? <LoginShell locale="fa" image={image} dict={{ login: dict.login, signup: dict.signup }} />
+        : <SignupShell locale="fa" image={image} dict={{ login: dict.login, signup: dict.signup }} />}
+    </Suspense>
+  );
+}
+
+function StagingAdminLogin() {
+  const params = useMemo(() => Promise.resolve({ locale: "fa" }), []);
+  return (
+    <Suspense fallback={<div className="min-h-dvh grid place-items-center">در حال بارگذاری…</div>}>
+      <AdminLoginPage params={params} />
+    </Suspense>
+  );
+}
+
+function StagingAdminRoutes({ metadata }: { metadata: ReturnType<typeof resolvePreviewMetadata> }) {
+  return (
+    <AppProviders locale="fa">
+      <PreviewDocumentMetadata metadata={metadata} />
+      <Routes>
+        <Route path="/admin" element={<AdminRootPreview />} />
+        <Route path="/admin/:locale/login" element={<StagingAdminLogin />} />
+        <Route path="/admin/:locale" element={<Suspense fallback={<div className="min-h-dvh grid place-items-center">در حال بارگذاری…</div>}><AdminApp loginDisabled={false} /></Suspense>} />
+        <Route path="/admin/:locale/*" element={<Suspense fallback={<div className="min-h-dvh grid place-items-center">در حال بارگذاری…</div>}><AdminApp loginDisabled={false} /></Suspense>} />
+        <Route path="/admin/*" element={<AdminPreviewNotice />} />
+      </Routes>
+    </AppProviders>
+  );
+}
+
 export function PreviewShell() {
   const location = useLocation();
   const metadata = resolvePreviewMetadata(location.pathname, PREVIEW_CONTENT);
@@ -160,10 +217,14 @@ export function PreviewShell() {
   const footerBanner = activeBanners(PREVIEW_CONTENT.banners, { scope: "all" }, { limit: 20 })
     .filter((banner) => banner.placement === "footer")
     .slice(0, 1);
+  if (STAGING_API_ENABLED && location.pathname.startsWith("/admin")) {
+    return <StagingAdminRoutes metadata={metadata} />;
+  }
+  const previewOnly = !STAGING_API_ENABLED;
   return (
-    <AppProviders locale="fa" previewOnly>
+    <AppProviders locale="fa" previewOnly={previewOnly}>
       <PreviewDocumentMetadata metadata={metadata} />
-      <EnrollProvider items={PREVIEW_CONTENT.education} locale="fa" previewOnly>
+      <EnrollProvider items={PREVIEW_CONTENT.education} locale="fa" previewOnly={previewOnly}>
       <LocaleChrome
         before={(
           <>
@@ -196,8 +257,8 @@ export function PreviewShell() {
           <Route path="/en/*" element={<LegacyLocaleRedirect />} />
           <Route path="/academy/category/:category" element={<AcademyPreview />} />
           <Route path="/start" element={<StartPageView locale="fa" />} />
-          <Route path="/login" element={<AuthPreviewNotice mode="login" />} />
-          <Route path="/signup" element={<AuthPreviewNotice mode="signup" />} />
+          <Route path="/login" element={STAGING_API_ENABLED ? <StagingAuthPage mode="login" /> : <AuthPreviewNotice mode="login" />} />
+          <Route path="/signup" element={STAGING_API_ENABLED ? <StagingAuthPage mode="signup" /> : <AuthPreviewNotice mode="signup" />} />
           <Route path="/academy" element={<AcademyPreview />} />
           <Route path="/academy/:slug/live" element={<AcademyLivePreview />} />
           <Route path="/academy/:slug/broadcast" element={<BroadcastPreviewNotice />} />

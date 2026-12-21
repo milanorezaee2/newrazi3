@@ -15,8 +15,8 @@ const routePatterns = [
   ["/portfolio/:slug", /<Route path="\/portfolio\/:slug" element=\{<PortfolioDetailPreview \/>} \/>/],
   ["/portfolio/category/:category", /<Route path="\/portfolio\/category\/:category" element=\{<PortfolioPreview locale="fa" \/>} \/>/],
   ["/start", /<Route path="\/start" element=\{<StartPageView locale="fa" \/>} \/>/],
-  ["/login", /<Route path="\/login" element=\{<AuthPreviewNotice mode="login" \/>} \/>/],
-  ["/signup", /<Route path="\/signup" element=\{<AuthPreviewNotice mode="signup" \/>} \/>/],
+  ["/login", /<Route path="\/login" element=\{STAGING_API_ENABLED \? <StagingAuthPage mode="login" \/> : <AuthPreviewNotice mode="login" \/>} \/>/],
+  ["/signup", /<Route path="\/signup" element=\{STAGING_API_ENABLED \? <StagingAuthPage mode="signup" \/> : <AuthPreviewNotice mode="signup" \/>} \/>/],
 ];
 
 test("every contracted Next public page route is implemented or deliberately blocked in Vite", () => {

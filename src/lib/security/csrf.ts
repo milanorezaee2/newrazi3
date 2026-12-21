@@ -7,7 +7,7 @@
  */
 
 import { NextResponse, type NextRequest } from "next/server";
-import { ReadonlyRequestCookies } from "next/dist/server/web/spec-extension/adapters/request-cookies";
+import type { ReadonlyRequestCookies } from "@/server/next-server-compat";
 
 export const CSRF_COOKIE = "ra-csrf";
 export const CSRF_HEADER = "x-csrf-token";
