@@ -12,6 +12,7 @@ on:
           - import
           - verify
           - next-smoke
+          - cas-smoke
         default: dry-run
 
 permissions:
@@ -75,3 +76,7 @@ jobs:
       - name: Check Next.js server reads staging content
         if: inputs.operation == 'next-smoke'
         run: node scripts/migration/smoke-next-staging.mjs
+
+      - name: Test staging ETag compare-and-set concurrency
+        if: inputs.operation == 'cas-smoke'
+        run: node scripts/migration/smoke-supabase-cas.mjs
