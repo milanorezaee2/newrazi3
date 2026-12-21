@@ -4,6 +4,7 @@ import path from "path";
 import crypto from "crypto";
 import { getContent, updateCollection } from "./store";
 import type { Artist } from "../types";
+import { supabaseState, supabaseStateEnabled } from "@/lib/data/supabase-state";
 
 /**
  * User store — same dual-backend pattern as the content store.
@@ -72,6 +73,10 @@ export async function verifyPassword(password: string, stored: string): Promise<
 const USER_KEY = "rosie-atelier:users";
 const FILE_PATH = path.join(process.cwd(), "data", "users.json");
 
+function stateEtag(users: StoredUser[]): string {
+  return crypto.createHash("sha1").update(JSON.stringify(users)).digest("hex").slice(0, 16);
+}
+
 function redisEnabled() {
   return Boolean(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN);
 }
@@ -115,6 +120,12 @@ async function fileWrite(users: StoredUser[]): Promise<void> {
 /* ---------- public API ---------- */
 export async function getAllUsers(options: { strict?: boolean } = {}): Promise<StoredUser[]> {
   try {
+    if (supabaseStateEnabled()) {
+      const raw = await supabaseState.read("users");
+      if (!raw) return [];
+      const parsed = JSON.parse(raw) as unknown;
+      return Array.isArray(parsed) ? parsed as StoredUser[] : [];
+    }
     if (redisEnabled()) {
       const { result } = await redisCmd(["GET", USER_KEY]);
       if (typeof result === "string") return JSON.parse(result) as StoredUser[];
@@ -128,6 +139,10 @@ export async function getAllUsers(options: { strict?: boolean } = {}): Promise<S
 }
 
 export async function saveAllUsers(users: StoredUser[]): Promise<void> {
+  if (supabaseStateEnabled()) {
+    await supabaseState.write("users", JSON.stringify(users), stateEtag(users));
+    return;
+  }
   if (redisEnabled()) {
     await redisCmd(["SET", USER_KEY, JSON.stringify(users)]);
   } else {

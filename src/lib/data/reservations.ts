@@ -4,12 +4,17 @@ import path from "path";
 import crypto from "crypto";
 import type { AcademyReservation, ReservationStatus } from "../types";
 import type { Localized } from "../i18n/types";
+import { supabaseState, supabaseStateEnabled } from "@/lib/data/supabase-state";
 
 const KEY = "rosie-atelier:academy-reservations";
 const FILE = path.join(process.cwd(), "data", "reservations.json");
 const LOCK_FILE = `${FILE}.lock`;
 const LOCK_WAIT_MS = 5_000;
 const LOCK_STALE_MS = 5 * 60_000;
+
+function stateEtag(reservations: AcademyReservation[]): string {
+  return crypto.createHash("sha1").update(JSON.stringify(reservations)).digest("hex").slice(0, 16);
+}
 
 function redisEnabled() {
   return Boolean(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN);
@@ -31,7 +36,10 @@ async function redisCmd(args: string[]) {
 
 async function read(): Promise<AcademyReservation[]> {
   let raw: unknown;
-  if (redisEnabled()) {
+  if (supabaseStateEnabled()) {
+    raw = await supabaseState.read("reservations");
+    if (raw === null) return [];
+  } else if (redisEnabled()) {
     raw = (await redisCmd(["GET", KEY])).result;
     if (raw === null || raw === undefined) return [];
   } else {
@@ -50,6 +58,10 @@ async function read(): Promise<AcademyReservation[]> {
 }
 
 async function writeLocal(reservations: AcademyReservation[]) {
+  if (supabaseStateEnabled()) {
+    await supabaseState.write("reservations", JSON.stringify(reservations), stateEtag(reservations));
+    return;
+  }
   await fs.mkdir(path.dirname(FILE), { recursive: true });
   const temporary = `${FILE}.${process.pid}.${crypto.randomBytes(6).toString("hex")}.tmp`;
   try {
