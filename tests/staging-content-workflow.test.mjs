@@ -53,6 +53,7 @@ test("Vite API handlers are enabled only for explicit host-verified staging and 
   assert.match(viteConfig, /process\.env\.SUPABASE_URL = staging\.url/);
   assert.match(viteConfig, /createViteApiRuntime\(\{ projectRoot, enabled: stagingApiEnabled \}\)/);
   assert.match(workflow, /- vite-api-smoke/);
+  assert.match(workflow, /inputs\.operation == 'vite-api-smoke'[\s\S]*?STAGING_AUTH_SECRET=%s[\s\S]*?openssl rand -hex 32[\s\S]*?api-smoke@local\.invalid/);
   assert.match(workflow, /inputs\.operation == 'vite-api-smoke'[\s\S]*?VITE_API_MODE: staging[\s\S]*?smoke-vite-api-staging\.mjs/);
   assert.match(viteApiSmoke, /SUPABASE_MIGRATION_TARGET !== "staging"/);
   assert.match(viteApiSmoke, /method: "GET"/);

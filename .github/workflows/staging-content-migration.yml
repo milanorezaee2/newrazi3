@@ -34,9 +34,7 @@ jobs:
       SUPABASE_STAGING_URL: ${{ secrets.SUPABASE_STAGING_URL }}
       SUPABASE_STAGING_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_STAGING_SERVICE_ROLE_KEY }}
       SUPABASE_STAGING_PROJECT_REF: ${{ vars.SUPABASE_STAGING_PROJECT_REF }}
-      STAGING_AUTH_SECRET: ${{ secrets.STAGING_AUTH_SECRET }}
-      STAGING_ADMIN_EMAIL: ${{ secrets.STAGING_ADMIN_EMAIL }}
-      STAGING_ADMIN_PASSWORD: ${{ secrets.STAGING_ADMIN_PASSWORD }}
+
     steps:
       - name: Check out selected branch
         uses: actions/checkout@v4
@@ -91,6 +89,16 @@ jobs:
       - name: Smoke test the read-only Vite staging build
         if: inputs.operation == 'vite-smoke'
         run: node scripts/migration/smoke-vite-preview.mjs
+
+      - name: Create ephemeral local-only API smoke identity
+        if: inputs.operation == 'vite-api-smoke'
+        shell: bash
+        run: |
+          {
+            printf 'STAGING_AUTH_SECRET=%s\n' "$(openssl rand -hex 32)"
+            printf 'STAGING_ADMIN_EMAIL=%s\n' 'api-smoke@local.invalid'
+            printf 'STAGING_ADMIN_PASSWORD=%s\n' "$(openssl rand -hex 32)"
+          } >> "$GITHUB_ENV"
 
       - name: Smoke test Vite staging API reads
         if: inputs.operation == 'vite-api-smoke'
