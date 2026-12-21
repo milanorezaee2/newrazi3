@@ -122,8 +122,17 @@ export async function getAllUsers(options: { strict?: boolean } = {}): Promise<S
   try {
     if (supabaseStateEnabled()) {
       const raw = await supabaseState.read("users");
-      if (!raw) return [];
-      const parsed = JSON.parse(raw) as unknown;
+      const legacy = raw ?? (redisEnabled()
+        ? ((await redisCmd(["GET", USER_KEY])).result as string | null)
+        : await fs.readFile(FILE_PATH, "utf8").catch(() => null));
+      const parsed = JSON.parse(legacy || "[]") as unknown;
+      if (!raw) {
+        const users = Array.isArray(parsed) ? parsed as StoredUser[] : [];
+        if (!(await supabaseState.compareAndSet("users", null, JSON.stringify(users), stateEtag(users)))) {
+          const current = await supabaseState.read("users");
+          return current ? JSON.parse(current) as StoredUser[] : users;
+        }
+      }
       return Array.isArray(parsed) ? parsed as StoredUser[] : [];
     }
     if (redisEnabled()) {
@@ -140,8 +149,12 @@ export async function getAllUsers(options: { strict?: boolean } = {}): Promise<S
 
 export async function saveAllUsers(users: StoredUser[]): Promise<void> {
   if (supabaseStateEnabled()) {
-    await supabaseState.write("users", JSON.stringify(users), stateEtag(users));
-    return;
+    for (let attempt = 0; attempt < 12; attempt += 1) {
+      const current = await supabaseState.read("users");
+      const previous = current ? stateEtag(JSON.parse(current) as StoredUser[]) : null;
+      if (await supabaseState.compareAndSet("users", previous, JSON.stringify(users), stateEtag(users))) return;
+    }
+    throw new Error("users_store_conflict");
   }
   if (redisEnabled()) {
     await redisCmd(["SET", USER_KEY, JSON.stringify(users)]);

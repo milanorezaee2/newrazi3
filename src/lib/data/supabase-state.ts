@@ -7,7 +7,16 @@ type StateRow = { state_json: unknown; etag: string };
 function config() {
   const url = process.env.SUPABASE_URL?.trim().replace(/\/$/, "");
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
-  return url && key ? { url, key } : null;
+  const target = process.env.SUPABASE_TARGET_ENV?.trim().toLowerCase();
+  const stagingProjectRef = process.env.SUPABASE_STAGING_PROJECT_REF?.trim();
+  if (!url || !key || target !== "staging" || !stagingProjectRef) return null;
+  try {
+    const host = new URL(url).hostname;
+    if (host !== `${stagingProjectRef}.supabase.co`) return null;
+  } catch {
+    return null;
+  }
+  return { url, key };
 }
 
 export function supabaseStateEnabled(): boolean {

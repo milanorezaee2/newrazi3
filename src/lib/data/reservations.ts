@@ -38,7 +38,18 @@ async function read(): Promise<AcademyReservation[]> {
   let raw: unknown;
   if (supabaseStateEnabled()) {
     raw = await supabaseState.read("reservations");
-    if (raw === null) return [];
+    if (raw === null) {
+      const legacy = redisEnabled()
+        ? ((await redisCmd(["GET", KEY])).result as string | null)
+        : await fs.readFile(FILE, "utf8").catch(() => null);
+      const reservations = JSON.parse(legacy || "[]") as AcademyReservation[];
+      if (!Array.isArray(reservations)) throw new Error("invalid_reservations_store");
+      if (!(await supabaseState.compareAndSet("reservations", null, JSON.stringify(reservations), stateEtag(reservations)))) {
+        raw = await supabaseState.read("reservations");
+      } else {
+        return reservations;
+      }
+    }
   } else if (redisEnabled()) {
     raw = (await redisCmd(["GET", KEY])).result;
     if (raw === null || raw === undefined) return [];
@@ -59,8 +70,12 @@ async function read(): Promise<AcademyReservation[]> {
 
 async function writeLocal(reservations: AcademyReservation[]) {
   if (supabaseStateEnabled()) {
-    await supabaseState.write("reservations", JSON.stringify(reservations), stateEtag(reservations));
-    return;
+    for (let attempt = 0; attempt < 12; attempt += 1) {
+      const current = await supabaseState.read("reservations");
+      const previous = current ? stateEtag(JSON.parse(current) as AcademyReservation[]) : null;
+      if (await supabaseState.compareAndSet("reservations", previous, JSON.stringify(reservations), stateEtag(reservations))) return;
+    }
+    throw new Error("reservation_store_conflict");
   }
   await fs.mkdir(path.dirname(FILE), { recursive: true });
   const temporary = `${FILE}.${process.pid}.${crypto.randomBytes(6).toString("hex")}.tmp`;
@@ -195,7 +210,7 @@ export async function getAllReservations(): Promise<AcademyReservation[]> {
 }
 
 export async function updateReservationStatus(id: string, status: ReservationStatus): Promise<AcademyReservation | null> {
-  if (redisEnabled()) return updateRedisReservation(id, "status", status);
+  if (redisEnabled() && !supabaseStateEnabled()) return updateRedisReservation(id, "status", status);
   return withFileLock(async () => {
     const reservations = await read();
     const index = reservations.findIndex((reservation) => reservation.id === id);
@@ -208,7 +223,7 @@ export async function updateReservationStatus(id: string, status: ReservationSta
 }
 
 export async function updateReservationAccess(id: string, accessGranted: boolean): Promise<AcademyReservation | null> {
-  if (redisEnabled()) return updateRedisReservation(id, "accessGranted", accessGranted);
+  if (redisEnabled() && !supabaseStateEnabled()) return updateRedisReservation(id, "accessGranted", accessGranted);
   return withFileLock(async () => {
     const reservations = await read();
     const index = reservations.findIndex((reservation) => reservation.id === id);
@@ -259,7 +274,7 @@ export async function createReservation(input: {
     ...(input.source ? { source: input.source } : {}),
   };
 
-  if (redisEnabled()) {
+  if (redisEnabled() && !supabaseStateEnabled()) {
     const { result } = await redisCmd([
       "EVAL", CREATE_RESERVATION_LUA, "1", KEY, JSON.stringify(reservation), String(capacity),
     ]);

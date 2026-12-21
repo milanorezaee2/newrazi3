@@ -423,6 +423,19 @@ function contentFromRaw(raw: string | null): [SiteContent, string] {
 
 /** Returns [content, etag]. Seed content also receives a stable ETag so writes can be conditional. */
 export async function getContentWithEtag(): Promise<[SiteContent, string]> {
+  if (storeBackendName() === "supabase") {
+    const remote = await supabase.read();
+    if (remote) return contentFromRaw(remote);
+
+    // First Supabase read: preserve the existing Redis/file document and copy it
+    // once, rather than silently starting from seed content.
+    const legacy = redis.enabled() ? await redis.read() : await file.read();
+    const [content] = contentFromRaw(legacy);
+    const etag = makeEtag(JSON.stringify(content, null, 2));
+    const serialized = JSON.stringify({ etag, data: content } satisfies Envelope);
+    if (await supabase.compareAndSet(null, serialized, etag)) return [content, etag];
+    return contentFromRaw(await supabase.read());
+  }
   return contentFromRaw(await backend().read());
 }
 
@@ -462,9 +475,10 @@ export async function saveContent(next: SiteContent, expectedEtag?: string): Pro
     if (expectedEtag !== undefined && storedEtag(raw) !== expectedEtag) {
       throw new Error("etag_conflict");
     }
+    const previousEtag = raw ? storedEtag(raw) : null;
     if (expectedEtag === undefined) {
       await supabase.write(serialized, etag);
-    } else if (!(await supabase.compareAndSet(expectedEtag, serialized, etag))) {
+    } else if (!(await supabase.compareAndSet(previousEtag, serialized, etag))) {
       throw new Error("etag_conflict");
     }
     return etag;
