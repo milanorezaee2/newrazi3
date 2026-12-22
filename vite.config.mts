@@ -1,112 +1,103 @@
-import { fileURLToPath } from "node:url";
-import path from "node:path";
-import { readFileSync } from "node:fs";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import { createPortfolioPreviewContent } from "./scripts/migration/create-portfolio-preview-content.mjs";
-import { isContentPagePath, isKnownPreviewRoute } from "./migration/route-status.mjs";
+import { phpBackendDevPlugin } from "./scripts/dev-php-plugin.mjs";
+import fs from "node:fs";
+import path from "node:path";
 
-const projectRoot = path.dirname(fileURLToPath(import.meta.url));
-const previewContentVirtualId = "virtual:portfolio-preview-content";
-const resolvedPreviewContentId = `\0${previewContentVirtualId}`;
-const previewSnapshot = createPortfolioPreviewContent();
-const portfolioPreviewContent = {
-  name: "portfolio-preview-content",
-  resolveId(source: string) {
-    return source === previewContentVirtualId ? resolvedPreviewContentId : undefined;
-  },
-  load(id: string) {
-    if (id !== resolvedPreviewContentId) return undefined;
-    return `export default ${JSON.stringify(previewSnapshot)};`;
-  },
-};
+const root = import.meta.dirname;
+const srcDir = path.resolve(root, "src");
+const adaptersDir = path.resolve(root, "src/vite/adapters");
 
-function previewPathname(url?: string) {
-  if (!url) return "";
-  try { return decodeURIComponent(new URL(url, "http://vite.local").pathname); }
-  catch { return ""; }
+function copyRecursive(src: string, dest: string) {
+  const stat = fs.statSync(src);
+  if (stat.isDirectory()) {
+    fs.mkdirSync(dest, { recursive: true });
+    for (const entry of fs.readdirSync(src)) {
+      copyRecursive(path.join(src, entry), path.join(dest, entry));
+    }
+  } else {
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(src, dest);
+  }
 }
 
-/** Keep API calls isolated and preserve real 404 status for unknown page routes. */
-const previewApiBlocker = {
-  name: "preview-api-blocker",
-  configureServer(server: import("vite").ViteDevServer) {
-    server.middlewares.use(async (req, res, next) => {
-      const pathname = previewPathname(req.url);
-      if (/^\/api(?:\/|$)/.test(pathname)) {
-        res.statusCode = 404;
-        res.setHeader("Content-Type", "application/json; charset=utf-8");
-        res.end(JSON.stringify({ error: "preview_api_disabled" }));
-        return;
-      }
-      if (isContentPagePath(pathname) && !isKnownPreviewRoute(pathname, previewSnapshot)) {
-        const template = readFileSync(path.join(projectRoot, "migration/index.html"), "utf8");
-        const html = await server.transformIndexHtml(pathname, template);
-        res.statusCode = 404;
-        res.setHeader("Content-Type", "text/html; charset=utf-8");
-        res.end(html);
-        return;
-      }
-      next();
-    });
-  },
-  configurePreviewServer(server: import("vite").PreviewServer) {
-    server.middlewares.use((req, res, next) => {
-      const pathname = previewPathname(req.url);
-      if (/^\/api(?:\/|$)/.test(pathname)) {
-        res.statusCode = 404;
-        res.setHeader("Content-Type", "application/json; charset=utf-8");
-        res.end(JSON.stringify({ error: "preview_api_disabled" }));
-        return;
-      }
-      if (isContentPagePath(pathname) && !isKnownPreviewRoute(pathname, previewSnapshot)) {
-        const html = readFileSync(path.join(projectRoot, "dist/migration/index.html"), "utf8");
-        res.statusCode = 404;
-        res.setHeader("Content-Type", "text/html; charset=utf-8");
-        res.end(html);
-        return;
-      }
-      next();
-    });
-  },
-};
-
 /**
- * Isolated Vite migration entry. The production Next.js app remains the default
- * dev/build/start target until every route and admin workflow passes parity.
+ * پس از ساخت استاتیک Vite، پوشهٔ کامل بک‌اند بومی PHP + MySQL و فایل‌های تنظیمات Apache سی‌پنل
+ * را داخل dist قرار می‌دهد تا کل پوشهٔ dist یک بستهٔ آماده برای public_html باشد.
  */
+function cpanelBackendPlugin(): Plugin {
+  return {
+    name: "rosie-cpanel-backend",
+    apply: "build",
+    closeBundle() {
+      const outDir = path.resolve(root, "dist");
+      fs.mkdirSync(outDir, { recursive: true });
+      copyRecursive(path.resolve(root, "api"), path.join(outDir, "api"));
+      for (const name of [".htaccess", ".user.ini", "favicon.ico"]) {
+        const from = path.join(root, "public", name);
+        if (fs.existsSync(from)) fs.copyFileSync(from, path.join(outDir, name));
+      }
+      // پوشهٔ ذخیره‌سازی خصوصی آماده برای مجوز نوشتن — با .htaccess کاملاً قفل شده است.
+      const storageDir = path.join(outDir, "api", "storage");
+      fs.mkdirSync(path.join(storageDir, "objects", "private", "library"), { recursive: true });
+      fs.mkdirSync(path.join(storageDir, "objects", "private", "academy", "videos"), { recursive: true });
+      fs.mkdirSync(path.join(storageDir, "objects", "public", "media"), { recursive: true });
+      fs.writeFileSync(path.join(storageDir, ".htaccess"), "Require all denied\n<IfModule !mod_authz_core.c>\nOrder allow,deny\nDeny from all\n</IfModule>\n");
+      fs.writeFileSync(path.join(storageDir, "index.html"), "");
+    },
+  };
+}
+
 export default defineConfig({
-  root: path.join(projectRoot, "migration"),
-  publicDir: path.join(projectRoot, "public"),
-  plugins: [portfolioPreviewContent, previewApiBlocker, react(), tailwindcss()],
+  root,
+  publicDir: path.resolve(root, "public"),
+  appType: "spa",
   css: {
-    /* Tailwind's Vite plugin handles v4; do not load the legacy Next/PostCSS config. */
-    postcss: { plugins: [] },
+    postcss: {
+      plugins: [],
+    },
+  },
+  plugins: [react(), tailwindcss(), cpanelBackendPlugin(), phpBackendDevPlugin()],
+  define: {
+    "process.env.NODE_ENV": JSON.stringify(process.env.NODE_ENV || "production"),
+    "process.env.NEXT_PUBLIC_BASE_PATH": '""',
+    "process.env.NEXT_PUBLIC_SITE_URL": '"https://rosieatelier.com"',
+    "process.env.ROSIE_ADMIN_BYPASS": "undefined",
+    "process.env.ROSIE_STACKBLITZ": '"0"',
   },
   resolve: {
     alias: [
-      { find: "@", replacement: path.join(projectRoot, "src") },
-      { find: "next/link", replacement: path.join(projectRoot, "migration/next-link.tsx") },
-      { find: "next/navigation", replacement: path.join(projectRoot, "migration/next-navigation.ts") },
-      { find: "next/image", replacement: path.join(projectRoot, "migration/next-image.tsx") },
+      { find: /^next\/link$/, replacement: path.join(adaptersDir, "next-link.tsx") },
+      { find: /^next\/navigation$/, replacement: path.join(adaptersDir, "next-navigation.ts") },
+      { find: /^next\/image$/, replacement: path.join(adaptersDir, "next-image.tsx") },
+      { find: "@", replacement: srcDir },
     ],
+  },
+  build: {
+    outDir: path.resolve(root, "dist"),
+    emptyOutDir: true,
+    target: "es2020",
+    sourcemap: false,
+    assetsInlineLimit: 4096,
+    chunkSizeWarningLimit: 1400,
+    rollupOptions: {
+      output: {
+        entryFileNames: "assets/[name]-[hash].js",
+        chunkFileNames: "assets/[name]-[hash].js",
+        assetFileNames: "assets/[name]-[hash][extname]",
+      },
+    },
   },
   server: {
     host: "0.0.0.0",
-    port: 4173,
-    strictPort: true,
+    port: Number(process.env.PORT) || 5173,
     allowedHosts: true,
+    strictPort: false,
   },
   preview: {
     host: "0.0.0.0",
-    port: 4174,
-    strictPort: true,
+    port: Number(process.env.PORT) || 4173,
     allowedHosts: true,
-  },
-  build: {
-    outDir: path.join(projectRoot, "dist/migration"),
-    emptyOutDir: false,
-    sourcemap: true,
   },
 });
