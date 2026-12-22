@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { collectMediaReferenceInventory } from "../scripts/migration/media-reference-inventory.mjs";
 import { collectRouteBehaviorContract } from "../scripts/migration/route-behavior-contract.mjs";
 
@@ -19,8 +19,10 @@ test("legacy redirects, locale handling, filters, and middleware exclusions are 
 test("data-referenced media inventory resolves local public paths and redacts private values", () => {
   const contract = readJson("docs/media-reference-inventory.json");
   assert.deepEqual(collectMediaReferenceInventory(), contract);
-  assert.ok(contract.inputSources.some((source) => source.label === "live-content-local-backup"));
-  assert.ok(contract.inputSources.some((source) => source.label === "deploy-content-local-backup"));
+  assert.ok(contract.inputSources.some((source) => source.label === "current-local-content"));
+  for (const [label, file] of [["live-content-local-backup", "data/content.pre-vite-supabase.json"], ["deploy-content-local-backup", "data/deploy-content.pre-vite-supabase.json"]]) {
+    assert.equal(contract.inputSources.some((source) => source.label === label), existsSync(file));
+  }
   assert.ok(contract.references.length > 0);
   assert.ok(contract.references.some((entry) => entry.resolution === "resolved-in-public"));
   assert.ok(contract.references.every((entry) => !/[?&](?:token|key|secret|signature)=/i.test(entry.reference)));

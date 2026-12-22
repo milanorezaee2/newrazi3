@@ -13,7 +13,7 @@ const scrub = (value) => {
 
 /** Produce only the public fields the portfolio route needs; never ship the full local CMS document. */
 export function createPortfolioPreviewContent(sourcePath) {
-  const candidates = sourcePath ? [sourcePath] : [
+  const candidates = sourcePath ? [sourcePath, path.join(root, "data/content.json")] : [
     path.join(root, "data/content.pre-vite-supabase.json"),
     path.join(root, "data/content.json"),
     path.join(root, "data/deploy-content.pre-vite-supabase.json"),
@@ -63,8 +63,8 @@ export function createPortfolioPreviewContent(sourcePath) {
     portfolioHero: source.portfolioHero ?? null,
     portfolioProfile: source.portfolioProfile ?? null,
     // Public-site chrome is required to keep preview navigation/logo/contact in parity.
-    headerContent: source.headerContent ?? null,
-    footerContent: source.footerContent ?? null,
+    headerContent: source.headerContent ?? { photoLogoSrc: "/images/brand/rosy-atelier-lockup-filled.png" },
+    footerContent: source.footerContent ?? { logoSrc: "/images/brand/rosy-atelier-lockup-filled.png" },
     contact: source.contact ?? null,
     // Public route metadata is safe to ship; Vite remains noindex and read-only.
     seo: (source.seo ?? []).filter((entry) => ["/portfolio", "/academy", "/start"].includes(entry.path)).map(({ path, title, description }) => ({ path, title, description })),
