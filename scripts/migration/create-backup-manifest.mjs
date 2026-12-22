@@ -11,19 +11,20 @@ const contentSources = [
 ].map(({ source, backup }) => {
   const sourcePath = path.join(root, source);
   const backupPath = path.join(root, backup);
-  if (!existsSync(sourcePath) || !existsSync(backupPath)) {
-    throw new Error(`Missing migration source or backup: ${source} / ${backup}`);
-  }
+  if (!existsSync(sourcePath)) throw new Error(`Missing migration source: ${source}`);
   const sourceRaw = readFileSync(sourcePath);
-  const backupRaw = readFileSync(backupPath);
-  if (!sourceRaw.equals(backupRaw)) throw new Error(`Backup differs from source: ${source}`);
   const envelope = JSON.parse(sourceRaw.toString("utf8"));
   const data = envelope?.data && typeof envelope.data === "object" ? envelope.data : envelope;
   const etagValid = typeof envelope?.etag !== "string" || envelope.etag === contentDigest(data);
   if (!etagValid) throw new Error(`ETag does not match content: ${source}`);
+  const backupPresent = existsSync(backupPath);
+  if (backupPresent && !sourceRaw.equals(readFileSync(backupPath))) {
+    throw new Error(`Backup differs from source: ${source}`);
+  }
   return {
     source,
     backup,
+    backupPresent,
     bytes: sourceRaw.length,
     sha256: digest(sourceRaw),
     etag: typeof envelope?.etag === "string" ? envelope.etag : null,
