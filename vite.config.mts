@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { phpBackendDevPlugin } from "./scripts/dev-php-plugin.mjs";
+import { publicSeedPlugin } from "./scripts/public-seed-plugin.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -58,7 +59,7 @@ export default defineConfig({
       plugins: [],
     },
   },
-  plugins: [react(), tailwindcss(), cpanelBackendPlugin(), phpBackendDevPlugin()],
+  plugins: [react(), tailwindcss(), cpanelBackendPlugin(), phpBackendDevPlugin(), publicSeedPlugin()],
   define: {
     "process.env.NODE_ENV": JSON.stringify(process.env.NODE_ENV || "production"),
     "process.env.NEXT_PUBLIC_BASE_PATH": '""',

@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { AcademyReservation, SiteContent } from "@/lib/types";
 import type { SessionUser } from "@/lib/session";
+import fallbackSite from "virtual:rosie-public-seed";
 
 interface BootstrapPayload {
   ok: boolean;
@@ -47,13 +48,16 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
       });
       if (!res.ok) throw new Error("bootstrap_failed");
       const data = (await res.json()) as BootstrapPayload;
-      if (data && data.site) {
-        setSite(data.site);
-        setReservations(Array.isArray(data.reservations) ? data.reservations : []);
-        setSession(data.session ?? null);
-      }
+      if (!data || !data.site || typeof data.site !== "object") throw new Error("invalid_bootstrap");
+      setSite(data.site);
+      setReservations(Array.isArray(data.reservations) ? data.reservations : []);
+      setSession(data.session ?? null);
     } catch {
-      // اتصال موقت افتاد: محتوای قبلی در حافظه باقی می‌ماند تا صفحه پاره نشود.
+      // If this is the first request, render the sanitized shipped content so
+      // a database outage does not turn the whole public site into a blank
+      // page. A later refresh replaces it with live content; an existing live
+      // document is deliberately kept during a temporary refresh failure.
+      setSite((current) => current ?? fallbackSite);
     } finally {
       lastDoneAt.current = Date.now();
       setInitialLoaded(true);

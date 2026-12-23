@@ -146,6 +146,29 @@ function is_public_artist(array $artist): bool
     return empty($artist['userId']);
 }
 
+/**
+ * Public artist allow-list. In particular, inquiries, signup contact fields,
+ * account ids and accounting/subscription data stay in the admin document.
+ */
+function public_artist(array $artist): array
+{
+    $fields = [
+        'id', 'slug', 'name', 'profession', 'bio', 'avatar', 'cover', 'location',
+        'social', 'featured', 'tags', 'followers', 'rating', 'reviewsCount',
+        'acceptsCommissions', 'commissionNotice',
+    ];
+    $safe = [];
+    foreach ($fields as $field) {
+        if (array_key_exists($field, $artist)) $safe[$field] = $artist[$field];
+    }
+    if (isset($artist['services']) && is_array($artist['services'])) {
+        $safe['services'] = array_values(array_filter($artist['services'], function ($service) {
+            return is_array($service) && ($service['active'] ?? true) !== false;
+        }));
+    }
+    return $safe;
+}
+
 function public_site_content(array $site): array
 {
     $publicArtists = array_values(array_filter(is_array($site['artists'] ?? null) ? $site['artists'] : [], 'is_public_artist'));
@@ -165,12 +188,16 @@ function public_site_content(array $site): array
         if ($isAvailable($p['artistId'] ?? null) && $pStatus === 'published') $patterns[] = $p;
     }
 
-    $site['artists'] = $publicArtists;
+    $site['artists'] = array_map('public_artist', $publicArtists);
     $site['patterns'] = $patterns;
     $site['products'] = array_values(array_filter(is_array($site['products'] ?? null) ? $site['products'] : [], fn($x) => is_array($x) && $isAvailable($x['artistId'] ?? null)));
     $site['portfolios'] = array_values(array_filter(is_array($site['portfolios'] ?? null) ? $site['portfolios'] : [], fn($x) => is_array($x) && $isAvailable($x['artistId'] ?? null)));
     $site['education'] = array_values(array_filter(is_array($site['education'] ?? null) ? $site['education'] : [], fn($x) => is_array($x) && $isAvailable($x['authorId'] ?? null)));
     $site['stories'] = array_values(array_filter(is_array($site['stories'] ?? null) ? $site['stories'] : [], fn($x) => is_array($x) && $isAvailable($x['artistId'] ?? null)));
+
+    // Financial and gateway settings are server-side enrollment/marketplace
+    // configuration, not public page content.
+    unset($site['financialConfig'], $site['payment']);
 
     // در نسخهٔ عمومی لینک پخش هر ویدیو آدرس داخلی محافظت‌شده است، و مسیر دیسک خصوصی هرگز به مرورگر نمی‌رسد.
     $site['education'] = array_map(function ($e) {

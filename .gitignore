@@ -16,7 +16,9 @@
 /out/
 # build output (next.config.ts sets `distDir: "dist/.next"`)
 /.runtime-data/
-/dist/
+# `dist/` is intentionally tracked as the editable cPanel deployment folder.
+# Keep legacy Next runtime output and generated ZIP archives out of Git.
+/dist/.next/
 /public/images/uploads/
 
 # production

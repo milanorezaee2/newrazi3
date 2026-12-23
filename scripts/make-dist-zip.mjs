@@ -3,6 +3,10 @@
  * برای اجرا: npm run build:zip  (یا npm run build برای فقط پوشهٔ dist).
  * همهٔ فایل‌ها (از جمله فایل‌های پنهان .htaccess و .user.ini) مستقیماً در ریشهٔ zip قرار می‌گیرند
  * تا با یک بار Extract داخل public_html همگی سر جای خودشان قرار بگیرند.
+ *
+ * برای آرشیو پوشه‌ای که سازندهٔ دیگر بتواند `dist/` را جدا ویرایش کند:
+ *   node scripts/make-dist-zip.mjs --folder
+ * این حالت `downloads/dist-folder.zip` را با پیشوند `dist/` می‌سازد.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -11,7 +15,8 @@ import { deflateRawSync } from "node:zlib";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = path.join(root, "dist");
-const outZip = path.join(root, "dist.zip");
+const folderMode = process.argv.includes("--folder");
+const outZip = folderMode ? path.join(root, "downloads", "dist-folder.zip") : path.join(root, "dist.zip");
 
 if (!fs.existsSync(path.join(distDir, "index.html"))) {
   console.error("dist/index.html not found. Run `npm run build` first.");
@@ -89,21 +94,22 @@ function addEntry(name, data, mtime) {
   central.push(Buffer.concat([cent, nameBuf]));
 }
 
-function walk(dir) {
+function walk(dir, prefix = "") {
   const rel = path.relative(distDir, dir).replace(/\\/g, "/");
-  if (rel) addEntry(rel + "/", Buffer.alloc(0), fs.statSync(dir).mtime);
+  const directoryName = `${prefix}${rel}`;
+  if (rel) addEntry(directoryName + "/", Buffer.alloc(0), fs.statSync(dir).mtime);
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, ent.name);
-    const entryRel = rel ? `${rel}/${ent.name}` : ent.name;
+    const entryRel = `${directoryName}${rel ? "/" : ""}${ent.name}`;
     if (ent.isDirectory()) {
-      walk(full);
+      walk(full, prefix);
     } else {
       addEntry(entryRel, fs.readFileSync(full), fs.statSync(full).mtime);
     }
   }
 }
 
-walk(distDir);
+walk(distDir, folderMode ? "dist/" : "");
 const centralBuf = Buffer.concat(central);
 const end = Buffer.alloc(22);
 end.writeUInt32LE(0x06054b50, 0);
@@ -115,5 +121,6 @@ end.writeUInt32LE(centralBuf.length, 12);
 end.writeUInt32LE(offset, 16);
 end.writeUInt16LE(0, 20);
 
+fs.mkdirSync(path.dirname(outZip), { recursive: true });
 fs.writeFileSync(outZip, Buffer.concat([...chunks, centralBuf, end]));
 console.log(`Created ${outZip} (${central.length} entries, ${(fs.statSync(outZip).size / (1024 * 1024)).toFixed(1)} MB)`);
