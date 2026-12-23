@@ -64,7 +64,7 @@ export function TrustBar({ works, locale }: { works: TrustWork[]; locale: Locale
   if (!clients.length && !disciplines.length) return null;
 
   return (
-    <section data-plate className="border-y border-border bg-background-secondary/60" aria-label={fa ? "کارفرمایان و حوزه‌ها" : "Clients and disciplines"}>
+    <section data-plate className="public-trust-strip border-y border-border bg-background-secondary/60" aria-label={fa ? "کارفرمایان و حوزه‌ها" : "Clients and disciplines"}>
       <div className="container-x space-y-4 py-5">
         {clients.length > 0 && <Ribbon label={fa ? "کارفرمایان" : "Clients"} items={clients} />}
         {disciplines.length > 0 && <Ribbon label={fa ? "حوزه‌ها" : "Disciplines"} items={disciplines} />}

@@ -87,7 +87,7 @@ export function PortfolioIntro({ locale, copy = {}, profile }: { locale: Locale;
       {/* ================= the editorial hero ================= */}
       <section
         id="about"
-        className="relative scroll-mt-[calc(var(--header-h)+1rem)]"
+        className="public-intro-hero relative scroll-mt-[calc(var(--header-h)+1rem)]"
       >
         <div className="container-x relative px-5 pb-4 pt-6 sm:px-8 md:px-10">
           {/* the vertical rail on the reading edge */}
@@ -128,7 +128,7 @@ export function PortfolioIntro({ locale, copy = {}, profile }: { locale: Locale;
             <div className="relative min-w-0 lg:pb-14">
               <Reveal>
                 <h2
-                  className={`font-display text-balance ${fa ? "text-[clamp(3.25rem,9vw,9.2rem)]" : "text-[clamp(2.5rem,6vw,6.5rem)]"}`}
+                  className={`public-intro-name font-display text-balance ${fa ? "text-[clamp(3.25rem,9vw,9.2rem)]" : "text-[clamp(2.5rem,6vw,6.5rem)]"}`}
                 >
                   <span className="block">{nameLine1}</span>
                   {nameLine2 && <span className="block lg:ms-[14%]">{nameLine2}</span>}
@@ -181,7 +181,7 @@ export function PortfolioIntro({ locale, copy = {}, profile }: { locale: Locale;
 
           {/* ---------- the byline, full width under the spread ---------- */}
           <Reveal delay={60}>
-            <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-foreground/80 pt-5 text-body-sm">
+            <div className="public-intro-byline mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-foreground/80 pt-5 text-body-sm">
               <p className="text-foreground-secondary">
                 <span className="font-semibold text-foreground">{role}</span>
                 {fa && (
@@ -226,7 +226,7 @@ export function PortfolioIntro({ locale, copy = {}, profile }: { locale: Locale;
                 ”
               </span>
               <blockquote
-                className="mt-8 text-balance text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.75]"
+                className="public-quote mt-8 text-balance text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.75]"
                 style={{ fontFamily: fa ? "var(--font-fa-display)" : "var(--font-serif)" }}
               >
                 «{t(p.pullQuote, locale)}»
@@ -241,7 +241,7 @@ export function PortfolioIntro({ locale, copy = {}, profile }: { locale: Locale;
       </section>
 
       {/* ================= ۰۱ — the reading column ================= */}
-      <section data-plate className="relative overflow-hidden">
+      <section data-plate className="public-reading-section relative overflow-hidden">
         <div className="container-x relative px-5 pb-16 pt-14 sm:px-8 md:px-10 md:pt-20">
           {/* the chapter numeral, outlined, living in the margin */}
           <span
@@ -258,7 +258,7 @@ export function PortfolioIntro({ locale, copy = {}, profile }: { locale: Locale;
 
               {/* lead — the opening word floats, set large in jade */}
               <Reveal>
-                <p className="mt-8 text-justify text-[clamp(1.125rem,1.5vw,1.3rem)] leading-[1.95] text-foreground">
+                <p className="public-reading-lead mt-8 text-justify text-[clamp(1.125rem,1.5vw,1.3rem)] leading-[1.95] text-foreground">
                   <span
                     className="float-start me-3 mt-1 text-[clamp(2.1rem,3vw,2.75rem)] leading-[1.05] text-accent"
                     style={{ fontFamily: fa ? "var(--font-fa-display)" : "var(--font-serif)" }}
@@ -272,7 +272,7 @@ export function PortfolioIntro({ locale, copy = {}, profile }: { locale: Locale;
               {/* the method — later paragraphs remain editable as a list in the panel */}
               {bio[1] && (
                 <Reveal delay={80}>
-                  <p className="mt-6 text-justify text-[1.0625rem] leading-[2.05] text-foreground-secondary">
+                  <p className="public-reading-body mt-6 text-justify text-[1.0625rem] leading-[2.05] text-foreground-secondary">
                     {t(bio[1], locale)}
                   </p>
                 </Reveal>
@@ -282,7 +282,7 @@ export function PortfolioIntro({ locale, copy = {}, profile }: { locale: Locale;
               <Reveal delay={80}>
                 <figure className="mt-7 border-s-2 border-accent ps-5 sm:ps-6">
                   <Quote className="h-5 w-5 text-accent" aria-hidden strokeWidth={1.75} />
-                  <blockquote className="mt-3 text-justify text-[clamp(1.0625rem,1.4vw,1.2rem)] leading-[1.95] text-foreground">
+                  <blockquote className="public-reading-quote mt-3 text-justify text-[clamp(1.0625rem,1.4vw,1.2rem)] leading-[1.95] text-foreground">
                     {t(p.firstPerson, locale)}
                   </blockquote>
                   <figcaption className="mt-3 flex items-center gap-3 text-caption text-muted">
@@ -295,7 +295,7 @@ export function PortfolioIntro({ locale, copy = {}, profile }: { locale: Locale;
               {/* additional biography paragraphs */}
               {bio.slice(2).map((paragraph, index) => (
                 <Reveal key={`bio-${index + 2}`} delay={80 + index * 40}>
-                  <p className="mt-6 text-justify text-[1.0625rem] leading-[2.05] text-foreground-secondary">
+                  <p className="public-reading-body mt-6 text-justify text-[1.0625rem] leading-[2.05] text-foreground-secondary">
                     {t(paragraph, locale)}
                   </p>
                 </Reveal>
@@ -341,7 +341,7 @@ export function PortfolioIntro({ locale, copy = {}, profile }: { locale: Locale;
       </section>
 
       {/* ================= the counters, one baseline row ================= */}
-      <section className="border-y border-foreground/80">
+      <section className="public-stats border-y border-foreground/80">
         <div className="container-x px-5 py-8 sm:px-8 md:px-10 md:py-10">
           <div className="grid grid-cols-2 md:grid-cols-4 md:divide-x md:divide-border rtl:divide-x-reverse">
             {p.stats.map((stat) => (
@@ -362,7 +362,7 @@ export function PortfolioIntro({ locale, copy = {}, profile }: { locale: Locale;
       </section>
 
       {/* ================= ۰۲ — the path, outlined periods over the line ================= */}
-      <section className="border-b border-border bg-background-secondary">
+      <section className="public-path border-b border-border bg-background-secondary">
         <div className="container-x relative px-5 py-14 sm:px-8 md:px-10">
           <span
             aria-hidden
@@ -409,7 +409,7 @@ export function PortfolioIntro({ locale, copy = {}, profile }: { locale: Locale;
       </section>
 
       {/* ================= ۰۳ — the facts and the academy bridge ================= */}
-      <section className="container-x relative px-5 pb-16 pt-14 sm:px-8 md:px-10">
+      <section className="public-facts container-x relative px-5 pb-16 pt-14 sm:px-8 md:px-10">
         <span
           aria-hidden
           className="pointer-events-none absolute -top-1 start-[-1.5rem] hidden select-none text-[17rem] leading-none text-transparent lg:block"
@@ -433,7 +433,7 @@ export function PortfolioIntro({ locale, copy = {}, profile }: { locale: Locale;
         </dl>
 
         {/* the jade bridge to the academy */}
-        <Reveal className="mt-10 flex flex-col gap-4 rounded-2xl bg-accent px-6 py-5 text-accent-foreground sm:flex-row sm:items-center sm:justify-between">
+        <Reveal className="public-facts-bridge mt-10 flex flex-col gap-4 rounded-2xl bg-accent px-6 py-5 text-accent-foreground sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-2xl">
             <p className="text-label text-white/75">{t(p.academyBridge.label, locale)}</p>
             <p className="mt-2 text-body-sm text-white/85">{t(p.academyBridge.note, locale)}</p>

@@ -75,7 +75,7 @@ export function PortfolioGrid({ items, categories, initialDiscipline }: Props) {
       {sorted.length === 0 ? (
         <p className="container-x mt-20 text-center text-body text-muted">{dict.common.empty}</p>
       ) : (
-        <div className="container-x mt-8 grid grid-cols-2 gap-x-4 gap-y-9 pb-24 sm:gap-x-6 lg:grid-cols-3 lg:gap-x-7 lg:gap-y-12">
+        <div className="public-portfolio-grid container-x mt-8 grid grid-cols-2 gap-x-4 gap-y-9 pb-24 sm:gap-x-6 lg:grid-cols-3 lg:gap-x-7 lg:gap-y-12">
           {sorted.map((c, i) => (
             <Reveal key={c.id} delay={i * 50}>
               <Link href={href(locale, `/portfolio/${c.slug}`)} className="group block">
@@ -104,7 +104,7 @@ export function PortfolioGrid({ items, categories, initialDiscipline }: Props) {
                   </p>
                   <span aria-hidden className="h-1.5 w-1.5 shrink-0 rotate-45 bg-accent/40" />
                 </div>
-                <h3 className="mt-2 font-display text-h4 leading-snug text-balance transition-colors group-hover:text-accent sm:text-h3 sm:leading-tight">
+                <h3 className="public-card-title mt-2 font-display text-h4 leading-snug text-balance transition-colors group-hover:text-accent sm:text-h3 sm:leading-tight">
                   {t(c.title, locale)}
                 </h3>
                 <p className="mt-1.5 line-clamp-2 text-caption text-muted">{t(c.subtitle, locale)}</p>

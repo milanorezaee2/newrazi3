@@ -97,7 +97,7 @@ export function PortfolioDetailView({ locale, slug, content, work, nonce }: {
         <div className="container-x relative flex h-full flex-col justify-end pb-12 pt-[calc(var(--header-h))]">
           <Breadcrumb items={breadcrumb} locale={locale} className="mb-6 text-white/60 [&_a]:text-white/60 [&_a:hover]:text-white [&_.text-foreground]:text-white [&_.text-foreground-secondary]:text-white/60 [&_.text-border]:text-white/25" />
           <p className="anim-blur-in text-label text-white/70">{p.category ? t(p.category.name, locale) : ""} · {yr}</p>
-          <h1 className="anim-blur-in mt-4 max-w-4xl font-display text-display text-balance" style={{ animationDelay: "100ms" }}>{t(p.title, locale)}</h1>
+          <h1 className="public-page-title anim-blur-in mt-4 max-w-4xl font-display text-display text-balance" style={{ animationDelay: "100ms" }}>{t(p.title, locale)}</h1>
           <p className="anim-blur-in mt-4 max-w-xl text-body-lg text-white/75" style={{ animationDelay: "200ms" }}>{t(p.subtitle, locale)}</p>
         </div>
       </section>
@@ -107,11 +107,11 @@ export function PortfolioDetailView({ locale, slug, content, work, nonce }: {
       <section data-plate className="section-plate container-x my-8 px-5 py-12 sm:px-8 md:px-10">
         <div className="grid gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <p className="font-display text-h2 leading-snug text-balance">{t(p.intro, locale)}</p>
+            <p className="public-lead font-display text-h2 leading-snug text-balance">{t(p.intro, locale)}</p>
           </Reveal>
           <Reveal className="lg:col-span-4 lg:col-start-9" delay={100}>
             <div className="lg:sticky lg:top-[calc(var(--header-h)+24px)]">
-              <dl className="grid grid-cols-2 gap-x-6 gap-y-5 rounded-xl border border-border bg-background-secondary p-6 text-sm">
+              <dl className="public-card-body grid grid-cols-2 gap-x-6 gap-y-5 rounded-xl border border-border bg-background-secondary p-6 text-sm">
                 {(p.client.fa || p.client.en) && <Meta k={d.common.client} v={t(p.client, locale)} />}
                 <Meta k={d.common.location} v={t(p.location, locale)} />
                 <Meta k={d.common.year} v={String(yr)} />
@@ -193,7 +193,7 @@ export function PortfolioDetailView({ locale, slug, content, work, nonce }: {
       )}
 
       {relatedCourses.length > 0 && (
-        <section data-plate className="section-plate mx-auto my-10 max-w-[min(100%-2rem,1200px)] px-5 py-12 sm:px-8">
+        <section data-plate className="public-narrow-plate section-plate mx-auto my-10 max-w-[min(100%-2rem,1200px)] px-5 py-12 sm:px-8">
           <div className="container-x section-y">
             <SectionHeader
               eyebrow={locale === "fa" ? "آکادمی" : "Academy"}

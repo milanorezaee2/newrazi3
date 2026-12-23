@@ -106,14 +106,14 @@ export function PortfolioHero({ locale, background, slides, intervalMs, scrim, h
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8fd0c4]">{eyebrow}</p>
             </div>
 
-            <h1 className="mt-5 font-display text-[clamp(2.05rem,7.4vw,5.25rem)] leading-[1.16] tracking-tight md:mt-6 md:leading-[1.14] lg:text-[clamp(1.9rem,5.3vw,5.25rem)]">
+            <h1 className="public-hero-title public-portfolio-hero-title mt-5 font-display text-[clamp(2.05rem,7.4vw,5.25rem)] leading-[1.16] tracking-tight md:mt-6 md:leading-[1.14] lg:text-[clamp(1.9rem,5.3vw,5.25rem)]">
               <span className="block">{titleLine1}</span>
               {titleLine2 && <span className="mt-1 block text-[#8fd0c4]">{titleLine2}</span>}
             </h1>
 
-            <p className="mt-5 max-w-[46ch] text-[15px] leading-8 text-white/70 md:mt-6 md:text-base lg:mt-4">{desc}</p>
+            <p className="public-hero-copy mt-5 max-w-[46ch] text-[15px] leading-8 text-white/70 md:mt-6 md:text-base lg:mt-4">{desc}</p>
 
-            <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3 md:mt-9 lg:mt-4">
+            <div className="public-hero-actions mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3 md:mt-9 lg:mt-4">
               <a
                 href={copy?.primary?.href || "#works"}
                 className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#0f6d61] px-7 text-sm font-semibold text-white shadow-[0_14px_34px_-18px_rgba(15,109,97,0.85)] transition-colors hover:bg-[#128275] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"

@@ -26,7 +26,7 @@ export function SectionHeader({ eyebrow, title, description, href, hrefLabel, al
             {eyebrow}
           </p>
         )}
-        <h2 className={cn("font-display text-balance", size === "lg" ? "text-h1" : "text-h2", inverse ? "text-white" : "text-foreground")}>{title}</h2>
+        <h2 className={cn("public-section-title font-display text-balance", size === "lg" ? "text-h1" : "text-h2", inverse ? "text-white" : "text-foreground")}>{title}</h2>
         {description && <p className={cn("section-header__desc mt-4 text-body-lg max-w-xl", inverse ? "text-white/70" : "text-foreground-secondary", align === "center" && "mx-auto")}>{description}</p>}
       </div>
       {href && hrefLabel && (

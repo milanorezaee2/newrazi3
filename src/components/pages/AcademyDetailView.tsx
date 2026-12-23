@@ -72,7 +72,7 @@ export function AcademyDetailView({ model, nonce, previewOnly = false }: { model
             {e.category && <Badge tone="glass">{t(e.category.name, locale)}</Badge>}
             <Badge tone="glass">{d.common[e.difficulty]}</Badge>
           </div>
-          <h1 className="anim-blur-in mt-4 max-w-4xl font-display text-h1 text-balance" style={{ animationDelay: "100ms" }}>
+          <h1 className="public-page-title anim-blur-in mt-4 max-w-4xl font-display text-h1 text-balance" style={{ animationDelay: "100ms" }}>
             {t(e.title, locale)}
           </h1>
           <div className="anim-fade-up mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-caption text-white/75" style={{ animationDelay: "200ms" }}>
@@ -131,11 +131,11 @@ export function AcademyDetailView({ model, nonce, previewOnly = false }: { model
 
       {/* Main content + sidebar */}
       <section data-plate className="section-plate container-x my-8 px-5 py-12 sm:px-8 md:px-10">
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div className="public-course-layout grid gap-12 lg:grid-cols-12">
           {/* Article body */}
-          <div className="lg:col-span-8">
+          <div className="public-course-article lg:col-span-8">
             <Reveal>
-              <p className="font-display text-h3 leading-relaxed text-foreground text-balance">{t(e.excerpt, locale)}</p>
+              <p className="public-lead font-display text-h3 leading-relaxed text-foreground text-balance">{t(e.excerpt, locale)}</p>
             </Reveal>
             <Reveal className="prose-ra mt-10" delay={80}>
               {paragraphs.map((p, i) => <p key={i}>{p}</p>)}
@@ -145,8 +145,8 @@ export function AcademyDetailView({ model, nonce, previewOnly = false }: { model
           </div>
 
           {/* Sticky sidebar */}
-          <aside className="lg:col-span-4">
-            <div className="rounded-xl border border-border p-5 lg:sticky lg:top-[calc(var(--header-h-compact)+1.5rem)] space-y-5">
+          <aside className="public-course-sidebar lg:col-span-4">
+            <div className="public-card-body rounded-xl border border-border p-5 lg:sticky lg:top-[calc(var(--header-h-compact)+1.5rem)] space-y-5">
               {/* Price / enroll CTA */}
               {e.price && (
                 <div className="rounded-lg bg-background-secondary px-4 py-3">
@@ -292,7 +292,7 @@ export function AcademyDetailView({ model, nonce, previewOnly = false }: { model
       )}
 
       {disciplineWorks.length > 0 && (
-        <section data-plate className="section-plate mx-auto my-10 max-w-[min(100%-2rem,1200px)] px-5 py-12 sm:px-8">
+        <section data-plate className="public-narrow-plate section-plate mx-auto my-10 max-w-[min(100%-2rem,1200px)] px-5 py-12 sm:px-8">
           <div className="container-x section-y">
             <SectionHeader
               eyebrow={locale === "fa" ? "اثبات کاربرد" : "Applied proof"}

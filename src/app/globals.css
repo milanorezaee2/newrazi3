@@ -5731,3 +5731,136 @@ html[lang="fa"] .site-footer__title {
     padding: 0.75rem 0.9rem;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Desktop compact editorial scale
+
+   The reference composition is an 80% desktop view. Rem-based Tailwind spacing
+   and the public type scale therefore need a 12px root (15px * 0.8). Keep this
+   guard on the public shell so phones, authentication and admin keep their
+   original 15px layout. Fixed pixel values are handled separately below.
+   -------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  html:has(.public-app-shell):not(:has(.auth-shell-page)) {
+    font-size: 12px;
+  }
+
+  body .public-app-shell:not(:has(.auth-shell-page)) {
+    font-size: 12px;
+    --container: 1088px;
+    --header-h: 61px;
+    --header-h-compact: 48px;
+  }
+
+  body .public-app-shell .container-x {
+    max-width: 1088px;
+  }
+
+  /* These logos and header controls contain fixed pixel values rather than
+     rem-based utilities, so scale those values explicitly. */
+  body .public-app-shell .site-header .atelier-logo,
+  body .public-app-shell .site-footer .atelier-logo {
+    font-size: 13.6px;
+  }
+
+  body .public-app-shell .site-header__hero-logo,
+  body .public-app-shell .site-footer__logo-image {
+    width: 110px;
+    height: 28px;
+  }
+
+  body .public-app-shell .site-header nav a {
+    height: 30px;
+    padding-inline: 10.5px;
+    font-size: 11.2px;
+  }
+
+  /* The source grids use fixed pixel tracks. At the reference scale these
+     become 278px, 512px and 198px respectively; all gaps remain rem-based. */
+  body .public-app-shell .public-intro-hero .portfolio-intro-spread {
+    grid-template-columns: minmax(0, 1fr) 278px;
+    gap: 36px;
+  }
+
+  body .public-app-shell .public-reading-section .portfolio-profile-reading-grid {
+    grid-template-columns: minmax(0, 512px) minmax(0, 1fr);
+  }
+
+  body .public-app-shell .public-academy-catalog {
+    grid-template-columns: 198px minmax(0, 1fr);
+    column-gap: 24px;
+  }
+
+  body .public-app-shell .public-narrow-plate {
+    max-width: min(calc(100% - 2rem), 960px);
+  }
+
+  body .public-app-shell .public-portfolio-card {
+    min-height: 224px;
+  }
+
+  /* Course detail: keep the article from stretching to the lesson rail and
+     retain the compact rail's measured vertical rhythm. The rest of the
+     course layout already scales correctly with the public root size. */
+  body .public-app-shell .public-course-layout {
+    align-items: start;
+  }
+
+  body .public-app-shell .public-course-sidebar .public-card-body {
+    padding: 15px !important;
+  }
+
+  body .public-app-shell .public-course-sidebar .public-card-body > * + * {
+    margin-top: 15px !important;
+  }
+
+  body .public-app-shell .public-course-sidebar form.space-y-3 > * + * {
+    margin-top: 9px !important;
+  }
+
+  body .public-app-shell .public-course-sidebar form label {
+    margin-bottom: 3px !important;
+  }
+
+  body .public-app-shell .public-course-sidebar form > p {
+    margin-bottom: 0 !important;
+    padding-block: 2px !important;
+    font-size: 11px;
+    line-height: 1.1;
+  }
+
+  body .public-app-shell .public-course-sidebar dl > div {
+    padding-block: 6px;
+  }
+
+  body .public-app-shell .public-course-progress > div:first-child > div:first-child {
+    font-size: 11px;
+  }
+
+  body .public-app-shell .public-course-progress > div:first-child > div:nth-child(2) {
+    margin-top: 4px;
+  }
+
+  body .public-app-shell .public-course-progress > div:first-child > p {
+    margin-top: 3px;
+  }
+
+  body .public-app-shell .public-course-progress > p {
+    font-size: 11px;
+  }
+
+  body .public-app-shell .public-course-progress .space-y-1 > li {
+    gap: 4px;
+    padding: 6px;
+  }
+
+  body .public-app-shell .public-course-progress .space-y-1 > li > button {
+    gap: 6px;
+    padding: 2px 4px;
+  }
+
+  body .public-app-shell .public-course-progress .space-y-1 > li,
+  body .public-app-shell .public-course-progress .space-y-1 > li * {
+    line-height: 1.35;
+  }
+}

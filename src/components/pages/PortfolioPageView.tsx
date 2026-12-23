@@ -126,7 +126,7 @@ export function PortfolioPageView({ locale, content, discipline, previewOnly = f
           return (
             <Fragment key="works">
               {/* masthead: eyebrow on a rule, giant title beside a ruled note */}
-              <section id="works" data-plate className="container-x relative scroll-mt-[calc(var(--header-h)+1rem)] px-5 pb-12 pt-16 sm:px-8 md:px-10">
+              <section id="works" data-plate className="public-section-heading container-x relative scroll-mt-[calc(var(--header-h)+1rem)] px-5 pb-12 pt-16 sm:px-8 md:px-10">
                 <span
                   aria-hidden
                   className="pointer-events-none absolute top-[5.5rem] start-[-1rem] hidden select-none text-[10rem] leading-none text-transparent lg:block"
@@ -186,7 +186,7 @@ export function PortfolioPageView({ locale, content, discipline, previewOnly = f
           return (
             <Fragment key="academy">
               {/* Academy follows the works section's flat editorial masthead and quiet card plate. */}
-              <section id="academy" data-plate className="container-x relative scroll-mt-[calc(var(--header-h)+1rem)] px-5 pb-12 pt-16 sm:px-8 md:px-10">
+              <section id="academy" data-plate className="public-section-heading container-x relative scroll-mt-[calc(var(--header-h)+1rem)] px-5 pb-12 pt-16 sm:px-8 md:px-10">
                 <span
                   aria-hidden
                   className="pointer-events-none absolute top-[5.5rem] start-[-1rem] hidden select-none text-[10rem] leading-none text-transparent lg:block"

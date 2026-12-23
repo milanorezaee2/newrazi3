@@ -73,7 +73,7 @@ export function StartPageView({ locale }: { locale: Locale }) {
           <span className="inline-block h-px w-6 bg-accent/60" />
           {fa ? "شروع" : "Start"}
         </p>
-        <h1 className="mt-4 max-w-3xl font-display text-display text-balance">
+        <h1 className="public-page-title mt-4 max-w-3xl font-display text-display text-balance">
           {fa ? "یاد بگیرید، بسازید، یا همکاری کنید." : "Learn it, commission it, or both."}
         </h1>
         <p className="mt-4 max-w-2xl text-body-lg leading-relaxed text-foreground-secondary">
@@ -98,7 +98,7 @@ export function StartPageView({ locale }: { locale: Locale }) {
               </>
             );
             const classes =
-              "group flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-foreground/30 hover:shadow-medium";
+              "public-card-body group flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-foreground/30 hover:shadow-medium";
             return card.external ? (
               <a key={card.key} href={card.href} className={classes}>
                 {content}
