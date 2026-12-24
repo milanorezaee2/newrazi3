@@ -76,11 +76,14 @@ npm run typecheck         # باید بدون خطا باشد
 
 - ورود گوگل: باید Client ID/Secret گوگل در داشبورد Supabase ثبت شود؛ تا آن موقع
   دکمه خطای روشن `google_not_configured` می‌دهد.
-- `robots.txt` / `sitemap.xml` دیگر ساخته نمی‌شوند (قبلاً از PHP می‌آمدند).
 - اگر لینک Google Meet برای وبینار لازم شد، بهتر است در محتوای عمومی نباشد و از
   `rosie_webinar_join_url` استفاده شود.
-- بخش «کاربران» در پنل ادمین وجود ندارد؛ اگر لازم شد، باید یک RPC ادمین‌محور
-  برای فهرست `rosie_profiles` اضافه شود.
+- بخش «کاربران» اضافه شد (`rosie_admin_list_users` / `rosie_admin_set_role`).
+  حذف کامل حساب از پنل انجام نمی‌شود و باید از داشبورد Supabase باشد.
+- `robots.txt` و `sitemap.xml` با `npm run sitemap` از محتوای زنده ساخته می‌شوند
+  و در `dist` می‌مانند.
+- PWA (نصب روی گوشی) داخل `assets/pwa` برگشت؛ `.htaccess` هدر
+  `Service-Worker-Allowed: /` را می‌دهد.
 
 ## ۷) قواعد امنیتی
 
