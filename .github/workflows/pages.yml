@@ -1,8 +1,8 @@
-name: GitHub Pages static preview
+name: GitHub Pages preview
 
 on:
   push:
-    branches: [main, 'arena/f956a0a9-newrazi']
+    branches: [main, master, 'arena/**']
   workflow_dispatch:
 
 permissions:
@@ -24,17 +24,15 @@ jobs:
           node-version: '20'
           cache: npm
       - run: npm ci
-      - name: Generate a read-only snapshot
+      - name: Build the project-site bundle
         run: |
-          npm run dev -- --hostname 127.0.0.1 --port 3100 > /tmp/site.log 2>&1 &
-          for i in $(seq 1 120); do
-            if curl --silent --fail http://127.0.0.1:3100/api/health > /dev/null; then break; fi
-            sleep 1
-          done
-          node scripts/pages/snapshot.mjs || { cat /tmp/site.log; exit 1; }
+          PAGES_BASE="/${GITHUB_REPOSITORY#*/}"
+          export PAGES_BASE
+          npx vite build --base="$PAGES_BASE/"
+          node scripts/pages/prepare-pages.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: pages-output
+          path: dist
   deploy:
     needs: build
     runs-on: ubuntu-latest

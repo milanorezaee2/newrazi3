@@ -529,9 +529,14 @@ function PublicPages() {
   );
 }
 
+/* GitHub Pages serves this build from /<repo>/, so the router has to strip the
+   same base Vite used for the assets. The cPanel build keeps base "/" and no
+   basename, so its behaviour is unchanged. */
+const routerBase = import.meta.env.BASE_URL.replace(/\/+$/, "");
+
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={routerBase || undefined}>
       <SiteDataProvider>
         <ScrollReset />
         <RedirectGate>

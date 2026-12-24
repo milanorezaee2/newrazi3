@@ -72,3 +72,6 @@ downloads/*.zip
 
 # Generated GitHub Pages preview (built by Actions)
 /pages-output/
+
+# local GitHub Pages artifact used by scripts/pages/prepare-pages.mjs
+dist-pages/
