@@ -27,7 +27,7 @@ export function PublicPwaRegister() {
     if ("serviceWorker" in navigator) {
       // This worker only provides a network-first offline fallback for public
       // locale pages. It does not cache account, checkout, API, or admin data.
-      void navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch((error: unknown) => {
+      void navigator.serviceWorker.register("/assets/pwa/sw.js", { scope: "/" }).catch((error: unknown) => {
         console.warn("[pwa] public service worker registration failed:", error);
       });
     }

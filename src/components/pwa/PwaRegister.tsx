@@ -19,7 +19,7 @@ export function PwaRegister() {
     const register = async () => {
       try {
         // Keep the worker confined to the admin app; never intercept the public site.
-        const reg = await navigator.serviceWorker.register("/admin/sw.js", { scope: "/admin/" });
+        const reg = await navigator.serviceWorker.register("/assets/pwa/sw.js", { scope: "/admin/" });
 
         // Update flow: a new SW is waiting → tell the UI
         reg.addEventListener("updatefound", () => {
