@@ -39,3 +39,17 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify the published page
+        run: |
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /tmp/page.html -w "%{http_code}" "https://milanorezaee2.github.io/newrazi3/")
+            fallback=$(curl -s -o /dev/null -w "%{http_code}" "https://milanorezaee2.github.io/newrazi3/404.html")
+            asset=$(curl -s -o /dev/null -w "%{http_code}" "https://milanorezaee2.github.io/newrazi3/fonts/iransanse-web/IRANSansWeb.woff2")
+            if [ "$code" = "200" ] && [ "$fallback" = "200" ] && [ "$asset" = "200" ] && grep -q '/newrazi3/assets/' /tmp/page.html; then
+              echo "live: index $code, 404 fallback $fallback, font $asset"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Pages did not serve the new bundle"
+          exit 1
