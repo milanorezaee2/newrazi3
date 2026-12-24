@@ -1,0 +1,82 @@
+name: Staging content migration
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: "dry-run does not write; import inserts once then verifies; verify only checks existing staging data"
+        required: true
+        type: choice
+        options:
+          - dry-run
+          - import
+          - verify
+          - next-smoke
+          - cas-smoke
+        default: dry-run
+
+permissions:
+  contents: read
+
+concurrency:
+  group: staging-content-migration
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-24.04
+    environment: staging
+    timeout-minutes: 10
+    env:
+      SUPABASE_MIGRATION_TARGET: staging
+      SUPABASE_STAGING_URL: ${{ secrets.SUPABASE_STAGING_URL }}
+      SUPABASE_STAGING_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_STAGING_SERVICE_ROLE_KEY }}
+      SUPABASE_STAGING_PROJECT_REF: ${{ vars.SUPABASE_STAGING_PROJECT_REF }}
+    steps:
+      - name: Check out selected branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Confirm configured staging project
+        if: inputs.operation != 'dry-run'
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          const ref = process.env.SUPABASE_STAGING_PROJECT_REF;
+          const rawUrl = process.env.SUPABASE_STAGING_URL;
+          const key = process.env.SUPABASE_STAGING_SERVICE_ROLE_KEY;
+          if (!ref || !rawUrl || !key) throw new Error('Configure the staging project ref and both staging secrets in the GitHub staging environment.');
+          const url = new URL(rawUrl);
+          if (url.protocol !== 'https:' || url.hostname !== `${ref}.supabase.co` || url.pathname !== '/' || url.search || url.hash || url.username || url.password) {
+            throw new Error('The staging URL must be the HTTPS Supabase URL for the configured staging project ref.');
+          }
+          console.log('Staging project URL matches the configured staging project ref. Secret values were not printed.');
+          NODE
+
+      - name: Dry-run against the tracked deploy snapshot
+        if: inputs.operation == 'dry-run'
+        run: npm run migration:import:staging -- --source=deploy/content.json
+
+      - name: Insert content into the empty staging row
+        if: inputs.operation == 'import'
+        run: npm run migration:import:staging -- --source=deploy/content.json --apply
+
+      - name: Verify imported staging content
+        if: inputs.operation == 'import' || inputs.operation == 'verify'
+        run: npm run migration:verify:staging -- --source=deploy/content.json
+
+      - name: Check Next.js server reads staging content
+        if: inputs.operation == 'next-smoke'
+        run: node scripts/migration/smoke-next-staging.mjs
+
+      - name: Test staging ETag compare-and-set concurrency
+        if: inputs.operation == 'cas-smoke'
+        run: node scripts/migration/smoke-supabase-cas.mjs
