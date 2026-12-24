@@ -1,4 +1,3 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { type CSSProperties } from "react";
 import { CinematicBackdrop, type CinematicSlide } from "@/components/ui/CinematicBackdrop";
 import { PortfolioHeroVideo } from "./PortfolioHeroVideo";
@@ -19,8 +18,8 @@ interface Props {
   heroControls: PageHeroSettings;
   /**
    * Copy overrides from the page manager; empty values keep the CMS defaults.
-   * The headline is edited as two lines — the second one is the gold line, so
-   * saving only the first never silently removes it.
+   * The gallery plate carries one line only: line two is the gold tail of the
+   * same sentence, so saving one line never silently removes the other.
    */
   copy?: {
     eyebrow?: string;
@@ -31,7 +30,7 @@ interface Props {
     subtitle?: string;
     /** هالهٔ نور پشت تیتر — the panel can switch it off. */
     glow?: boolean;
-    /** Button labels + targets; empty strings keep the shipped ones. */
+    /** Kept for stored documents; the gallery plate no longer renders buttons. */
     primary?: { label?: string; href?: string };
     secondary?: { label?: string; href?: string };
     /** نمایش متن — the headline's entrance; absent keeps the shipped one. */
@@ -45,22 +44,27 @@ interface Props {
 }
 
 /**
- * The studio's cover. Exclusive to /portfolio; never used for an artist's page.
+ * The studio's cover — «قاب گالری».
  *
- * Composition: a single start-aligned editorial column with large type, and the
- * film plate in the opposite column (the left in Persian), both centred
- * vertically inside a full-height section. The photograph stays a dimmed
- * backdrop so the typography — not the photo — carries the page.
+ * The hero is no longer a full-bleed photograph. It is a print on a warm ink
+ * mat: the sequence, its Ken Burns push and the film grain live inside a
+ * rounded plate with a hairline of gold/ivory (#e4cba4) and a fine inner
+ * bevel. The only copy inside the plate is one line — «از یک نقش، به یک جهان.»
+ * — set in a light display weight; the second half turns italic gold.
+ *
+ * The preview film is a separate object: a small mounted print at the plate's
+ * lower edge, with its own ivory mat, gold hairline, shorter 3:2 crop and a
+ * slight tilt, so it is never confused with the gallery plate itself.
+ *
+ * Exclusive to /portfolio; never used for an artist's page.
  */
 export function PortfolioHero({ locale, background, slides, intervalMs, scrim, heroControls, copy, video, settings, previewOnly = false }: Props) {
   const fa = locale === "fa";
   const cfg = { ...defaultSettings, ...settings };
 
   /* Page-manager copy wins; otherwise the CMS hero text; otherwise the seed. */
-  const eyebrow = copy?.eyebrow || (fa ? cfg.eyebrowFa : cfg.eyebrowEn);
   const titleLine1 = (fa ? copy?.titleLine1Fa : copy?.titleLine1En) || (fa ? cfg.titleLine1Fa : cfg.titleLine1En);
   const titleLine2 = (fa ? copy?.titleLine2Fa : copy?.titleLine2En) || (fa ? cfg.titleLine2Fa : cfg.titleLine2En);
-  const desc = copy?.subtitle || (fa ? cfg.descFa : cfg.descEn);
 
   const effect = heroTextEffect(copy?.effect);
 
@@ -76,69 +80,53 @@ export function PortfolioHero({ locale, background, slides, intervalMs, scrim, h
     <section
       data-portfolio-hero
       data-hero
-      className="hero-managed-height relative isolate flex flex-col justify-center overflow-hidden bg-[#0d1512] text-white"
+      className="portfolio-plate-hero hero-managed-height relative isolate overflow-hidden bg-[#0d1512] text-white"
       style={{ ...heightStyle, ...(previewOnly ? { marginBlockEnd: "2rem" } : {}) }}
     >
-      {/* ── Backdrop: a short sequence of related photographs ── */}
-      <CinematicBackdrop
-        slides={slides?.length ? slides : [{ src: background }]}
-        scrim="light"
-        tint={scrim}
-        focusX={heroControls.focusX}
-        focusY={heroControls.focusY}
-        priority
-        interval={intervalMs ?? 7000}
-      />
-      {/* هاله — a soft halo behind the headline; off means no halo at all. */}
-      {copy?.glow !== false && (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-y-0 start-0 w-[70%] bg-[radial-gradient(60%_55%_at_25%_45%,rgba(143,208,196,0.16)_0%,rgba(13,21,18,0)_70%)]"
-        />
-      )}
+      {/* ── The mat: a narrow ink margin all round the print ── */}
+      <div className="portfolio-plate-hero__mat">
+        <div className="portfolio-plate" data-gallery-plate>
+          {/* ── Inside the plate: sequence, push, grain and legibility ── */}
+          <CinematicBackdrop
+            slides={slides?.length ? slides : [{ src: background }]}
+            scrim="light"
+            tint={scrim}
+            focusX={heroControls.focusX}
+            focusY={heroControls.focusY}
+            priority
+            interval={intervalMs ?? 7000}
+          />
 
-      <div className="container-x relative pb-[14px] pt-[calc(var(--header-h-mobile)+1rem)] md:pb-[22px] md:pt-[calc(var(--header-h)+1.75rem)]">
-        <div className="portfolio-hero-grid">
-          {/* ── Editorial column: one column of copy, start-aligned ── */}
-          <div className={`min-w-0 ${effect.wrapper}`}>
-            <div className="flex items-center gap-4">
-              <span className="h-px w-10 shrink-0 bg-[#8fd0c4]/70" aria-hidden />
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8fd0c4]">{eyebrow}</p>
+          {/* A quiet central vignette so one line of type always holds. */}
+          <div aria-hidden className="portfolio-plate__veil" />
+
+          {/* هاله — a soft warm halo behind the headline; off means none at all. */}
+          {copy?.glow !== false && <div aria-hidden className="portfolio-plate__halo" />}
+
+          <div className="portfolio-plate__stage">
+            <div className="portfolio-plate__title-row">
+              <h1 className={`portfolio-plate__title ${effect.wrapper}`}>
+                <span className={effect.line(0).className} style={effect.line(0).style}>
+                  {titleLine1}
+                </span>{" "}
+                {titleLine2 && (
+                  <span className={`portfolio-plate__title-accent ${effect.line(1).className}`} style={effect.line(1).style}>
+                    <span className="portfolio-plate__title-accent-inner">{titleLine2}</span>
+                  </span>
+                )}
+              </h1>
             </div>
 
-            <h1 className="public-hero-title public-portfolio-hero-title mt-5 font-display text-[clamp(2.05rem,7.4vw,5.25rem)] leading-[1.16] tracking-tight md:mt-6 md:leading-[1.14] lg:text-[clamp(1.9rem,5.3vw,5.25rem)]">
-              <span className="block">{titleLine1}</span>
-              {titleLine2 && <span className="mt-1 block text-[#8fd0c4]">{titleLine2}</span>}
-            </h1>
-
-            <p className="public-hero-copy mt-5 max-w-[46ch] text-[15px] leading-8 text-white/70 md:mt-6 md:text-base lg:mt-4">{desc}</p>
-
-            <div className="public-hero-actions mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3 md:mt-9 lg:mt-4">
-              <a
-                href={copy?.primary?.href || "#works"}
-                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#0f6d61] px-7 text-sm font-semibold text-white shadow-[0_14px_34px_-18px_rgba(15,109,97,0.85)] transition-colors hover:bg-[#128275] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              >
-                {copy?.primary?.label || (fa ? "کشف آثار و پروژه‌ها" : "Explore the work")}
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 rtl-flip" aria-hidden />
-              </a>
-              <a
-                href={copy?.secondary?.href || "#about"}
-                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-white/20 px-6 text-sm text-white/85 transition-colors hover:border-white/40 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              >
-                {copy?.secondary?.label || (fa ? "آشنایی با مدرس" : "Meet the instructor")}
-                <ArrowDown className="h-3.5 w-3.5" aria-hidden />
-              </a>
-            </div>
-          </div>
-
-          {/* ── The film: the opposite column, the left in Persian ── */}
-          <div className="portfolio-hero-video-column">
-            <PortfolioHeroVideo
-              src={video.src}
-              poster={video.poster}
-              locale={locale}
-              offsetLeft={cfg.videoOffsetLeft}
-            />
+            {/* ── The preview: a smaller, differently framed print on the plate ── */}
+            <figure className="portfolio-plate__preview">
+              <div className="portfolio-preview-frame">
+                <div className="portfolio-preview-frame__inner">
+                  <PortfolioHeroVideo src={video.src} poster={video.poster} locale={locale} />
+                </div>
+                <span aria-hidden className="portfolio-preview-frame__corner portfolio-preview-frame__corner--start" />
+                <span aria-hidden className="portfolio-preview-frame__corner portfolio-preview-frame__corner--end" />
+              </div>
+            </figure>
           </div>
         </div>
       </div>

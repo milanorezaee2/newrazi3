@@ -5864,3 +5864,307 @@ html[lang="fa"] .site-footer__title {
     line-height: 1.35;
   }
 }
+
+/* =============================================================================
+   PORTFOLIO HERO — «قاب گالری» / the gallery plate
+   -----------------------------------------------------------------------------
+   The cover is a print on a warm ink mat, not a full-bleed photograph:
+     · a narrow mat all round, a large rounded plate with a gold/ivory hairline
+       (#e4cba4) and a fine inner bevel;
+     · the sequence, its Ken Burns push and the grain stay inside the plate;
+     · one line of type — light display weight, warm off-white, gold italic tail;
+     · the preview film is a separate, smaller print with its own ivory mount,
+       gold line, 3:2 crop and a slight tilt, so the two frames never read alike.
+   The old split-grid rules above are left untouched for the admin preview.
+   ============================================================================= */
+.portfolio-plate-hero {
+  --plate-mat: clamp(10px, 1.6vw, 22px);
+  --plate-gold: #e4cba4;
+  --plate-ivory: #f3ebde;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding:
+    calc(var(--header-h-mobile) + var(--plate-mat) + 0.35rem)
+    var(--plate-mat)
+    var(--plate-mat);
+  background:
+    radial-gradient(120% 72% at 50% -12%, rgba(228, 203, 164, 0.1) 0%, rgba(228, 203, 164, 0) 58%),
+    linear-gradient(180deg, #10140f 0%, #0a0d0b 100%);
+}
+
+@media (min-width: 768px) {
+  .portfolio-plate-hero {
+    padding-top: calc(var(--header-h) + var(--plate-mat) + 0.5rem);
+  }
+}
+
+.portfolio-plate-hero__mat {
+  display: flex;
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  margin-inline: auto;
+}
+
+.portfolio-plate {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: 100%;
+  min-height: clamp(470px, 58svh, 1080px);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--plate-gold) 78%, transparent);
+  border-radius: clamp(16px, 1.8vw, 28px);
+  background: #0d1512;
+  box-shadow:
+    0 0 0 1px rgba(6, 9, 7, 0.9),
+    0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+    0 42px 96px -64px rgba(0, 0, 0, 0.95);
+}
+
+/* Inner bevel: the second, fainter line of a gallery mount. */
+.portfolio-plate::after {
+  position: absolute;
+  z-index: 6;
+  inset: clamp(7px, 0.8vw, 12px);
+  border: 1px solid rgba(228, 203, 164, 0.16);
+  border-radius: clamp(10px, 1.2vw, 20px);
+  content: "";
+  pointer-events: none;
+}
+
+/* The sequence's own controls keep their hairline marks, but they now align to
+   the plate's edges rather than the narrower site container. */
+body .public-app-shell .portfolio-plate .container-x,
+.portfolio-plate .container-x {
+  max-width: none;
+  padding-inline: clamp(0.9rem, 1.8vw, 1.6rem);
+}
+
+.portfolio-plate__veil {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(56% 46% at 50% 40%, rgba(9, 14, 12, 0.46) 0%, rgba(9, 14, 12, 0) 74%),
+    linear-gradient(180deg, rgba(9, 14, 12, 0.18) 0%, rgba(9, 14, 12, 0) 34%, rgba(9, 14, 12, 0.3) 100%);
+}
+
+.portfolio-plate__halo {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(44% 40% at 50% 40%, rgba(228, 203, 164, 0.16) 0%, rgba(13, 21, 18, 0) 72%);
+}
+
+.portfolio-plate__stage {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: center;
+  gap: clamp(1rem, 3vh, 2rem);
+  padding:
+    clamp(1.6rem, 4vw, 2.8rem)
+    clamp(1.2rem, 4vw, 3.2rem)
+    clamp(4.3rem, 8.5vh, 5.8rem);
+  pointer-events: none;
+}
+
+.portfolio-plate__title-row {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  place-items: center;
+}
+
+/* One line, thin. Persian drops Lalezar here for IRANSans at regular weight,
+   mirroring the «pf-hero-title» rule; English keeps the serif display. */
+.portfolio-plate__title {
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  color: var(--plate-ivory);
+  font-size: clamp(1.22rem, 7.2vw, 2.9rem);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: 0;
+  text-align: center;
+  text-wrap: nowrap;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 2px 28px rgba(0, 0, 0, 0.5);
+}
+
+/* The base layer owns a `:lang(fa)` !important Lalezar rule. An unlayered
+   !important loses to a layered one, so this override joins that layer and
+   wins on specificity — the same trick `.pf-hero-title` uses. */
+@layer base {
+  html[lang="fa"] .portfolio-plate__title,
+  html[lang="fa"] .portfolio-plate__title span {
+    font-family: "iransanse-web", system-ui, sans-serif !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+  }
+}
+
+html[lang="en"] .portfolio-plate__title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+}
+
+.portfolio-plate__title-accent {
+  display: inline-block;
+  margin-inline-start: 0.08em;
+  color: var(--plate-gold);
+  font-style: italic;
+}
+
+/* Persian faces carry no true italic, so a light optical slant stands in for
+   it — on the inner span, so the headline's entrance animation never wipes it. */
+.portfolio-plate__title-accent-inner {
+  display: inline-block;
+  transform: skewX(-4deg);
+  transform-origin: center bottom;
+}
+
+/* ── The preview print: a different frame, smaller, 3:2, slightly tilted ── */
+.portfolio-plate__preview {
+  width: min(64%, 230px);
+  margin: 0;
+  pointer-events: auto;
+  transition: transform 480ms var(--ease-out);
+}
+
+@media (min-width: 768px) {
+  .portfolio-plate__preview {
+    width: min(72%, 260px);
+  }
+}
+
+.portfolio-preview-frame {
+  position: relative;
+  padding: clamp(5px, 0.55vw, 8px);
+  border: 1px solid color-mix(in srgb, var(--plate-gold) 82%, #fff);
+  border-radius: 4px;
+  background: linear-gradient(150deg, #f6efe1 0%, #e8dbc6 46%, #d8c5a9 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.72) inset,
+    0 2px 6px rgba(0, 0, 0, 0.35),
+    0 20px 44px -24px rgba(0, 0, 0, 0.95);
+  transform: rotate(-1.6deg);
+  transition: transform 480ms var(--ease-out), box-shadow 480ms var(--ease-out);
+}
+
+.portfolio-preview-frame:hover {
+  transform: rotate(-0.35deg) translateY(-2px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 3px 8px rgba(0, 0, 0, 0.4),
+    0 26px 54px -26px rgba(0, 0, 0, 0.95);
+}
+
+.portfolio-preview-frame__inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #000;
+  box-shadow: 0 0 0 1px rgba(13, 21, 18, 0.55) inset;
+}
+
+/* The film keeps its own shorter crop; the player's rounded screen becomes a print. */
+.portfolio-preview-frame .portfolio-hero-video-frame {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.portfolio-preview-frame .portfolio-hero-video-frame button {
+  width: 54px;
+  height: 54px;
+}
+
+.portfolio-preview-frame .portfolio-hero-video-frame button svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 767px) {
+  .portfolio-preview-frame .portfolio-hero-video-frame button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .portfolio-preview-frame .portfolio-hero-video-frame button svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+/* Two small mount marks, like the pencil corners on a gallery mat. */
+.portfolio-preview-frame__corner {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.portfolio-preview-frame__corner--start {
+  top: 3px;
+  inset-inline-start: 3px;
+  border-top: 1px solid #a8895f;
+  border-inline-start: 1px solid #a8895f;
+}
+
+.portfolio-preview-frame__corner--end {
+  inset-inline-end: 3px;
+  bottom: 3px;
+  border-inline-end: 1px solid #a8895f;
+  border-bottom: 1px solid #a8895f;
+}
+
+@media (min-width: 768px) {
+  /* From tablet up the print sits at the plate's inline-end, like a mounted
+     sketch on the gallery wall; phones keep it centred under the line. */
+  .portfolio-plate__preview {
+    justify-self: end;
+  }
+}
+
+@media (min-width: 1024px) {
+  .portfolio-plate__stage {
+    gap: clamp(1.2rem, 3.2vh, 2.4rem);
+    padding:
+      clamp(2rem, 3.2vw, 3.2rem)
+      clamp(2rem, 4vw, 4.2rem)
+      clamp(4.6rem, 8vh, 6rem);
+  }
+
+  .portfolio-plate__title {
+    font-size: clamp(2.15rem, 4.35vw, 6rem);
+    line-height: 1.16;
+  }
+
+  .portfolio-plate__preview {
+    width: clamp(210px, 17vw, 272px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-plate__preview,
+  .portfolio-preview-frame {
+    transition: none;
+  }
+
+  .portfolio-preview-frame {
+    transform: none;
+  }
+}

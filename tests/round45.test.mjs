@@ -72,16 +72,18 @@ test("hero copy, the halo switch and both buttons survive a round trip", () => {
   assert.equal(unsafe.portfolio.hero.primaryCta.href, undefined);
 });
 
-test("the hero renders the panel's labels and honours the halo switch", () => {
+test("the heroes honour the halo switch, and the gallery cover carries its one-line title", () => {
   const academy = academySource();
   assert.match(academy, /heroGlow/);
   assert.match(academy, /primaryCta\.label/);
   assert.match(academy, /secondaryCta\.href/);
 
+  /* The gallery plate is headline-only by design: no CTA copy is rendered. */
   const portfolio = read("src/components/portfolio/PortfolioHero.tsx");
   assert.match(portfolio, /copy\?\.glow !== false/);
-  assert.match(portfolio, /copy\?\.primary\?\.label/);
-  assert.match(portfolio, /copy\?\.secondary\?\.href/);
+  assert.match(portfolio, /copy\?\.titleLine1Fa/);
+  assert.match(portfolio, /copy\?\.titleLine2Fa/);
+  assert.doesNotMatch(portfolio, /copy\?\.(?:primary|secondary)/);
 
   const editor = read("src/components/admin/PageHeroManager.tsx");
   assert.match(editor, /هالهٔ نور پشت تیتر/);
