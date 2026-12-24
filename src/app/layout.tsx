@@ -11,7 +11,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rosieatelier.com"),
+  metadataBase: new URL("https://rosyatelier.com"),
   title: "Rosie Atelier",
   description: "Pattern, design, creativity and lifestyle.",
 };

@@ -24,6 +24,8 @@ const KEEP_TOP_LEVEL = new Set([
   ".htaccess",
   "_redirects",
   "index.html",
+  "robots.txt",
+  "sitemap.xml",
 ]);
 
 function capitalLayoutPlugin(): Plugin {
@@ -59,7 +61,7 @@ export default defineConfig({
   define: {
     "process.env.NODE_ENV": JSON.stringify(process.env.NODE_ENV || "production"),
     "process.env.NEXT_PUBLIC_BASE_PATH": '""',
-    "process.env.NEXT_PUBLIC_SITE_URL": '"https://rosieatelier.com"',
+    "process.env.NEXT_PUBLIC_SITE_URL": '"https://rosyatelier.com"',
     "process.env.ROSIE_ADMIN_BYPASS": "undefined",
     "process.env.ROSIE_STACKBLITZ": '"0"',
   },

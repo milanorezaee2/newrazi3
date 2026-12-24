@@ -14,7 +14,7 @@ import { RAZIEH_PROFILE } from "@/lib/razieh-profile";
 export function StartPageView({ locale }: { locale: Locale }) {
   const fa = locale === "fa";
   const d = dictionaries[locale];
-  const email = "hello@rosieatelier.com";
+  const email = "hello@rosyatelier.com";
 
   const cards = [
     {
@@ -56,8 +56,8 @@ export function StartPageView({ locale }: { locale: Locale }) {
     "@type": "Person",
     name: RAZIEH_PROFILE.name[locale],
     jobTitle: RAZIEH_PROFILE.role[locale],
-    url: `https://rosieatelier.com/start`,
-    worksFor: { "@type": "Organization", name: "Rosie Atelier", url: "https://rosieatelier.com" },
+    url: `https://rosyatelier.com/start`,
+    worksFor: { "@type": "Organization", name: "Rosie Atelier", url: "https://rosyatelier.com" },
   };
 
   return (

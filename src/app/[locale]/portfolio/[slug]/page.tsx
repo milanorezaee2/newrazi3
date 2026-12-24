@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   const title = t(p.title, locale);
   const description = t(p.intro, locale);
-  const url = `https://rosieatelier.com/portfolio/${slug}`;
+  const url = `https://rosyatelier.com/portfolio/${slug}`;
   /* Per-item card: the work's own cover, cropped and stamped server-side. */
   const card = ogImageUrl({
     src: p.cover,

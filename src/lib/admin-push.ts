@@ -63,7 +63,7 @@ export function adminPushConfig() {
   const publicKey = process.env.ADMIN_PUSH_VAPID_PUBLIC_KEY?.trim() ?? "";
   const privateKey = process.env.ADMIN_PUSH_VAPID_PRIVATE_KEY?.trim() ?? "";
   const subject = process.env.ADMIN_PUSH_VAPID_SUBJECT?.trim()
-    || `mailto:${process.env.ADMIN_EMAIL?.trim() || "admin@rosieatelier.com"}`;
+    || `mailto:${process.env.ADMIN_EMAIL?.trim() || "admin@rosyatelier.com"}`;
   return { configured: Boolean(publicKey && privateKey), publicKey, privateKey, subject };
 }
 

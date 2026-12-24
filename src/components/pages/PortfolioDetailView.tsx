@@ -73,10 +73,10 @@ export function PortfolioDetailView({ locale, slug, content, work, nonce }: {
       author: {
         "@type": "Person",
         name: t(p.artist.name, locale),
-        url: `https://rosieatelier.com/portfolio`,
+        url: `https://rosyatelier.com/portfolio`,
       },
     } : {}),
-    url: `https://rosieatelier.com/portfolio/${slug}`,
+    url: `https://rosyatelier.com/portfolio/${slug}`,
   };
 
   return (

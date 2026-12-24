@@ -129,7 +129,7 @@ export const DEFAULT_FOOTER_CONTENT: FooterContent = {
   signatureName: L("راضیه خیری‌پور", "Razieh Kheiripour"),
   signatureRole: L("بنیان‌گذار آتلیه رزی · طراح پترن", "Founder, Rosie Atelier · Pattern designer"),
   location: L("تهران · ساخت آتلیه رزی", "Tehran · Made at Rosie Atelier"),
-  contactEmail: "hello@rosieatelier.com",
+  contactEmail: "hello@rosyatelier.com",
   copyrightText: L("تمام حقوق برای آتلیه رزی محفوظ است.", "All rights reserved by Rosie Atelier."),
   studioColumnTitle: L("آتلیه", "Studio"),
   worksColumnTitle: L("آثار", "Works"),

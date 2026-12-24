@@ -203,7 +203,7 @@ export const RAZIEH_PROFILE = {
     links: [
       { label: L("آکادمی آتلیه رزی", "Rosie Atelier Academy"), path: "/academy" },
       { label: L("پورتفولیوی آثار", "Portfolio of works"), path: "/portfolio" },
-      { label: L("ایمیل به آتلیه", "Email the atelier"), path: "mailto:hello@rosieatelier.com" },
+      { label: L("ایمیل به آتلیه", "Email the atelier"), path: "mailto:hello@rosyatelier.com" },
     ] as { label: Localized; path: string }[],
   },
 

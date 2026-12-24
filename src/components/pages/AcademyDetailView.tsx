@@ -337,7 +337,7 @@ export function AcademyDetailView({ model, nonce, previewOnly = false }: { model
         }}
         secondary={{
           label: locale === "fa" ? "سؤالی دارید؟" : "Ask a question",
-          href: "mailto:hello@rosieatelier.com",
+          href: "mailto:hello@rosyatelier.com",
           external: true,
         }}
       />

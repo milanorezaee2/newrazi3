@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!e) return {};
   const title = t(e.title, locale);
   const description = t(e.excerpt, locale);
-  const url = `https://rosieatelier.com/academy/${slug}`;
+  const url = `https://rosyatelier.com/academy/${slug}`;
   const card = ogImageUrl({ src: e.image, title: t(e.title, "en") || e.slug, eyebrow: "Academy" });
   return {
     title,

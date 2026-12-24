@@ -88,8 +88,8 @@ export function NotFoundView({ bare = false }: { bare?: boolean }) {
           >
             {fa ? "بازگشت به پورتفولیو" : "Back to the portfolio"}
           </Link>
-          <a href="mailto:hello@rosieatelier.com" className="transition-colors hover:text-accent">
-            hello@rosieatelier.com
+          <a href="mailto:hello@rosyatelier.com" className="transition-colors hover:text-accent">
+            hello@rosyatelier.com
           </a>
         </div>
       </div>

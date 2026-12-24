@@ -329,7 +329,7 @@ export function createAcademyPageModel({
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
     name: d.brand,
-    url: `https://rosieatelier.com/academy`,
+    url: `https://rosyatelier.com/academy`,
     description: isFA
       ? "دوره‌ها، ورکشاپ‌ها و وبینارهای آکادمی آتلیه رزی برای طراحی پترن و سطح."
       : "Rosie Atelier Academy courses, workshops and webinars for pattern and surface design.",
@@ -343,7 +343,7 @@ export function createAcademyPageModel({
           "@type": item.type === "course" ? "Course" : "Event",
           name: t(item.title, locale),
           description: t(item.excerpt, locale),
-          url: `https://rosieatelier.com/academy/${item.slug}`,
+          url: `https://rosyatelier.com/academy/${item.slug}`,
           timeRequired: `PT${lessonMinutes(item)}M`,
           ...(item.type === "course" && item.author
             ? { provider: { "@type": "Person", name: t(item.author.name, locale) } }

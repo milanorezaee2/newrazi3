@@ -29,7 +29,8 @@
     "android:open": "cap open android",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test tests/*.test.mjs",
-    "build:zip": "npm run build && node scripts/make-dist-zip.mjs"
+    "build:zip": "npm run build && node scripts/make-dist-zip.mjs",
+    "sitemap": "node scripts/generate-sitemap.mjs"
   },
   "overrides": {
     "postcss": "8.5.29"
