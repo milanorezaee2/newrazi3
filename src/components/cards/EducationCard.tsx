@@ -73,13 +73,13 @@ export function EducationCard({ item, variant = "default", className, progress }
           <div className="absolute inset-x-0 bottom-0 h-1 bg-white/30"><div className="h-full bg-accent" style={{ width: `${progress}%` }} /></div>
         )}
       </Link>
-      <div className="flex flex-1 flex-col p-5">
+      <div className="public-card-body flex flex-1 flex-col p-5">
         <div className="flex items-center gap-2 text-caption text-foreground-secondary">
           {item.category && <span>{t(item.category.name, locale)}</span>}
           <span className="text-muted">·</span>
           <span className="inline-flex items-center gap-1"><Signal className="h-3 w-3" />{diff}</span>
         </div>
-        <Link href={url} className={cn("mt-2 block font-semibold text-foreground text-balance hover:text-accent transition-colors", variant === "large" ? "text-h3" : "text-h4")}>{t(item.title, locale)}</Link>
+        <Link href={url} className={cn("public-card-title mt-2 block font-semibold text-foreground text-balance hover:text-accent transition-colors", variant === "large" ? "text-h3" : "text-h4")}>{t(item.title, locale)}</Link>
         <p className="mt-2 line-clamp-2 text-body-sm text-foreground-secondary">{t(item.excerpt, locale)}</p>
         <div className="mt-4 flex items-center justify-between border-t border-border pt-3.5 text-caption text-foreground-secondary">
           <div className="flex items-center gap-2 min-w-0">

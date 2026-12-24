@@ -21,6 +21,8 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { supabaseConfigured } from "@/lib/supabase/client";
+import { webinarBroadcasterState } from "@/lib/supabase/webinar";
 
 interface Attendee {
   viewerId: string;
@@ -55,9 +57,11 @@ export function WebinarAttendeesPanel({ slug, modal = false, onClose }: Props) {
 
   const fetchAttendees = useCallback(async () => {
     try {
-      const res = await fetch(`/api/webinar/${slug}/signal?role=broadcaster`, { cache: "no-store" });
-      if (!res.ok) return;
-      const data = await res.json() as { attendees?: Attendee[] };
+      const data = supabaseConfigured
+        ? await webinarBroadcasterState(slug) as { attendees?: Attendee[] } | null
+        : await fetch(`/api/webinar/${slug}/signal?role=broadcaster`, { cache: "no-store" })
+            .then(async (res) => (res.ok ? (await res.json() as { attendees?: Attendee[] }) : null));
+      if (!data) return;
       if (Array.isArray(data.attendees)) {
         setAttendees(data.attendees);
         setLastRefresh(new Date());

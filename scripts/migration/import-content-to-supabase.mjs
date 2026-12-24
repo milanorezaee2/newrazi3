@@ -73,21 +73,10 @@ if (!process.argv.includes("--apply")) {
 if (process.env.SUPABASE_MIGRATION_TARGET !== "staging") {
   fail("writes are restricted to a staging project; set SUPABASE_MIGRATION_TARGET=staging explicitly");
 }
-const supabaseUrl = process.env.SUPABASE_STAGING_URL?.trim();
-const serviceRoleKey = process.env.SUPABASE_STAGING_SERVICE_ROLE_KEY?.trim();
-const projectRef = process.env.SUPABASE_STAGING_PROJECT_REF?.trim();
-if (!supabaseUrl || !serviceRoleKey || !projectRef) {
-  fail("SUPABASE_STAGING_URL, SUPABASE_STAGING_PROJECT_REF, and SUPABASE_STAGING_SERVICE_ROLE_KEY must be configured in the secure environment");
-}
-try {
-  const parsedUrl = new URL(supabaseUrl);
-  if (parsedUrl.protocol !== "https:" || parsedUrl.hostname !== `${projectRef}.supabase.co`
-    || parsedUrl.port || parsedUrl.pathname !== "/" || parsedUrl.search || parsedUrl.hash
-    || parsedUrl.username || parsedUrl.password) {
-    fail("staging URL must be the clean HTTPS URL for the configured Supabase staging project ref");
-  }
-} catch {
-  fail("SUPABASE_STAGING_URL is not a valid HTTPS project URL");
+const supabaseUrl = process.env.SUPABASE_STAGING_URL;
+const serviceRoleKey = process.env.SUPABASE_STAGING_SERVICE_ROLE_KEY;
+if (!supabaseUrl || !serviceRoleKey) {
+  fail("SUPABASE_STAGING_URL and SUPABASE_STAGING_SERVICE_ROLE_KEY must be configured in the secure environment");
 }
 
 const { createClient } = await import("@supabase/supabase-js");

@@ -1,0 +1,7 @@
+# Netlify-style SPA fallback — الگو گرفته از بستهٔ capital
+# (روی cPanel همین کار را .htaccess انجام می‌دهد؛ این فایل فقط برای میزبانی Netlify است)
+
+/admin     /index.html   200!
+/admin/*   /index.html   200!
+
+/*         /index.html   200

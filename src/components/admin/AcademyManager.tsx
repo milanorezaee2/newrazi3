@@ -42,6 +42,9 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { cn, href, t } from "@/lib/utils";
+import { supabaseConfigured } from "@/lib/supabase/client";
+import { loadReservations } from "@/lib/supabase/intake";
+import { uploadVideoFile } from "@/lib/supabase/media";
 import { cleanSlug, duplicateSlugs, slugFromTitle, uniqueSlug } from "@/lib/seo/urls";
 import { MediaUploadControl } from "@/components/admin/MediaUploadControl";
 import { TabRail, type TabRailItem } from "@/components/admin/TabRail";
@@ -474,6 +477,21 @@ function VideoUploadPanel({
       try {
         if (file.size > 500 * 1024 * 1024) throw new Error("file_too_large");
         if (!["video/mp4", "video/webm"].includes(file.type)) throw new Error("unsupported_video_type");
+
+        if (supabaseConfigured) {
+          const uploaded = await uploadVideoFile(file);
+          if (!uploaded.ok || !uploaded.video) throw new Error(uploaded.error ?? "upload_failed");
+          const baseNameSupabase = file.name.replace(/\.[^.]+$/, "");
+          const freeLesson = lessons.find((lesson) => !newVideos.some((video) => video.lessonId === lesson.id));
+          newVideos.push({
+            ...uploaded.video,
+            title: { fa: baseNameSupabase, en: baseNameSupabase },
+            ...(freeLesson ? { lessonId: freeLesson.id } : {}),
+            free: false,
+            uploadedAt: new Date().toISOString(),
+          });
+          continue;
+        }
 
         const sessionResponse = await fetch("/api/admin/academy/upload-video/session", {
           method: "POST",
@@ -2695,11 +2713,15 @@ export function AcademyManager({
     let active = true;
     const refreshCounts = async () => {
       try {
-        const response = await fetch("/api/admin/reservations", { credentials: "include", cache: "no-store" });
-        if (!response.ok) throw new Error("reservations_unavailable");
-        const payload = await response.json() as { reservations?: AcademyReservation[] };
+        const list = supabaseConfigured
+          ? await loadReservations()
+          : await fetch("/api/admin/reservations", { credentials: "include", cache: "no-store" }).then(async (response) => {
+              if (!response.ok) throw new Error("reservations_unavailable");
+              const payload = await response.json() as { reservations?: AcademyReservation[] };
+              return payload.reservations ?? [];
+            });
         const counts: Record<string, number> = {};
-        for (const reservation of payload.reservations ?? []) {
+        for (const reservation of list) {
           if (reservation.status === "cancelled") continue;
           counts[reservation.eventSlug] = (counts[reservation.eventSlug] ?? 0) + 1;
         }

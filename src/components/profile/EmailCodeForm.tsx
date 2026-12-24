@@ -8,6 +8,8 @@ import { TermsModal } from "@/components/ui/TermsModal";
 import { useLocale } from "@/components/providers/AppProviders";
 import { withCsrf } from "@/lib/security/csrf-client";
 import { sessionCookieWorks } from "@/lib/auth/session-client";
+import { supabaseConfigured } from "@/lib/supabase/client";
+import { requestEmailCode, verifyEmailCode } from "@/lib/supabase/auth";
 import { SESSION_FETCH } from "@/lib/http";
 import { href } from "@/lib/utils";
 
@@ -145,20 +147,28 @@ export function EmailCodeForm({ entry, returnTo, onBack }: EmailCodeFormProps) {
       setErr("");
       setNotice("");
       try {
-        const res = await fetch("/api/auth/email/request", withCsrf({
-          ...SESSION_FETCH,
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ email: address, locale, entry, role, returnTo }),
-        }));
-        const data = (await res.json().catch(() => null)) as
-          | { ok?: boolean; error?: string; retryAfterS?: number; devCode?: string }
-          | null;
+        const data = supabaseConfigured
+          ? await requestEmailCode(
+              address,
+              `${window.location.origin}${returnTo || href(locale, "/academy")}`,
+            ).then((r) => ({ ok: r.ok, error: r.error, devCode: "" }))
+          : await fetch("/api/auth/email/request", withCsrf({
+              ...SESSION_FETCH,
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ email: address, locale, entry, role, returnTo }),
+            })).then(async (res) => {
+              const json = (await res.json().catch(() => null)) as
+                | { ok?: boolean; error?: string; retryAfterS?: number; devCode?: string }
+                | null;
+              if (!res.ok && json) return json;
+              return json;
+            });
 
         setBusy(false);
 
-        if (!res.ok || !data?.ok) {
-          if (data?.error === "cooldown" && data.retryAfterS) setCooldown(data.retryAfterS);
+        if (!data?.ok) {
+          if (data?.error === "cooldown") setCooldown(30);
           setErr(t(data?.error ?? "network"));
           return;
         }
@@ -169,9 +179,13 @@ export function EmailCodeForm({ entry, returnTo, onBack }: EmailCodeFormProps) {
         setCooldown(30);
         setDevCode(data.devCode ?? "");
         setNotice(
-          fa
-            ? `کد ${CODE_LENGTH} رقمی به ${address} ایمیل شد.`
-            : `A ${CODE_LENGTH}-digit code was e-mailed to ${address}.`,
+          supabaseConfigured
+            ? fa
+              ? `لینک ورود به ${address} ایمیل شد. صندوق ایمیل را باز کنید و روی لینک بزنید.`
+              : `A sign-in link was e-mailed to ${address}. Open your inbox and click it.`
+            : fa
+              ? `کد ${CODE_LENGTH} رقمی به ${address} ایمیل شد.`
+              : `A ${CODE_LENGTH}-digit code was e-mailed to ${address}.`,
         );
       } catch {
         setBusy(false);
@@ -194,17 +208,21 @@ export function EmailCodeForm({ entry, returnTo, onBack }: EmailCodeFormProps) {
       setBusy(true);
       setErr("");
       try {
-        const res = await fetch("/api/auth/email/verify", withCsrf({
-          ...SESSION_FETCH,
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ email, code: digits, locale, returnTo }),
-        }));
-        const data = (await res.json().catch(() => null)) as
-          | { ok?: boolean; error?: string; returnTo?: string }
-          | null;
+        const data = supabaseConfigured
+          ? await verifyEmailCode(email, digits).then((r) => ({ ok: r.ok, error: r.error, returnTo }))
+          : await fetch("/api/auth/email/verify", withCsrf({
+              ...SESSION_FETCH,
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ email, code: digits, locale, returnTo }),
+            })).then(async (res) => {
+              const json = (await res.json().catch(() => null)) as
+                | { ok?: boolean; error?: string; returnTo?: string }
+                | null;
+              return json;
+            });
 
-        if (!res.ok || !data?.ok) {
+        if (!data?.ok) {
           setBusy(false);
           setErr(t(data?.error ?? "network"));
           setCode("");
@@ -213,7 +231,7 @@ export function EmailCodeForm({ entry, returnTo, onBack }: EmailCodeFormProps) {
 
         // The cookie must actually have survived, otherwise the visitor would be
         // bounced to the login page one click later, with no explanation.
-        if (!(await sessionCookieWorks())) {
+        if (!supabaseConfigured && !(await sessionCookieWorks())) {
           setBusy(false);
           setErr(t("session_cookie_blocked"));
           return;
@@ -222,7 +240,7 @@ export function EmailCodeForm({ entry, returnTo, onBack }: EmailCodeFormProps) {
         // Full navigation: the server renders the account page from the fresh
         // session cookie, so the header/user state is correct immediately.
         // `data.returnTo` is the path the server validated (never a raw client value).
-        window.location.assign(data.returnTo || href(locale, "/account"));
+        window.location.assign(data.returnTo || href(locale, "/academy"));
       } catch {
         setBusy(false);
         setErr(t("network"));
@@ -232,6 +250,54 @@ export function EmailCodeForm({ entry, returnTo, onBack }: EmailCodeFormProps) {
   );
 
   /* ---------------------------------------------------------------- */
+
+  // Supabase: ورود با لینک ایمیل (کد عددی در قالب ایمیل پیش‌فرض نیست)
+  if (step === "code" && supabaseConfigured) {
+    return (
+      <div className="space-y-4">
+        <div className="auth-code__notice" role="status">
+          <MailCheck className="auth-code__notice-icon" aria-hidden="true" />
+          <p>{notice}</p>
+        </div>
+
+        {err && (
+          <p role="alert" className="text-sm text-error">
+            {err}
+          </p>
+        )}
+
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+          <button
+            type="button"
+            onClick={() => {
+              setStep("email");
+              setErr("");
+              setNotice("");
+            }}
+            className="inline-flex items-center gap-1.5 font-medium text-foreground-secondary underline-offset-4 hover:text-foreground hover:underline"
+          >
+            <PencilLine className="h-3.5 w-3.5" aria-hidden="true" />
+            {fa ? "تغییر ایمیل" : "Change e-mail"}
+          </button>
+
+          {cooldown > 0 ? (
+            <span className="text-xs text-muted">
+              {fa ? `ارسال دوباره تا ${cooldown} ثانیه` : `Resend in ${cooldown}s`}
+            </span>
+          ) : (
+            <button
+              type="button"
+              onClick={() => requestCode()}
+              disabled={busy}
+              className="font-medium text-accent underline-offset-4 hover:underline"
+            >
+              {fa ? "ارسال دوباره لینک" : "Resend link"}
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   if (step === "code") {
     return (

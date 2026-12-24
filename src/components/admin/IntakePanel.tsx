@@ -36,6 +36,8 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { withCsrf } from "@/lib/security/csrf-client";
+import { supabaseConfigured } from "@/lib/supabase/client";
+import { loadIntake, patchReservation } from "@/lib/supabase/intake";
 import { TabRail } from "@/components/admin/TabRail";
 import {
   INTAKE_SOURCE_LABEL,
@@ -172,6 +174,11 @@ export function IntakePanel({
   const load = useCallback(async (quiet = false) => {
     if (!quiet) setLoading(true);
     try {
+      if (supabaseConfigured) {
+        setPayload(await loadIntake());
+        setError(null);
+        return;
+      }
       const response = await fetch("/api/admin/intake", { credentials: "include", cache: "no-store" });
       if (!response.ok) throw new Error(String(response.status));
       setPayload((await response.json()) as IntakePayload);
@@ -236,13 +243,18 @@ export function IntakePanel({
     if (row.stream === "site") return;
     setSaving(row.id);
     try {
-      const response = await fetch("/api/admin/reservations", withCsrf({
-        method: "PATCH",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: row.id, ...body }),
-      }));
-      if (!response.ok) throw new Error(String(response.status));
+      if (supabaseConfigured) {
+        const patched = await patchReservation(row.id, body);
+        if (!patched.ok) throw new Error(patched.error ?? "patch_failed");
+      } else {
+        const response = await fetch("/api/admin/reservations", withCsrf({
+          method: "PATCH",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: row.id, ...body }),
+        }));
+        if (!response.ok) throw new Error(String(response.status));
+      }
       await load(true);
     } catch {
       setError("تغییر وضعیت انجام نشد.");

@@ -32,7 +32,7 @@ function rangeNotSatisfiable(size: number) {
 
 function legacySource(videoUrl: string): string | null {
   try {
-    const parsed = new URL(videoUrl, "https://rosieatelier.com");
+    const parsed = new URL(videoUrl, "https://rosyatelier.com");
     if (parsed.pathname === "/api/media/legacy") {
       const source = parsed.searchParams.get("url") ?? "";
       return firstPartyMediaUrl(source) !== source ? source : null;

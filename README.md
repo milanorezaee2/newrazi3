@@ -1,5 +1,7 @@
 # Rosie Atelier — Academy & Portfolio
 
+> **Current shared-hosting deployment:** the production build is Vite + React with a native PHP/MySQL API. Use [`CPANEL-DEPLOYMENT.md`](CPANEL-DEPLOYMENT.md) for the tracked `dist/` folder and the flattened cPanel ZIP. The older Next.js runtime notes below are retained for migration history; they are not the cPanel build instructions.
+
 A bilingual (فارسی RTL / English LTR) Next.js 15 site with exactly **two public pages**:
 
 | Page | Route | Content |

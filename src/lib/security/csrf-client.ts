@@ -1,10 +1,11 @@
 /**
- * Client-side helper that reads the CSRF double-submit cookie (set by
- * middleware on every GET) and attaches its value as X-CSRF-Token for
- * state-changing requests (POST/PUT/PATCH/DELETE).
+ * Client-side helper that reads the CSRF double-submit cookie and attaches its
+ * value as X-CSRF-Token for state-changing requests (POST/PUT/PATCH/DELETE).
+ * Safe in plain browsers (Vite) and PHP sessions — no server framework imports.
  */
 
-import { CSRF_COOKIE, CSRF_HEADER } from "./csrf";
+const CSRF_COOKIE = "ra-csrf";
+const CSRF_HEADER = "x-csrf-token";
 
 function getCsrfCookie(): string | null {
   if (typeof document === "undefined") return null;

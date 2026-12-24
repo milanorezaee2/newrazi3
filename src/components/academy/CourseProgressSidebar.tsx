@@ -46,7 +46,7 @@ export function CourseProgressSidebar({ courseId, lessons, totalMin, locale, can
   const freeLabel = locale === "fa" ? "رایگان" : "Free";
 
   return (
-    <div className="space-y-4">
+    <div className="public-course-progress space-y-4">
       {/* Progress bar */}
       <div>
         <div className="flex items-center justify-between text-caption">

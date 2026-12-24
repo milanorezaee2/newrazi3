@@ -34,7 +34,7 @@ export function EditorialSectionHeading({
     <section
       id={id}
       data-plate
-      className={cn("container-x relative scroll-mt-[calc(var(--header-h)+1rem)] px-5 pb-12 pt-16 sm:px-8 md:px-10", className)}
+      className={cn("public-section-heading container-x relative scroll-mt-[calc(var(--header-h)+1rem)] px-5 pb-12 pt-16 sm:px-8 md:px-10", className)}
     >
       <span
         aria-hidden
@@ -60,7 +60,7 @@ export function EditorialSectionHeading({
         <h2 className="text-balance font-display text-[clamp(2rem,4.6vw,4.25rem)] leading-[1.15] lg:col-span-7">
           {title}
         </h2>
-        <div className={cn("max-w-2xl text-body-lg leading-relaxed text-foreground-secondary lg:col-span-5 lg:max-w-none lg:self-end lg:border-s lg:border-border lg:ps-8", !description && !href && "hidden lg:block")}>
+        <div className={cn("public-section-description max-w-2xl text-body-lg leading-relaxed text-foreground-secondary lg:col-span-5 lg:max-w-none lg:self-end lg:border-s lg:border-border lg:ps-8", !description && !href && "hidden lg:block")}>
           {description && <p>{description}</p>}
           {href && hrefLabel && (
             <Link href={href} className="group mt-4 inline-flex items-center gap-2 border-b border-transparent pb-0.5 text-sm font-medium text-foreground transition-colors hover:border-current">

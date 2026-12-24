@@ -12,7 +12,7 @@ import type { Locale, Localized } from "@/lib/i18n/types";
  *   · دسته‌ها مسیر واقعی دارند: `/academy/category/pattern-design`.
  */
 
-export const SEO_SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://rosieatelier.com").replace(/\/$/, "");
+export const SEO_SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://rosyatelier.com").replace(/\/$/, "");
 
 /** آدرس مطلق برای کنونیکال، og:url و sitemap. */
 export function absoluteUrl(path: string): string {

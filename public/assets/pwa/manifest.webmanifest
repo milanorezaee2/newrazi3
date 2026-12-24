@@ -1,0 +1,34 @@
+{
+  "name": "آتلیه رزی | پترن، طراحی و آکادمی",
+  "short_name": "آتلیه رزی",
+  "description": "پورتفولیوی آثار راضیه خیری‌پور و آکادمی طراحی پارچه، پترن و دوره‌های تخصصی.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0f1720",
+  "theme_color": "#1b2e4b",
+  "categories": ["art", "education", "lifestyle"],
+  "icons": [
+    { "src": "/assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "آکادمی",
+      "short_name": "آکادمی",
+      "url": "/academy",
+      "icons": [{ "src": "/assets/pwa/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "پورتفولیو",
+      "short_name": "پورتفولیو",
+      "url": "/portfolio",
+      "icons": [{ "src": "/assets/pwa/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

@@ -9,6 +9,8 @@ import { cn, faNum, href, t } from "@/lib/utils";
 import { effectiveLiveStatus } from "@/lib/academy-live";
 import type { EnrichedEducation } from "@/lib/data/enrich";
 import type { LiveEventStatus } from "@/lib/types";
+import { supabaseConfigured } from "@/lib/supabase/client";
+import { webinarEventStatus } from "@/lib/supabase/webinar";
 
 interface Props {
   event: EnrichedEducation;
@@ -62,10 +64,12 @@ export function LiveEventBanner({ event, registeredCount: actualRegisteredCount,
     let active = true;
     const refreshStatus = async () => {
       try {
-        const response = await fetch(`/api/webinar/${encodeURIComponent(event.slug)}/signal?role=event`, { cache: "no-store" });
-        if (!response.ok) return;
-        const result = await response.json();
-        if (active && ["scheduled", "live", "ended", "cancelled"].includes(result.status)) {
+        const result = supabaseConfigured
+          ? await webinarEventStatus(event.slug)
+          : await fetch(`/api/webinar/${encodeURIComponent(event.slug)}/signal?role=event`, { cache: "no-store" })
+              .then(async (response) => ({ ok: response.ok, status: response.ok ? (await response.json() as { status?: string }).status : undefined }));
+        if (!result.ok) return;
+        if (active && result.status && ["scheduled", "live", "ended", "cancelled"].includes(result.status)) {
           setRoomStatus(result.status as LiveEventStatus);
         }
       } catch {

@@ -27,6 +27,8 @@ import { useLocale } from "@/components/providers/AppProviders";
 import type { PageHeroFilm, PageHeroSettings, PageHeroSlide, ResolvedHeroFilm } from "@/lib/page-settings";
 import type { PortfolioHeroSettings } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { supabaseConfigured } from "@/lib/supabase/client";
+import { listMediaLibrary } from "@/lib/supabase/media";
 
 const INTERVAL_OPTIONS = [
   { value: 0, label: "بدون چرخش (تصویر ثابت)" },
@@ -45,8 +47,11 @@ export function useMediaLibrary(enabled: boolean) {
   useEffect(() => {
     if (!enabled || files || failed) return;
     let active = true;
-    fetch("/api/admin/media-library", { credentials: "same-origin", cache: "no-store" })
-      .then((response) => (response.ok ? response.json() : Promise.reject(new Error("unavailable"))))
+    const request = supabaseConfigured
+      ? listMediaLibrary().then((files) => ({ files }))
+      : fetch("/api/admin/media-library", { credentials: "same-origin", cache: "no-store" })
+          .then((response) => (response.ok ? response.json() : Promise.reject(new Error("unavailable"))));
+    request
       .then((payload: { files?: { path: string; name: string; folder: string }[] }) => {
         if (active) setFiles(payload.files ?? []);
       })

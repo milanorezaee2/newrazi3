@@ -33,7 +33,7 @@ export function LoginShell({ locale, image, dict }: LoginShellProps) {
       const r = await login(email, password);
       if (r.ok) {
         setAutoPhase("done");
-        router.push(href(locale, "/account"));
+        window.location.assign(href(locale, "/academy"));
       } else {
         setAutoPhase("idle");
       }

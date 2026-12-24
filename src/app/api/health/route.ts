@@ -35,11 +35,10 @@ export async function GET() {
   const backend = storeBackendName();
   /*
    * "static" is the content baked into the deploy: the site reads the studio's
-   * real work, but a panel save has nowhere durable to land. Redis and Supabase
-   * are both persistent backends. Saying so here lets
+   * real work, but a panel save has nowhere durable to land. Saying so here lets
    * a host's uptime check — and the operator — see it at a glance.
    */
-  const persistent = backend === "redis" || backend === "supabase";
+  const persistent = backend === "redis";
   const configured = adminConfigured();
 
   const redis = backend === "redis" ? await pingRedis() : { ok: false, error: "not_configured" };

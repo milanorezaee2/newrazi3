@@ -26,6 +26,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { supabaseConfigured } from "@/lib/supabase/client";
+import { postWebinarSignal, webinarEventStatus, webinarIceServers, webinarViewerState } from "@/lib/supabase/webinar";
 import { WebinarJoinGate, type JoinIdentity } from "./WebinarJoinGate";
 
 /* ─── types ─────────────────────────────────────────────────────── */
@@ -125,9 +127,10 @@ export default function WebinarViewer({
     let active = true;
     const refreshEventStatus = async () => {
       try {
-        const response = await fetch(`${signalUrl}?role=event`, { cache: "no-store" });
-        if (!response.ok) return;
-        const data = await response.json() as { status?: string };
+        const data = supabaseConfigured
+          ? await webinarEventStatus(slug)
+          : await fetch(`${signalUrl}?role=event`, { cache: "no-store" })
+              .then(async (response) => (response.ok ? (await response.json() as { status?: string }) : { status: undefined }));
         if (!active) return;
         if (data.status === "scheduled" || data.status === "live" || data.status === "ended" || data.status === "cancelled") {
           setActiveEventStatus(data.status);
@@ -161,6 +164,7 @@ export default function WebinarViewer({
   /* ── signal helpers ──────────────────────────────────────────── */
 
   const postSignal = useCallback(async (body: Record<string, unknown>) => {
+    if (supabaseConfigured) return postWebinarSignal(slug, { ...body, viewerId: identity?.viewerId });
     const res = await fetch(signalUrl, {
       method: "POST",
       credentials: "include",
@@ -234,8 +238,11 @@ export default function WebinarViewer({
   useEffect(() => {
     if (phase !== "room" || !identity || hlsUrl) return;
     let cancelled = false;
-    void fetch(`${signalUrl}?role=ice&viewerId=${encodeURIComponent(identity.viewerId)}`, { credentials: "include", cache: "no-store" })
-      .then(async (response) => response.ok ? await response.json() as { iceServers?: RTCIceServer[] } : null)
+    const iceRequest = supabaseConfigured
+      ? webinarIceServers(slug, "viewer", identity.viewerId)
+      : fetch(`${signalUrl}?role=ice&viewerId=${encodeURIComponent(identity.viewerId)}`, { credentials: "include", cache: "no-store" })
+          .then(async (response) => response.ok ? await response.json() as { iceServers?: RTCIceServer[] } : null);
+    void iceRequest
       .then((data) => { if (!cancelled && data?.iceServers?.length) setIceServers(data.iceServers); })
       .catch(() => undefined);
     return () => { cancelled = true; };
@@ -256,25 +263,26 @@ export default function WebinarViewer({
   const pollViewer = useCallback(async () => {
     if (!identity) return;
     try {
-      const res = await fetch(`${signalUrl}?role=viewer&viewerId=${identity.viewerId}`, {
-        cache: "no-store",
-      });
-      if (!res.ok) {
-        if (res.status === 401 || res.status === 403 || res.status === 404) {
-          setStatus("error");
-          setError(isFA ? "دسترسی این جلسه یا اتصال آن منقضی شده است. دوباره از صفحه رویداد وارد شوید." : "Session access or live-room connection expired. Rejoin from the event page.");
-          if (pollTimerRef.current) clearInterval(pollTimerRef.current);
-        }
-        return;
-      }
-
-      const data = await res.json() as {
+      type ViewerData = {
         status: string;
         offer: RTCSessionDescriptionInit | null;
         broadcasterIce: { candidate: string; sdpMid: string | null; sdpMLineIndex: number | null }[];
         chat: ChatMessage[];
         qa: QAQuestion[];
       };
+      const data = (supabaseConfigured
+        ? await webinarViewerState(slug, identity.viewerId) as ViewerData | null
+        : await fetch(`${signalUrl}?role=viewer&viewerId=${identity.viewerId}`, { cache: "no-store" })
+            .then(async (res) => {
+              if (res.status === 401 || res.status === 403 || res.status === 404) return null;
+              return res.ok ? (await res.json() as ViewerData) : ({ inaccessible: true } as unknown as ViewerData);
+            })) as ViewerData | null;
+      if (!data) {
+        setStatus("error");
+        setError(isFA ? "دسترسی این جلسه یا اتصال آن منقضی شده است. دوباره از صفحه رویداد وارد شوید." : "Session access or live-room connection expired. Rejoin from the event page.");
+        if (pollTimerRef.current) clearInterval(pollTimerRef.current);
+        return;
+      }
 
       const resolvedStatus = data.status === "live" || data.status === "ended" || data.status === "cancelled" || data.status === "scheduled"
         ? data.status

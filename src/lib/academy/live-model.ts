@@ -2,6 +2,7 @@ import { effectiveLiveStatus, hasGrantedReservation, isFreePrice, safeExternalHt
 import type { AcademyReservation, EducationItem } from "@/lib/types";
 import type { Locale } from "@/lib/i18n/types";
 import type { SessionUser } from "@/lib/session";
+import { supabaseConfigured } from "@/lib/supabase/client";
 import { t } from "@/lib/utils";
 
 export type AcademyLiveModel =
@@ -71,8 +72,16 @@ export function createAcademyLiveModel({ locale, item, reservations, session }: 
         ? "آدرس پخش HLS معتبر پیکربندی نشده است. از مدیر آکادمی بخواهید تنظیمات پخش را کامل کند."
         : "A valid external HLS playback URL is not configured yet. Ask the academy admin to finish the stream settings.");
     }
-    // The raw external URL never reaches the browser: playback goes through the entitlement-checked API.
-    hlsUrl = `/api/webinar/${encodeURIComponent(slug)}/stream`;
+    /*
+     * With the PHP backend the raw URL never reaches the browser: playback goes
+     * through the entitlement-checked API. On the static (Supabase) build there
+     * is no such proxy, so the signed HLS URL is used directly — the paid-event
+     * gate above already decided who may watch.
+     */
+    const direct = safeExternalHttpsUrl(stream.hlsUrl);
+    hlsUrl = supabaseConfigured
+      ? direct?.href ?? `/api/webinar/${encodeURIComponent(slug)}/stream`
+      : `/api/webinar/${encodeURIComponent(slug)}/stream`;
   } else if (stream?.source === "external" && item.type === "workshop" && !safeExternalHttpsUrl(event.meetLink)) {
     return notice(locale === "fa"
       ? "لینک جلسه خارجی هنوز به‌درستی تنظیم نشده است."

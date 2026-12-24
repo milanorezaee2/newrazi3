@@ -2,6 +2,8 @@
 
 import { useRef, useState } from "react";
 import { LoaderCircle, Upload } from "lucide-react";
+import { supabaseConfigured } from "@/lib/supabase/client";
+import { uploadMedia } from "@/lib/supabase/media";
 
 export function MediaUploadControl({
   mediaType,
@@ -33,16 +35,22 @@ export function MediaUploadControl({
 
   async function uploadOne(file: File) {
     try {
-      const form = new FormData();
-      form.append("file", file);
-      if (isVideo) form.append("fileType", "video");
-      const response = await fetch(isVideo ? "/api/admin/academy/upload-video" : "/api/admin/upload", {
-        method: "POST",
-        credentials: "same-origin",
-        body: form,
-      });
-      const result = await response.json() as { ok?: boolean; url?: string; error?: string };
-      if (!response.ok || !result.ok || !result.url) {
+      let result: { ok?: boolean; url?: string; error?: string };
+      if (supabaseConfigured) {
+        result = await uploadMedia(file, mediaType);
+      } else {
+        const form = new FormData();
+        form.append("file", file);
+        if (isVideo) form.append("fileType", "video");
+        const response = await fetch(isVideo ? "/api/admin/academy/upload-video" : "/api/admin/upload", {
+          method: "POST",
+          credentials: "same-origin",
+          body: form,
+        });
+        const json = await response.json().catch(() => null) as { ok?: boolean; url?: string; error?: string } | null;
+        result = json && response.ok ? json : { ok: false, error: json?.error ?? "storage_error" };
+      }
+      if (!result.ok || !result.url) {
         const errors: Record<string, { fa: string; en: string }> = {
           unauthorized: { fa: "برای آپلود وارد پنل مدیریت شوید.", en: "Sign in as an administrator to upload." },
           unsupported_video_type: { fa: "فقط ویدئوی MP4 یا WebM پذیرفته می‌شود.", en: "Only MP4 and WebM videos are supported." },
@@ -56,7 +64,7 @@ export function MediaUploadControl({
         const message = errors[result.error ?? ""];
         throw new Error(message ? (fa ? message.fa : message.en) : (fa ? "آپلود ناموفق بود؛ دوباره تلاش کنید." : "Upload failed; please try again."));
       }
-      onUploaded(result.url);
+      onUploaded(result.url as string);
     } catch (err) {
       setError(err instanceof Error ? err.message : (fa ? "ارتباط با سرور برقرار نشد." : "Could not reach the server."));
     }

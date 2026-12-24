@@ -191,7 +191,7 @@ export const DEFAULT_CONTACT: ContactSettings = {
     { id: "ch-website", kind: "website", label: "وب‌سایت", value: "", enabled: false, order: 80, showIn: "both" },
     { id: "ch-whatsapp", kind: "whatsapp", label: "واتساپ", value: "", enabled: false, order: 90, showIn: "both" },
     { id: "ch-telegram", kind: "telegram", label: "تلگرام", value: "", enabled: false, order: 100, showIn: "both" },
-    { id: "ch-email", kind: "email", label: "ایمیل", value: "hello@rosieatelier.com", enabled: true, order: 110, showIn: "both" },
+    { id: "ch-email", kind: "email", label: "ایمیل", value: "hello@rosyatelier.com", enabled: true, order: 110, showIn: "both" },
     { id: "ch-eitaa", kind: "eitaa", label: "ایتا", value: "", enabled: false, order: 120, showIn: "both" },
     { id: "ch-bale", kind: "bale", label: "بله", value: "", enabled: false, order: 130, showIn: "both" },
     { id: "ch-rubika", kind: "rubika", label: "روبیکا", value: "", enabled: false, order: 140, showIn: "both" },

@@ -27,6 +27,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { supabaseConfigured } from "@/lib/supabase/client";
+import { postWebinarSignal, webinarBroadcasterState, webinarIceServers } from "@/lib/supabase/webinar";
 import { WebinarAttendeesPanel } from "@/components/admin/WebinarAttendeesPanel";
 
 /* ─── types ─────────────────────────────────────────────────────── */
@@ -138,6 +140,7 @@ export default function WebinarBroadcast({ slug, title }: { slug: string; title:
   /* ── helpers ─────────────────────────────────────────────────── */
 
   async function postSignal(body: Record<string, unknown>) {
+    if (supabaseConfigured) return postWebinarSignal(slug, body);
     const res = await fetch(signalUrl, {
       method: "POST",
       credentials: "include",
@@ -153,9 +156,11 @@ export default function WebinarBroadcast({ slug, title }: { slug: string; title:
 
   async function loadIceServers() {
     try {
-      const response = await fetch(`${signalUrl}?role=ice&client=broadcaster`, { credentials: "include", cache: "no-store" });
-      if (!response.ok) throw new Error("ice_configuration_unavailable");
-      const data = await response.json() as { iceServers?: RTCIceServer[]; turnConfigured?: boolean };
+      const data = supabaseConfigured
+        ? await webinarIceServers(slug, "broadcaster")
+        : await fetch(`${signalUrl}?role=ice&client=broadcaster`, { credentials: "include", cache: "no-store" })
+            .then(async (response) => (response.ok ? (await response.json() as { iceServers?: RTCIceServer[]; turnConfigured?: boolean }) : { iceServers: undefined, turnConfigured: false }));
+      if (!data) throw new Error("ice_configuration_unavailable");
       iceServersRef.current = data.iceServers?.length ? data.iceServers : DEFAULT_ICE_SERVERS;
       setTurnConfigured(Boolean(data.turnConfigured));
     } catch {
@@ -200,14 +205,17 @@ export default function WebinarBroadcast({ slug, title }: { slug: string; title:
 
   const pollBroadcaster = useCallback(async () => {
     try {
-      const res = await fetch(`${signalUrl}?role=broadcaster`, { credentials: "include", cache: "no-store" });
-      if (!res.ok) return;
-      const data = await res.json() as {
+      type BroadcasterData = {
         viewers: { viewerId: string; answer: RTCSessionDescriptionInit | null; newIce: { candidate: string; sdpMid: string | null; sdpMLineIndex: number | null }[] }[];
         status: string;
         chat: ChatMessage[];
         qa: QAQuestion[];
       };
+      const data = supabaseConfigured
+        ? await webinarBroadcasterState(slug) as BroadcasterData | null
+        : await fetch(`${signalUrl}?role=broadcaster`, { credentials: "include", cache: "no-store" })
+            .then(async (res) => (res.ok ? (await res.json() as BroadcasterData) : null));
+      if (!data) return;
 
       if (data.status === "ended") {
         void endBroadcastRef.current();

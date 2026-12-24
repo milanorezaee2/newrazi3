@@ -61,13 +61,13 @@ export function createAcademyDetailModel({ locale, site, raw, reservations, sess
         name: t(e.title, locale),
         description: t(e.excerpt, locale),
         image: e.image,
-        url: `https://rosieatelier.com/academy/${e.slug}`,
+        url: `https://rosyatelier.com/academy/${e.slug}`,
         timeRequired: `PT${e.durationMin}M`,
         ...(e.author ? {
           instructor: {
             "@type": "Person",
             name: t(e.author.name, locale),
-            url: `https://rosieatelier.com/portfolio`,
+            url: `https://rosyatelier.com/portfolio`,
           },
         } : {}),
         ...(e.price ? {
@@ -85,7 +85,7 @@ export function createAcademyDetailModel({ locale, site, raw, reservations, sess
         headline: t(e.title, locale),
         description: t(e.excerpt, locale),
         image: e.image,
-        url: `https://rosieatelier.com/academy/${e.slug}`,
+        url: `https://rosyatelier.com/academy/${e.slug}`,
         datePublished: e.publishedAt,
         ...(eventHost || e.author ? {
           author: {
@@ -103,7 +103,7 @@ export function createAcademyDetailModel({ locale, site, raw, reservations, sess
         name: t(e.title, locale),
         description: t(e.excerpt, locale),
         image: e.image,
-        url: `https://rosieatelier.com/academy/${e.slug}`,
+        url: `https://rosyatelier.com/academy/${e.slug}`,
         startDate: e.liveEvent.startsAt,
         eventStatus: "https://schema.org/EventScheduled",
         eventAttendanceMode:
@@ -118,14 +118,14 @@ export function createAcademyDetailModel({ locale, site, raw, reservations, sess
                 price: e.price ? (locale === "fa" ? e.price.fa : e.price.en) : 0,
                 priceCurrency: locale === "fa" ? "IRR" : "USD",
                 availability: "https://schema.org/InStock",
-                url: `https://rosieatelier.com/academy/${e.slug}`,
+                url: `https://rosyatelier.com/academy/${e.slug}`,
               },
             }
           : {}),
         ...(eventHost || e.author
           ? { performer: { "@type": "Person", name: eventHost ?? t(e.author!.name, locale) } }
           : {}),
-        organizer: { "@type": "Organization", name: "Rosie Atelier", url: "https://rosieatelier.com" },
+        organizer: { "@type": "Organization", name: "Rosie Atelier", url: "https://rosyatelier.com" },
       }
     : null;
 

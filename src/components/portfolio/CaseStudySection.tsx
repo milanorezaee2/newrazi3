@@ -28,7 +28,7 @@ export function CaseStudySection({ study, locale }: { study?: CaseStudy; locale:
   if (!problem && !steps.length && !outcome && !metrics.length && !tools.length) return null;
 
   return (
-    <section data-plate className="section-plate mx-auto my-10 max-w-[min(100%-2rem,1200px)] px-5 py-10 sm:px-8">
+    <section data-plate className="public-narrow-plate section-plate mx-auto my-10 max-w-[min(100%-2rem,1200px)] px-5 py-10 sm:px-8">
       <div className="container-x section-y">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
@@ -36,7 +36,7 @@ export function CaseStudySection({ study, locale }: { study?: CaseStudy; locale:
               <span className="inline-block h-px w-6 bg-accent/60" />
               {fa ? "مطالعهٔ موردی" : "Case study"}
             </p>
-            <h2 className="mt-4 font-display text-h2 text-balance">
+            <h2 className="public-section-title mt-4 font-display text-h2 text-balance">
               {fa ? "از مسئله تا نتیجه" : "From problem to outcome"}
             </h2>
           </div>
@@ -44,7 +44,7 @@ export function CaseStudySection({ study, locale }: { study?: CaseStudy; locale:
           <div className="space-y-10 lg:col-span-8">
             {problem && (
               <Reveal>
-                <div className="rounded-xl border-s-2 border-accent bg-surface p-6">
+                <div className="public-card-body rounded-xl border-s-2 border-accent bg-surface p-6">
                   <p className="text-label text-muted">{fa ? "مسئله" : "The problem"}</p>
                   <p className="mt-2 text-body leading-8 text-foreground">{problem}</p>
                 </div>
@@ -62,7 +62,7 @@ export function CaseStudySection({ study, locale }: { study?: CaseStudy; locale:
                           {fa ? ["۱", "۲", "۳", "۴", "۵", "۶"][index] ?? index + 1 : index + 1}
                         </span>
                         <div>
-                          <h3 className="font-display text-h4 text-foreground">{text(step.title, locale)}</h3>
+                          <h3 className="public-card-title font-display text-h4 text-foreground">{text(step.title, locale)}</h3>
                           <p className="mt-1.5 text-body-sm leading-7 text-foreground-secondary">{text(step.text, locale)}</p>
                           {step.image && (
                             <div className="relative mt-4 aspect-[16/9] overflow-hidden rounded-lg bg-background">

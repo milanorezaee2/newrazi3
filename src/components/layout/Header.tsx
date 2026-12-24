@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { useAuth, useLocale } from "@/components/providers/AppProviders";
 import SiteImage from "@/components/ui/SiteImage";
 import { SignOutButton } from "@/components/profile/SignOutButton";
-import { cn } from "@/lib/utils";
+import { cn, href } from "@/lib/utils";
 import { Logo } from "./Logo";
 import { DEFAULT_HEADER_CONTENT, resolveHeaderContent, type HeaderContent } from "@/lib/site-chrome-content";
 import { portfolioContentHref } from "@/lib/portfolio-page-content";
@@ -242,20 +242,20 @@ export function Header({ settings }: { settings?: HeaderContent }) {
                 )}
               </div>
             ) : headerCopy.showLogin ? (
-              <button
-                type="button"
-                disabled
+              <Link
+                href={href(locale, "/login")}
                 aria-label={headerCopy.loginLabel[locale]}
-                aria-disabled="true"
                 title={headerCopy.loginLabel[locale]}
                 className={cn(
-                  "hidden sm:flex h-10 cursor-not-allowed items-center gap-1.5 rounded-md px-2.5 text-sm opacity-45",
-                  overPhoto ? "text-white/80" : "text-foreground-secondary",
+                  "hidden sm:flex h-10 items-center gap-1.5 rounded-md px-2.5 text-sm transition-colors",
+                  overPhoto
+                    ? "text-white/80 hover:bg-white/10 hover:text-white"
+                    : "text-foreground-secondary hover:bg-background-secondary hover:text-foreground",
                 )}
               >
                 <User className="h-[18px] w-[18px]" />
                 <span className="hidden md:inline">{headerCopy.loginLabel[locale]}</span>
-              </button>
+              </Link>
             ) : null}
 
             <button
@@ -322,9 +322,13 @@ function MobileMenu({ open, onClose, links, settings }: {
                 {settings.accountLabel[locale]}
               </Link>
             ) : settings.showLogin ? (
-              <button type="button" disabled aria-disabled="true" title={settings.loginLabel[locale]} className="flex w-full cursor-not-allowed items-center justify-between border-b border-border py-4 text-start font-display text-h2 text-foreground opacity-45">
+              <Link
+                onClick={onClose}
+                href={href(locale, "/login")}
+                className="flex items-center justify-between border-b border-border py-4 font-display text-h2 text-foreground"
+              >
                 {settings.loginLabel[locale]}
-              </button>
+              </Link>
             ) : null}
           </nav>
 

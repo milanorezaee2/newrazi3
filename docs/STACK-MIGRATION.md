@@ -76,12 +76,10 @@ The content/asset inventory is limited to local snapshots and checked-in public 
 
 ### Phase 3 — Supabase data, auth, and server capabilities
 - [x] Reuse the existing server-side `rosie_admin_state` JSONB/CAS table as the single store for content, users, and reservations; the staging import and parity tools target the `content` state key rather than creating a second content table.
-- [x] Add an explicit-source, staging-only importer that defaults to dry-run and uses insert-only semantics; GitHub Actions performs the approved staging insert only when the manual `import` operation is selected.
-- [x] Add a read-only staging parity verifier for exact JSONB/ETag comparison; validate it against a local mock server and use it immediately after the staging import (`npm run migration:verify:staging -- --source=deploy/content.json`).
-- [x] Provision a dedicated Supabase staging project and store its URL, project ref, and service-role key in the GitHub `staging` environment; no credentials are committed.
-- [x] Apply the SQL migrations, import `deploy/content.json` insert-only, and verify exact JSONB/ETag parity in GitHub Actions run `50836993165`.
-- [x] Test concurrent ETag writes in staging using a unique temporary row; exactly one of two same-ETag writers won and the row was cleaned up in run `50839255953` (`cas-smoke`).
-- [x] Prove the Next server reads public content through the staging adapter using the read-only `next-smoke` operation; run `50838247903` passed. The health endpoint reports Supabase as persistent.
+- [x] Add an explicit-source, staging-only importer that defaults to dry-run and uses insert-only semantics; its dry-run was verified against the backed-up live content.
+- [x] Add a read-only staging parity verifier for exact JSONB/ETag comparison; validate it against a local mock server only and ensure mismatches report paths, not content values (`npm run migration:verify:staging -- --source=...`). It has not contacted Supabase; running it requires the dedicated staging variables and remains gated on staging provisioning.
+- [ ] Provision a dedicated Supabase staging project using secure environment values (never commit service-role keys or ask for them in chat).
+- [ ] Apply the SQL migration and import into staging; compare exact values/counts and test concurrent ETag writes before any cutover.
 - [ ] Migrate admin authorization, uploads/storage, email/Google auth, enrollments, media access, live sessions, and other protected operations to Supabase Auth, Storage, Realtime, and Edge Functions with equivalent policies.
 - [ ] Keep public asset URLs and private-media access semantics stable; use compatibility redirects/proxies where necessary.
 - [ ] Test backup restore and rollback from the staging database.

@@ -59,7 +59,7 @@ export function AcademyPageView({ model, nonce, previewOnly = false }: { model: 
             <span className="text-[#8fd0c4]/90">01 / SCHOOL</span>
           </div>
 
-          <div className="grid flex-1 items-center gap-8 py-7 md:py-9 lg:grid-cols-12 lg:gap-12">
+          <div className="public-hero-main-grid grid flex-1 items-center gap-8 py-7 md:py-9 lg:grid-cols-12 lg:gap-12">
             {/* Copy */}
             <div className={`relative min-w-0 lg:col-span-5 ${textEffect.wrapper}`}>
               <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#e4cba4]">
@@ -67,13 +67,13 @@ export function AcademyPageView({ model, nonce, previewOnly = false }: { model: 
                 {heroEyebrowOverride || d.nav.education}
               </span>
 
-              <h1 className={`mt-5 text-balance font-display text-[clamp(2.15rem,6.4vw,5rem)] leading-[1.13] tracking-tight text-white ${textEffect.line(0).className}`} style={textEffect.line(0).style}>
+              <h1 className={`public-hero-title mt-5 text-balance font-display text-[clamp(2.15rem,6.4vw,5rem)] leading-[1.13] tracking-tight text-white ${textEffect.line(0).className}`} style={textEffect.line(0).style}>
                 <span className="block">{heroTitleLine1}</span>
                 {heroTitleLine2 && <span className="mt-2 block text-[#e4cba4]">{heroTitleLine2}</span>}
               </h1>
 
               <p
-                className={`mt-5 max-w-[44ch] text-[15px] leading-8 text-white/70 md:text-base ${textEffect.line(1).className}`}
+                className={`public-hero-copy mt-5 max-w-[44ch] text-[15px] leading-8 text-white/70 md:text-base ${textEffect.line(1).className}`}
                 style={textEffect.line(1).style}
               >
                 {heroSubtitleOverride ||
@@ -82,7 +82,7 @@ export function AcademyPageView({ model, nonce, previewOnly = false }: { model: 
                     : "Specialist pattern design courses, live workshops and professional webinars — from foundations to international publishing.")}
               </p>
 
-              <div className="anim-fade-up mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3" style={{ animationDelay: "160ms" }}>
+              <div className="public-hero-actions anim-fade-up mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3" style={{ animationDelay: "160ms" }}>
                 <a
                   href={primaryCta.href || "#courses"}
                   className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#0f6d61] px-7 text-sm font-semibold text-white shadow-[0_14px_34px_-18px_rgba(15,109,97,0.85)] transition-colors hover:bg-[#128275] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
@@ -140,7 +140,7 @@ export function AcademyPageView({ model, nonce, previewOnly = false }: { model: 
                         </span>
                       )}
                     </div>
-                    <h2 className="mt-4 font-display text-h3 text-white text-balance">
+                    <h2 className="public-card-title mt-4 font-display text-h3 text-white text-balance">
                       <Link href={href(locale, `/academy/${featured.slug}`)} className="hover:text-white/90">
                         {t(featured.title, locale)}
                       </Link>
@@ -194,7 +194,7 @@ export function AcademyPageView({ model, nonce, previewOnly = false }: { model: 
 
       {/* ── What you get trust bar — only what the academy actually provides ── */}
       {show("trust") && trustRows.length > 0 && (
-        <section data-plate className="border-y border-border bg-background-secondary/60" aria-label={isFA ? "نوار تضمین‌های آکادمی" : "Academy guarantees"}>
+        <section data-plate className="public-trust-strip border-y border-border bg-background-secondary/60" aria-label={isFA ? "نوار تضمین‌های آکادمی" : "Academy guarantees"}>
           <div className="container-x py-5">
             <div className="flex items-center gap-5">
               <span className="shrink-0 text-label text-accent">{isFA ? "نوار تضمین‌ها" : "Guarantees"}</span>
@@ -264,7 +264,7 @@ export function AcademyPageView({ model, nonce, previewOnly = false }: { model: 
             const metric = locale === "fa" ? card.metaFa : card.metaEn || card.metaFa;
             return (
               <Reveal key={card.id} delay={i * 70}>
-                <div className="flex h-full flex-col gap-4 rounded-xl border border-border bg-surface p-6">
+                <div className="public-card-body flex h-full flex-col gap-4 rounded-xl border border-border bg-surface p-6">
                   <div className="flex items-start justify-between gap-3">
                     <span className="text-3xl">{card.icon || "✦"}</span>
                     {metric && (
@@ -273,7 +273,7 @@ export function AcademyPageView({ model, nonce, previewOnly = false }: { model: 
                       </span>
                     )}
                   </div>
-                  <h3 className="font-semibold text-foreground">{title}</h3>
+                  <h3 className="public-card-title font-semibold text-foreground">{title}</h3>
                   {desc && <p className="text-body-sm text-foreground-secondary flex-1">{desc}</p>}
                 </div>
               </Reveal>
@@ -421,7 +421,7 @@ export function AcademyPageView({ model, nonce, previewOnly = false }: { model: 
                     {row.icon || (locale === "fa" ? ["۱", "۲", "۳"][i] : ["1", "2", "3"][i])}
                   </div>
                   <div>
-                    <h3 className="font-semibold text-foreground">
+                    <h3 className="public-card-title font-semibold text-foreground">
                       {locale === "fa" ? row.titleFa : row.titleEn || row.titleFa}
                     </h3>
                     <p className="mt-1 text-body-sm text-foreground-secondary">

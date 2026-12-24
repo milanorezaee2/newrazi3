@@ -15,6 +15,8 @@ import { BookOpen, ChevronDown, Download, Loader2, Lock, Wallet } from "lucide-r
 import { useLocale } from "@/components/providers/AppProviders";
 import { cn, faNum, priceLabel } from "@/lib/utils";
 import type { LibraryBook } from "@/lib/types";
+import { supabaseConfigured } from "@/lib/supabase/client";
+import { bookAccess, openLibraryBook } from "@/lib/supabase/library";
 
 /** A book as the page may see it: never the storage key. */
 export type PublicBook = Omit<LibraryBook, "storageKey">;
@@ -39,6 +41,15 @@ export function LibrarySidebar({ books, previewOnly = false }: { books: PublicBo
     const load = async () => {
       const priced = books.filter((book) => book.price && book.price.fa > 0);
       if (!priced.length) return;
+
+      if (supabaseConfigured) {
+        const local = await Promise.all(
+          priced.map(async (book) => [book.slug, await bookAccess(book)] as const),
+        );
+        if (active) setAccess(Object.fromEntries(local));
+        return;
+      }
+
       const entries = await Promise.all(
         priced.map(async (book) => {
           try {
@@ -137,13 +148,33 @@ export function LibrarySidebar({ books, previewOnly = false }: { books: PublicBo
                       {isFA ? "دسترسی و دریافت فایل در پیش‌نمایش فعال نیست." : "Book access and file delivery are disabled in this preview."}
                     </p>
                   ) : mayOpen ? (
-                    <a
-                      href={`/api/academy/library/${encodeURIComponent(book.slug)}/file`}
-                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-accent px-3 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-accent-hover"
-                    >
-                      <Download className="h-3.5 w-3.5" aria-hidden />
-                      {isFA ? "دانلود کتاب" : "Download"}
-                    </a>
+                    supabaseConfigured ? (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const result = await openLibraryBook(book.id, book);
+                          if (!result.ok) setAccess((current) => ({
+                            ...current,
+                            [book.slug]: {
+                              free: false, granted: false, needsSignIn: result.error === "sign_in_required",
+                              paymentUrl: book.paymentUrl ?? "", price: book.price ?? null, signedIn: true, isAdmin: false,
+                            },
+                          }));
+                        }}
+                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-accent px-3 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-accent-hover"
+                      >
+                        <Download className="h-3.5 w-3.5" aria-hidden />
+                        {isFA ? "دانلود کتاب" : "Download"}
+                      </button>
+                    ) : (
+                      <a
+                        href={`/api/academy/library/${encodeURIComponent(book.slug)}/file`}
+                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-accent px-3 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-accent-hover"
+                      >
+                        <Download className="h-3.5 w-3.5" aria-hidden />
+                        {isFA ? "دانلود کتاب" : "Download"}
+                      </a>
+                    )
                   ) : (
                     <div className="space-y-1.5">
                       <p className="flex items-start gap-1.5 text-[11px] leading-5 text-foreground-secondary">

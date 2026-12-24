@@ -291,7 +291,7 @@ function CourseCard({
   };
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:shadow-medium">
+    <article className="public-course-card group flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:shadow-medium">
       {/* Thumbnail */}
       <Link href={url} className="relative block aspect-[16/9] overflow-hidden bg-background-secondary">
         {item.image ? (
@@ -339,7 +339,7 @@ function CourseCard({
       </Link>
 
       {/* Body */}
-      <div className="flex flex-1 flex-col p-3.5 sm:p-5">
+      <div className="public-course-card-body flex flex-1 flex-col p-3.5 sm:p-5">
         {item.category && <p className="text-caption text-accent mb-1.5">{t(item.category.name, locale)}</p>}
         <Link href={url} className="mb-2 block text-[15px] font-semibold leading-snug text-foreground transition-colors line-clamp-2 hover:text-accent sm:text-base">
           {t(item.title, locale)}
@@ -435,8 +435,8 @@ function EventRow({
 
   return (
     <Reveal>
-      <div className="group flex flex-col gap-5 overflow-hidden rounded-xl border border-border bg-surface p-5 transition-shadow hover:shadow-medium sm:flex-row sm:items-center">
-        <Link href={url} className="relative h-28 w-full shrink-0 overflow-hidden rounded-lg bg-background-secondary sm:h-24 sm:w-36">
+      <div className="public-event-row group flex flex-col gap-5 overflow-hidden rounded-xl border border-border bg-surface p-5 transition-shadow hover:shadow-medium sm:flex-row sm:items-center">
+        <Link href={url} className="public-event-row-image relative h-28 w-full shrink-0 overflow-hidden rounded-lg bg-background-secondary sm:h-24 sm:w-36">
           {item.image ? (
             <Image src={item.image} alt="" fill sizes="144px" className="img-zoom object-cover" />
           ) : (
@@ -527,7 +527,7 @@ function InstructorCard({ item, stat }: { item: AcademyClientItem; stat?: Academ
   if (!item.author) return null;
 
   return (
-    <div className="flex items-center gap-4 rounded-xl border border-border bg-surface p-4">
+    <div className="public-instructor-card flex items-center gap-4 rounded-xl border border-border bg-surface p-4">
       <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full">
         <Image src={item.author.avatar} alt="" fill sizes="56px" className="object-cover" />
       </span>
@@ -615,8 +615,8 @@ export function AcademyClient({ items, liveEvent, categories, initialCategory, s
         that holds whatever the sidebar points at. One sticky frame on desktop,
         a compact list at the top of the page on a phone.
       */}
-      <div className="container-x py-6 lg:py-10">
-        <div className="lg:grid lg:grid-cols-[248px_minmax(0,1fr)] lg:items-start lg:gap-8">
+      <div className="public-academy-catalog-wrap container-x py-6 lg:py-10">
+        <div className="public-academy-catalog lg:grid lg:grid-cols-[248px_minmax(0,1fr)] lg:items-start lg:gap-8">
           {/* ── Sidebar ─────────────────────────────────────────── */}
           <aside className="lg:sticky lg:top-[calc(var(--header-h)+1rem)]">
             <div className="overflow-hidden rounded-xl border border-border bg-background">

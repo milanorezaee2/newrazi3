@@ -27,6 +27,8 @@ import { Button } from "@/components/ui/Button";
 import { Field, Input, Select } from "@/components/ui/Input";
 
 import type { LibraryBook, SiteContent } from "@/lib/types";
+import { supabaseConfigured } from "@/lib/supabase/client";
+import { deleteLibraryFiles, openLibraryBook, uploadLibraryFile } from "@/lib/supabase/library";
 
 const FORMATS = [
   { ext: "pdf", label: "PDF" },
@@ -128,6 +130,33 @@ export function LibraryManager({
     }
     setUploading(true);
     try {
+      if (supabaseConfigured) {
+        const uploaded = await uploadLibraryFile(editing.id, file);
+        if (!uploaded.ok || !uploaded.file || !uploaded.storageKey) {
+          setUploadError(
+            uploaded.error === "unsupported_format"
+              ? "این فرمت پشتیبانی نمی‌شود."
+              : "آپلود انجام نشد؛ دوباره تلاش کنید.",
+          );
+          return;
+        }
+        const supabaseFile = uploaded.file;
+        setDraft((current) =>
+          current
+            ? {
+                ...current,
+                storageKey: uploaded.storageKey as string,
+                ext: supabaseFile.ext,
+                format: supabaseFile.format,
+                sizeBytes: supabaseFile.sizeBytes,
+                fileName: supabaseFile.fileName,
+              }
+            : current,
+        );
+        setNotice("فایل آپلود شد؛ حالا «ذخیره» را بزنید.");
+        return;
+      }
+
       const form = new FormData();
       form.append("file", file);
       /* A replacement keeps the record's own object key, so the old file is
@@ -222,10 +251,14 @@ export function LibraryManager({
       setDraft(null);
     }
     /* The record goes with the next content save; the stored file can go now. */
-    await fetch(`/api/admin/library?slug=${encodeURIComponent(book.slug)}&file=1`, {
-      method: "DELETE",
-      credentials: "same-origin",
-    }).catch(() => undefined);
+    if (supabaseConfigured) {
+      await deleteLibraryFiles(book.id).catch(() => undefined);
+    } else {
+      await fetch(`/api/admin/library?slug=${encodeURIComponent(book.slug)}&file=1`, {
+        method: "DELETE",
+        credentials: "same-origin",
+      }).catch(() => undefined);
+    }
     await save().catch(() => undefined);
   };
 
@@ -288,7 +321,15 @@ export function LibraryManager({
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                {editing.storageKey && (
+                {editing.storageKey && (supabaseConfigured ? (
+                  <button
+                    type="button"
+                    onClick={() => void openLibraryBook(editing.id, editing)}
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#e3e8ef] px-2.5 py-1.5 text-[11px] text-foreground-secondary hover:bg-[#f9fafb]"
+                  >
+                    <Download className="h-3 w-3" /> مشاهدهٔ فایل
+                  </button>
+                ) : (
                   <a
                     href={`/api/academy/library/${encodeURIComponent(editing.slug || "draft")}/file?view=1`}
                     target="_blank"
@@ -297,7 +338,7 @@ export function LibraryManager({
                   >
                     <Download className="h-3 w-3" /> مشاهدهٔ فایل
                   </a>
-                )}
+                ))}
                 {books.some((book) => book.id === editing.id) && (
                   <button
                     type="button"

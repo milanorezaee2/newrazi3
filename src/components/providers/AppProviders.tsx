@@ -5,6 +5,8 @@ import type { Locale } from "@/lib/i18n/types";
 import { dictionaries, type Dictionary } from "@/lib/i18n/dictionary";
 import { SESSION_FETCH } from "@/lib/http";
 import { withCsrf } from "@/lib/security/csrf-client";
+import { supabase, supabaseConfigured } from "@/lib/supabase/client";
+import { currentUser, loginWithPassword, logoutSession, signupWithPassword } from "@/lib/supabase/auth";
 
 /* ------------------------------------------------------------------ */
 /* Locale                                                               */
@@ -120,6 +122,33 @@ export function AppProviders({ locale, children, previewOnly = false }: { locale
     }
     const version = sessionVersionRef.current;
     let active = true;
+
+    // Supabase: نشست از خود کتابخانه خوانده می‌شود (بدون /api/auth/me)
+    if (supabaseConfigured) {
+      currentUser()
+        .then((user) => {
+          if (!active || sessionVersionRef.current !== version) return;
+          setServerUser(user);
+        })
+        .catch(() => {
+          if (!active || sessionVersionRef.current !== version) return;
+          setServerUser(null);
+        });
+      const listener = supabase?.auth.onAuthStateChange(() => {
+        // داخل این callback نباید مستقیم با Supabase حرف زد (قفل نشست)؛
+        // یک تیک صبر می‌کنیم و بعد پروفایل را می‌خوانیم.
+        window.setTimeout(() => {
+          currentUser()
+            .then((next) => { if (active) setServerUser(next); })
+            .catch(() => undefined);
+        }, 0);
+      });
+      return () => {
+        active = false;
+        listener?.data?.subscription?.unsubscribe();
+      };
+    }
+
     const isAdminArea = window.location.pathname === "/admin" || window.location.pathname.startsWith("/admin/");
     const sessionEndpoint = isAdminArea ? "/api/admin/session" : "/api/auth/me";
     fetch(sessionEndpoint, { ...SESSION_FETCH })
@@ -143,6 +172,11 @@ export function AppProviders({ locale, children, previewOnly = false }: { locale
       login: async (email, password) => {
         if (!email.includes("@") || password.length < 4) return { ok: false, error: "invalid" };
         if (previewOnly) return { ok: false, error: "preview_only" };
+        if (supabaseConfigured) {
+          const res = await loginWithPassword(email, password);
+          if (res.ok && res.user) commitServerUser(res.user);
+          return res;
+        }
         try {
           const r = await fetch("/api/auth/login", withCsrf({
             ...SESSION_FETCH,
@@ -163,6 +197,11 @@ export function AppProviders({ locale, children, previewOnly = false }: { locale
       signup: async (name, email, password, role = "user", extra) => {
         if (!name || !email.includes("@") || password.length < 6) return { ok: false, error: "invalid" };
         if (previewOnly) return { ok: false, error: "preview_only" };
+        if (supabaseConfigured) {
+          const res = await signupWithPassword(name, email, password, role);
+          if (res.ok && res.user) commitServerUser(res.user);
+          return { ok: res.ok, error: res.error };
+        }
         try {
           const r = await fetch("/api/auth/signup", withCsrf({
             ...SESSION_FETCH,
@@ -182,7 +221,12 @@ export function AppProviders({ locale, children, previewOnly = false }: { locale
       },
       logout: () => {
         commitServerUser(null);
-        if (!previewOnly) fetch("/api/auth/logout", withCsrf({ ...SESSION_FETCH, method: "POST" })).catch(() => undefined);
+        if (previewOnly) return;
+        if (supabaseConfigured) {
+          void logoutSession();
+          return;
+        }
+        fetch("/api/auth/logout", withCsrf({ ...SESSION_FETCH, method: "POST" })).catch(() => undefined);
       },
     }),
     [user, serverUser, commitServerUser, previewOnly],

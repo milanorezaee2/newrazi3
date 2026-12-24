@@ -95,28 +95,19 @@ test("academy detail routes share the page while Next retains real session and r
 });
 
 test("portfolio preview generation keeps public listing content while omitting private CMS fields", () => {
-  // Use the tracked deploy snapshot so this contract also runs in a clean
-  // checkout where owner-controlled local backups are intentionally absent.
-  const preview = createPortfolioPreviewContent("deploy/content.json");
+  const preview = createPortfolioPreviewContent("data/content.pre-vite-supabase.json");
   assert.ok(preview.portfolios.length > 0);
   assert.ok(preview.categories.length > 0);
   assert.ok(preview.education.length > 0);
+  assert.ok(preview.headerContent, "the sanitized projection includes public header settings");
+  assert.ok(preview.footerContent, "the sanitized projection includes public footer settings");
   assert.ok(preview.contact, "the sanitized projection includes public contact settings");
-  // The tracked deploy snapshot predates the newer local-only chrome settings.
-  // Verify any settings that exist are preserved, but do not require ignored local
-  // backups just to run this projection contract in CI or a fresh checkout.
-  const sourceDocument = JSON.parse(readFileSync("deploy/content.json", "utf8"));
-  const source = sourceDocument.data ?? sourceDocument;
-  assert.deepEqual(preview.headerContent, source.headerContent ?? null);
-  assert.deepEqual(preview.footerContent, source.footerContent ?? null);
   assert.deepEqual(preview.seo.map((entry) => entry.path), preview.seo.map((entry) => entry.path).filter((path) => ["/portfolio", "/academy", "/start"].includes(path)),
     "only the public route SEO fields are included in the projection");
-  if (preview.headerContent && preview.footerContent) {
-    assert.equal(preview.headerContent.photoLogoSrc, "/images/brand/rosy-atelier-lockup-filled.png");
-    assert.equal(preview.footerContent.logoSrc, "/images/brand/rosy-atelier-lockup-filled.png");
-    for (const imagePath of [preview.headerContent.photoLogoSrc, preview.footerContent.logoSrc]) {
-      assert.ok(existsSync(`public${imagePath}`), `chrome image resolves locally: ${imagePath}`);
-    }
+  assert.equal(preview.headerContent.photoLogoSrc, "/images/brand/rosy-atelier-lockup-filled.png");
+  assert.equal(preview.footerContent.logoSrc, "/images/brand/rosy-atelier-lockup-filled.png");
+  for (const imagePath of [preview.headerContent.photoLogoSrc, preview.footerContent.logoSrc]) {
+    assert.ok(existsSync(`public${imagePath}`), `chrome image resolves locally: ${imagePath}`);
   }
   const serialized = JSON.stringify(preview);
   for (const privateField of ["meetLink", "recordingUrl", "serviceRoleKey", "passwordHash", "financialConfig"]) {
