@@ -81,7 +81,7 @@ export function HeaderManager({ data, update }: { data: SiteContent; update: (pa
           <LocalizedInputs label="برچسب ورود" value={content.loginLabel} onChange={(loginLabel) => patch({ loginLabel })} />
           <LocalizedInputs label="برچسب حساب کاربری" value={content.accountLabel} onChange={(accountLabel) => patch({ accountLabel })} />
           <LocalizedInputs label="برچسب خروج" value={content.signOutLabel} onChange={(signOutLabel) => patch({ signOutLabel })} />
-          <label className="flex items-center gap-2 rounded-lg border border-border p-3 text-[11px] sm:col-span-2"><input type="checkbox" checked={content.showLogin} onChange={(event) => patch({ showLogin: event.target.checked })} className="h-4 w-4 accent-[#65794b]" />نمایش دکمهٔ ورود (در حال حاضر غیرفعال است)</label>
+          <label className="flex items-center gap-2 rounded-lg border border-border p-3 text-[11px] sm:col-span-2"><input type="checkbox" checked={content.showLogin} onChange={(event) => patch({ showLogin: event.target.checked })} className="h-4 w-4 accent-[#65794b]" />نمایش دکمهٔ ورود در هدر سایت</label>
           <label className="block space-y-1 sm:col-span-2"><span className="text-[10px] font-medium text-foreground-secondary">مقصد ورود کاربر به حساب</span><Input value={content.accountHref} onChange={(event) => patch({ accountHref: event.target.value })} dir="ltr" /></label>
         </div>
       </section>
