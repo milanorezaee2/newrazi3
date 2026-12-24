@@ -80,7 +80,12 @@ test('the preview is a different, smaller print — its own mount, gold line and
   assert.match(css, /\.portfolio-preview-frame\s*\{[^}]*border-radius:\s*4px/s);
   assert.match(css, /\.portfolio-preview-frame\s*\{[^}]*transform:\s*rotate\(-1\.6deg\)/s);
   assert.match(css, /\.portfolio-preview-frame \.portfolio-hero-video-frame\s*\{[^}]*aspect-ratio:\s*3 \/ 2/s);
-  assert.match(css, /@media \(min-width: 768px\)[\s\S]*?\.portfolio-plate__preview\s*\{\s*justify-self:\s*end/);
+  /* The print is mounted on the plate's lower edge, centred on phones and
+     anchored to the inline-end from tablet up. */
+  assert.match(css, /\.portfolio-plate__preview\s*\{[^}]*position:\s*absolute/s);
+  assert.match(css, /@media \(min-width: 768px\)[\s\S]*?\.portfolio-plate__preview\s*\{[^}]*inset-inline-end:/);
+  /* Short landscape windows put the print back in flow so the two never meet. */
+  assert.match(css, /@media \(max-height: 560px\)[\s\S]*?\.portfolio-plate__preview\s*\{[^}]*position:\s*static/s);
 });
 
 test('the gallery plate keeps only the headline; stored eyebrow, subtitle and CTA stay out of the cover', () => {

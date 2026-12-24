@@ -5948,7 +5948,7 @@ body .public-app-shell .portfolio-plate .container-x,
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(56% 46% at 50% 40%, rgba(9, 14, 12, 0.46) 0%, rgba(9, 14, 12, 0) 74%),
+    radial-gradient(56% 46% at 50% 50%, rgba(9, 14, 12, 0.46) 0%, rgba(9, 14, 12, 0) 74%),
     linear-gradient(180deg, rgba(9, 14, 12, 0.18) 0%, rgba(9, 14, 12, 0) 34%, rgba(9, 14, 12, 0.3) 100%);
 }
 
@@ -5957,7 +5957,7 @@ body .public-app-shell .portfolio-plate .container-x,
   z-index: 3;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(44% 40% at 50% 40%, rgba(228, 203, 164, 0.16) 0%, rgba(13, 21, 18, 0) 72%);
+  background: radial-gradient(44% 40% at 50% 50%, rgba(228, 203, 164, 0.16) 0%, rgba(13, 21, 18, 0) 72%);
 }
 
 .portfolio-plate__stage {
@@ -5965,7 +5965,7 @@ body .public-app-shell .portfolio-plate .container-x,
   z-index: 4;
   inset: 0;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr;
   align-items: center;
   justify-items: center;
   gap: clamp(1rem, 3vh, 2rem);
@@ -6036,15 +6036,29 @@ html[lang="en"] .portfolio-plate__title {
 
 /* ── The preview print: a different frame, smaller, 3:2, slightly tilted ── */
 .portfolio-plate__preview {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 0;
+  bottom: clamp(4.3rem, 8.5vh, 5.8rem);
   width: min(64%, 230px);
-  margin: 0;
+  margin: 0 auto;
   pointer-events: auto;
   transition: transform 480ms var(--ease-out);
 }
 
 @media (min-width: 768px) {
+  /* Lift the line off the plate's exact centre: on a wide plate the centre is
+     the furniture, while the upper wall gives the type a quiet ground. Phones
+     keep the line centred — their plate has no such busy middle. */
+  .portfolio-plate__title-row {
+    transform: translateY(-72px);
+  }
+
   .portfolio-plate__preview {
+    inset-inline-start: auto;
+    inset-inline-end: clamp(1.2rem, 4vw, 3.2rem);
     width: min(72%, 260px);
+    margin: 0;
   }
 }
 
@@ -6131,9 +6145,25 @@ html[lang="en"] .portfolio-plate__title {
   border-bottom: 1px solid #a8895f;
 }
 
-@media (min-width: 768px) {
-  /* From tablet up the print sits at the plate's inline-end, like a mounted
-     sketch on the gallery wall; phones keep it centred under the line. */
+/* Short landscape windows cannot stack a centred line and a print; put the
+   print back in flow so neither can ever land on the other. */
+@media (max-height: 560px) {
+  .portfolio-plate__stage {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .portfolio-plate__title-row {
+    transform: none;
+  }
+
+  .portfolio-plate__preview {
+    position: static;
+    margin: 0;
+    justify-self: center;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 560px) {
   .portfolio-plate__preview {
     justify-self: end;
   }
@@ -6154,6 +6184,8 @@ html[lang="en"] .portfolio-plate__title {
   }
 
   .portfolio-plate__preview {
+    inset-inline-end: clamp(2rem, 4vw, 4.2rem);
+    bottom: clamp(4.6rem, 8vh, 6rem);
     width: clamp(210px, 17vw, 272px);
   }
 }

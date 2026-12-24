@@ -18,6 +18,9 @@ The portfolio cover is a print on a mat, not a full-bleed photograph.
 - One line only: «از یک نقش، به یک جهان.» — the two CMS lines are joined into
   the same heading (line two remains the gold tail), so saving one line never
   removes the other.
+- On phones the line is optically centred in the plate; from tablet up it is
+  lifted 72px onto the quiet upper wall, away from the furniture in the middle
+  of a wide frame.
 - Persian is set in the site's regular-weight Persian sans (the `iransanse-web`
   family), not the Lalezar display face: warm off-white `#f3ebde`, regular
   weight, no pure white and no bold.
@@ -34,7 +37,8 @@ The portfolio cover is a print on a mat, not a full-bleed photograph.
   mount (4px radius, gold hairline, two pencil-corner marks), a shorter 3:2
   crop and a slight −1.6° tilt. It sits at the plate's lower inline-end from
   tablet up and is centred under the headline on phones; it is 230px at most on
-  a phone, so the mounted print never competes with the line.
+  a phone, so the mounted print never competes with the line. On short landscape
+  windows the print returns to the grid flow, so it can never land on the line.
 - Playback is unchanged: click-to-play (no autoplay), native controls, duration
   chip, retry message and reduced-motion respect.
 
