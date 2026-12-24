@@ -10,42 +10,38 @@ const root = import.meta.dirname;
 const srcDir = path.resolve(root, "src");
 const adaptersDir = path.resolve(root, "src/vite/adapters");
 
-function copyRecursive(src: string, dest: string) {
-  const stat = fs.statSync(src);
-  if (stat.isDirectory()) {
-    fs.mkdirSync(dest, { recursive: true });
-    for (const entry of fs.readdirSync(src)) {
-      copyRecursive(path.join(src, entry), path.join(dest, entry));
-    }
-  } else {
-    fs.mkdirSync(path.dirname(dest), { recursive: true });
-    fs.copyFileSync(src, dest);
-  }
-}
-
 /**
- * پس از ساخت استاتیک Vite، پوشهٔ کامل بک‌اند بومی PHP + MySQL و فایل‌های تنظیمات Apache سی‌پنل
- * را داخل dist قرار می‌دهد تا کل پوشهٔ dist یک بستهٔ آماده برای public_html باشد.
+ * خروجی نهایی دقیقاً هم‌شکل با بستهٔ capital است: تنها همین هفت قلم در dist می‌ماند
+ *   assets/ · fonts/ · images/ · videos/ · .htaccess · _redirects · index.html
+ * هر چیز دیگری (api، admin، icons، sw.js، manifestها، صفحه‌های آفلاین، favicon، .user.ini)
+ * از خروجی حذف می‌شود تا بستهٔ آپلود تمیز و سبک باشد.
  */
-function cpanelBackendPlugin(): Plugin {
+const KEEP_TOP_LEVEL = new Set([
+  "assets",
+  "fonts",
+  "images",
+  "videos",
+  ".htaccess",
+  "_redirects",
+  "index.html",
+]);
+
+function capitalLayoutPlugin(): Plugin {
   return {
-    name: "rosie-cpanel-backend",
+    name: "rosie-capital-layout",
     apply: "build",
     closeBundle() {
       const outDir = path.resolve(root, "dist");
-      fs.mkdirSync(outDir, { recursive: true });
-      copyRecursive(path.resolve(root, "api"), path.join(outDir, "api"));
-      for (const name of [".htaccess", ".user.ini", "favicon.ico"]) {
-        const from = path.join(root, "public", name);
-        if (fs.existsSync(from)) fs.copyFileSync(from, path.join(outDir, name));
+      if (!fs.existsSync(outDir)) return;
+      const removed: string[] = [];
+      for (const entry of fs.readdirSync(outDir)) {
+        if (KEEP_TOP_LEVEL.has(entry)) continue;
+        fs.rmSync(path.join(outDir, entry), { recursive: true, force: true });
+        removed.push(entry);
       }
-      // پوشهٔ ذخیره‌سازی خصوصی آماده برای مجوز نوشتن — با .htaccess کاملاً قفل شده است.
-      const storageDir = path.join(outDir, "api", "storage");
-      fs.mkdirSync(path.join(storageDir, "objects", "private", "library"), { recursive: true });
-      fs.mkdirSync(path.join(storageDir, "objects", "private", "academy", "videos"), { recursive: true });
-      fs.mkdirSync(path.join(storageDir, "objects", "public", "media"), { recursive: true });
-      fs.writeFileSync(path.join(storageDir, ".htaccess"), "Require all denied\n<IfModule !mod_authz_core.c>\nOrder allow,deny\nDeny from all\n</IfModule>\n");
-      fs.writeFileSync(path.join(storageDir, "index.html"), "");
+      if (removed.length) {
+        this.warn(`[dist] حذف شد تا ساختار مطابق capital بماند: ${removed.join(", ")}`);
+      }
     },
   };
 }
@@ -59,7 +55,7 @@ export default defineConfig({
       plugins: [],
     },
   },
-  plugins: [react(), tailwindcss(), cpanelBackendPlugin(), phpBackendDevPlugin(), publicSeedPlugin()],
+  plugins: [react(), tailwindcss(), capitalLayoutPlugin(), phpBackendDevPlugin(), publicSeedPlugin()],
   define: {
     "process.env.NODE_ENV": JSON.stringify(process.env.NODE_ENV || "production"),
     "process.env.NEXT_PUBLIC_BASE_PATH": '""',
@@ -87,6 +83,24 @@ export default defineConfig({
         entryFileNames: "assets/[name]-[hash].js",
         chunkFileNames: "assets/[name]-[hash].js",
         assetFileNames: "assets/[name]-[hash][extname]",
+        /**
+         * الگوی capital: بستهٔ عمومی به چانک‌های پایدار تقسیم می‌شود
+         * (vendor-react / vendor-motion / vendor-hls / vendor-pdf / vendor-supabase)
+         * تا کش مرورگر بین دیپلوی‌ها حفظ شود و پنل ادمین جدا بارگذاری شود.
+         */
+        manualChunks(id: string) {
+          if (!id.includes("node_modules")) return undefined;
+          if (/[\\/]node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom|@remix-run)[\\/]/.test(id)) {
+            return "vendor-react";
+          }
+          if (/[\\/]node_modules[\\/](framer-motion|motion-dom|motion-utils|motion)[\\/]/.test(id)) {
+            return "vendor-motion";
+          }
+          if (/[\\/]node_modules[\\/]hls\.js[\\/]/.test(id)) return "vendor-hls";
+          if (/[\\/]node_modules[\\/](pdf-lib|@pdf-lib|qrcode)[\\/]/.test(id)) return "vendor-pdf";
+          if (/[\\/]node_modules[\\/]@supabase[\\/]/.test(id)) return "vendor-supabase";
+          return "vendor";
+        },
       },
     },
   },

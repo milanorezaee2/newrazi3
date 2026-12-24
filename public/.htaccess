@@ -23,11 +23,15 @@ RewriteRule ^(contact|custom-order|collaborate|hire)(/.*)?$ /start [R=301,L]
 RewriteRule ^(about|razieh|artists|artist|projects|custom|stories|shop|marketplace|checkout|account|favorites|delivery|verify|faq|returns|legal|search)(/.*)?$ /portfolio [R=301,L]
 RewriteRule ^creators/join(/.*)?$ /portfolio [R=301,L]
 
-# ۳) API بک‌اند PHP — همهٔ مسیرهای /api به api/index.php داده می‌شوند
+# ۳) API بک‌اند PHP — فقط اگر پوشهٔ api واقعاً روی هاست باشد.
+# (در نسخهٔ Supabase پوشهٔ api وجود ندارد؛ در آن حالت ۴۰۴ تمیز برمی‌گردد نه خطای ۵۰۰)
 RewriteRule ^api/index\.php$ - [L]
+RewriteCond %{DOCUMENT_ROOT}/api/index.php -f
 RewriteRule ^api(/.*)?$ api/index.php [QSA,L]
+RewriteRule ^api(/.*)?$ - [R=404,L]
 
-# ۴) فایل‌های سئو پویا از دیتابیس PHP
+# ۴) فایل‌های سئو پویا از دیتابیس PHP (اگر بک‌اند نصب باشد)
+RewriteCond %{DOCUMENT_ROOT}/api/index.php -f
 RewriteRule ^(robots\.txt|sitemap\.xml)$ api/index.php [QSA,L]
 
 # ۵) اگر فایل فیزیکی واقعی وجود دارد (عکس، فونت، asset ساخته‌شده با Vite و…) مستقیم سرو شود
@@ -48,10 +52,50 @@ AddType video/mp4 .mp4
 AddType video/webm .webm
 </IfModule>
 
+# ── فشرده‌سازی gzip — الگو گرفته از بستهٔ capital ──
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html
+AddOutputFilterByType DEFLATE text/css
+AddOutputFilterByType DEFLATE text/javascript
+AddOutputFilterByType DEFLATE application/javascript
+AddOutputFilterByType DEFLATE application/json
+AddOutputFilterByType DEFLATE image/svg+xml
+AddOutputFilterByType DEFLATE application/manifest+json
+AddOutputFilterByType DEFLATE font/woff2
+</IfModule>
+
+# ── سیاست کش مرورگر — الگو گرفته از بستهٔ capital ──
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/html "access plus 0 seconds"
+ExpiresByType application/json "access plus 0 seconds"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType font/woff "access plus 1 year"
+ExpiresByType image/png "access plus 30 days"
+ExpiresByType image/jpeg "access plus 30 days"
+ExpiresByType image/webp "access plus 30 days"
+ExpiresByType image/avif "access plus 30 days"
+ExpiresByType image/svg+xml "access plus 30 days"
+ExpiresByType image/x-icon "access plus 30 days"
+ExpiresByType video/mp4 "access plus 7 days"
+ExpiresByType video/webm "access plus 7 days"
+</IfModule>
+
+# ── دسترسی متقابل به فونت‌ها — الگو گرفته از بستهٔ capital ──
+<IfModule mod_headers.c>
+<FilesMatch "\.(ttf|otf|woff|woff2|eot)$">
+Header set Access-Control-Allow-Origin "*"
+</FilesMatch>
+</IfModule>
+
 # سیاست دوربین و میکروفون برای وبینار با دوربین مرورگر
 <IfModule mod_headers.c>
 Header always set Permissions-Policy "camera=(self), microphone=(self), geolocation=()"
 Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
 <FilesMatch "\.(js|css|woff2|webp|png|jpg|jpeg|avif)$">
 Header set Cache-Control "public, max-age=31536000, immutable"
 </FilesMatch>

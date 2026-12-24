@@ -10,6 +10,8 @@ import Image from "@/components/ui/SiteImage";
 import { useState, useEffect } from "react";
 import { Radio, Users, Clock, CalendarClock, ShieldCheck, Wifi, ArrowLeft } from "lucide-react";
 import { cn, faNum } from "@/lib/utils";
+import { supabaseConfigured } from "@/lib/supabase/client";
+import { registerWebinarViewer } from "@/lib/supabase/webinar";
 
 export interface JoinIdentity {
   name: string;
@@ -101,14 +103,18 @@ export function WebinarJoinGate({
     setLoading(true);
     const viewerId = genViewerId();
     try {
-      const response = await fetch(`/api/webinar/${encodeURIComponent(slug)}/signal`, {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "register", viewerId, name: trimName, email: trimEmail }),
-      });
-      const data = await response.json() as { ok?: boolean; error?: string; joinUrl?: string };
-      if (!response.ok || !data.ok) {
+      const data = supabaseConfigured
+        ? await registerWebinarViewer(slug, { viewerId, name: trimName, email: trimEmail })
+        : await fetch(`/api/webinar/${encodeURIComponent(slug)}/signal`, {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ type: "register", viewerId, name: trimName, email: trimEmail }),
+          }).then(async (response) => {
+            const json = await response.json() as { ok?: boolean; error?: string; joinUrl?: string };
+            return response.ok ? json : { ok: false, error: json?.error };
+          });
+      if (!data.ok) {
         const messages: Record<string, string> = {
           event_full: isFA ? "ظرفیت این رویداد تکمیل شده است." : "This event is full.",
           too_many_attempts: isFA ? "تعداد تلاش‌ها زیاد است؛ چند دقیقه دیگر دوباره امتحان کنید." : "Too many attempts. Please try again in a few minutes.",

@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { withCsrf } from "@/lib/security/csrf-client";
 import { SESSION_FETCH } from "@/lib/http";
+import { supabaseConfigured } from "@/lib/supabase/client";
+import { signInWithGoogle } from "@/lib/supabase/auth";
 import type { Locale } from "@/lib/i18n/types";
 
 /** The official Google "G" — four flat paths, no gradients, brand colours. */
@@ -74,6 +76,11 @@ export function GoogleButton({ locale, entry, role, returnTo, disabled, beforeSt
 
   useEffect(() => {
     aliveRef.current = true;
+    if (supabaseConfigured) {
+      // معلوم نیست فعال است یا نه؛ با اولین کلیک معلوم می‌شود.
+      setConfigured(null);
+      return () => { aliveRef.current = false; };
+    }
     fetch("/api/auth/google/status", { ...SESSION_FETCH })
       .then((r) => (r.ok ? (r.json() as Promise<{ configured?: boolean }>) : Promise.reject()))
       .then((d) => {
@@ -98,6 +105,20 @@ export function GoogleButton({ locale, entry, role, returnTo, disabled, beforeSt
     }
 
     setConnecting(true);
+
+    if (supabaseConfigured) {
+      const target = returnTo ? `${window.location.origin}${returnTo}` : window.location.origin;
+      const result = await signInWithGoogle(target);
+      if (result.ok && result.url) {
+        window.location.assign(result.url);
+        return;
+      }
+      setConnecting(false);
+      if (result.error === "google_not_configured") setConfigured(false);
+      onError(result.error ?? "network");
+      return;
+    }
+
     try {
       const res = await fetch("/api/auth/google/start", withCsrf({
         ...SESSION_FETCH,

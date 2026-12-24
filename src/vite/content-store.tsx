@@ -2,6 +2,8 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import type { AcademyReservation, SiteContent } from "@/lib/types";
 import type { SessionUser } from "@/lib/session";
 import fallbackSite from "virtual:rosie-public-seed";
+import { supabaseConfigured } from "@/lib/supabase/client";
+import { loadBootstrap } from "@/lib/supabase/content";
 
 interface BootstrapPayload {
   ok: boolean;
@@ -41,13 +43,18 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
 
   const doFetch = useCallback(async () => {
     try {
-      const res = await fetch("/api/content/public", {
-        credentials: "same-origin",
-        cache: "no-store",
-        headers: { Accept: "application/json" },
-      });
-      if (!res.ok) throw new Error("bootstrap_failed");
-      const data = (await res.json()) as BootstrapPayload;
+      // اگر Supabase تنظیم شده باشد، مستقیم از آن می‌خوانیم (بدون PHP).
+      // در غیر این صورت همان مسیر قدیمی /api/content/public.
+      const data: BootstrapPayload | null = supabaseConfigured
+        ? await loadBootstrap()
+        : await fetch("/api/content/public", {
+            credentials: "same-origin",
+            cache: "no-store",
+            headers: { Accept: "application/json" },
+          }).then(async (res) => {
+            if (!res.ok) throw new Error("bootstrap_failed");
+            return (await res.json()) as BootstrapPayload;
+          });
       if (!data || !data.site || typeof data.site !== "object") throw new Error("invalid_bootstrap");
       setSite(data.site);
       setReservations(Array.isArray(data.reservations) ? data.reservations : []);

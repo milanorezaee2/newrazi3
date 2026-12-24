@@ -12,6 +12,7 @@ import { GoogleButton } from "./GoogleButton";
 import { EmailCodeForm } from "./EmailCodeForm";
 import { sessionCookieWorks } from "@/lib/auth/session-client";
 import { SESSION_FETCH } from "@/lib/http";
+import { supabaseConfigured } from "@/lib/supabase/client";
 import { href } from "@/lib/utils";
 
 interface AuthFormProps {
@@ -109,6 +110,11 @@ export function AuthForm({ mode, onSignupSuccess, prefill, autoSubmitting }: Aut
    */
   const openCodeMethod = useCallback(async () => {
     setErr("");
+    if (supabaseConfigured) {
+      // Supabase خودش ایمیل کد را می‌فرستد؛ بررسی سرور لازم نیست.
+      setMethod("code");
+      return;
+    }
     try {
       const res = await fetch("/api/auth/email/status", { ...SESSION_FETCH });
       const data = (await res.json().catch(() => null)) as { available?: boolean; error?: string } | null;
@@ -159,6 +165,11 @@ export function AuthForm({ mode, onSignupSuccess, prefill, autoSubmitting }: Aut
       const r = await login(email, password);
       setBusy(false);
       if (!r.ok) return setErr(getError(r.error ?? "invalid"));
+      if (supabaseConfigured) {
+        // بارگذاری کامل: نشست، رزروها و دسترسی‌ها با حساب تازه خوانده می‌شوند.
+        window.location.assign(href(locale, "/academy"));
+        return;
+      }
       if (!(await sessionCookieWorks())) return setErr(getError("session_cookie_blocked"));
       router.push(href(locale, "/academy"));
       return;
@@ -171,6 +182,10 @@ export function AuthForm({ mode, onSignupSuccess, prefill, autoSubmitting }: Aut
     if (!r.ok) return setErr(getError(r.error ?? "invalid"));
     if (onSignupSuccess) {
       onSignupSuccess(email, password);
+      return;
+    }
+    if (supabaseConfigured) {
+      window.location.assign(href(locale, "/academy"));
       return;
     }
     router.push(href(locale, "/academy"));

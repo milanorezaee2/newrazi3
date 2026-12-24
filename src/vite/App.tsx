@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect } from "react";
+import React, { Fragment, Suspense, lazy, useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import type { SiteContent } from "@/lib/types";
 import type { Locale } from "@/lib/i18n/types";
@@ -37,8 +37,17 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { NotFoundView } from "@/components/ui/NotFoundView";
 import { breadcrumbLd, categoryPath, url as localeUrl } from "@/lib/seo/urls";
 import { t } from "@/lib/utils";
-import { AdminApp } from "@/components/admin/AdminApp";
-import { AdminLoginView } from "@/components/admin/AdminLoginView";
+/* ── پنل مدیریت جدا از بستهٔ عمومی بارگذاری می‌شود (الگوی capital: چانک admin-panel) ── */
+const AdminApp = lazy(() =>
+  import("@/components/admin/AdminApp").then((m) => ({ default: m.AdminApp })),
+);
+const AdminLoginView = lazy(() =>
+  import("@/components/admin/AdminLoginView").then((m) => ({ default: m.AdminLoginView })),
+);
+
+function AdminChunkFallback() {
+  return <div className="min-h-dvh bg-background" aria-busy="true" />;
+}
 import { SiteDataProvider, useSiteData } from "./content-store";
 import { computeRedirect } from "./route-rules";
 import { usePageMeta } from "./seo-meta";
@@ -467,7 +476,9 @@ function AdminPanelRoute() {
   const loc: Locale = locale === "en" ? "en" : "fa";
   return (
     <AdminShell locale={loc} guard>
-      <AdminApp loginDisabled={false} />
+      <Suspense fallback={<AdminChunkFallback />}>
+        <AdminApp loginDisabled={false} />
+      </Suspense>
     </AdminShell>
   );
 }
@@ -477,7 +488,9 @@ function AdminLoginRoute() {
   const loc: Locale = locale === "en" ? "en" : "fa";
   return (
     <AdminShell locale={loc}>
-      <AdminLoginView initialLocale={loc} />
+      <Suspense fallback={<AdminChunkFallback />}>
+        <AdminLoginView initialLocale={loc} />
+      </Suspense>
     </AdminShell>
   );
 }

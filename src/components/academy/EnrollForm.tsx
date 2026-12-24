@@ -6,6 +6,8 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import { useLocale } from "@/components/providers/AppProviders";
 import { cn, href } from "@/lib/utils";
 import type { EducationItem } from "@/lib/types";
+import { supabaseConfigured } from "@/lib/supabase/client";
+import { enrollWithSupabase } from "@/lib/supabase/enroll";
 
 interface EnrollResult {
   id: string;
@@ -69,18 +71,23 @@ export function EnrollForm({
     setSending(true);
     setError(null);
     try {
-      const res = await fetch("/api/academy/enroll", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          slug: item.slug,
-          name: name.trim(),
-          email: email.trim().toLowerCase(),
-          source: attributionSource(),
-        }),
-      });
-      const data = (await res.json()) as { ok: boolean; enrollment?: EnrollResult; error?: string };
-      if (!res.ok || !data.ok || !data.enrollment) {
+      const payload = {
+        slug: item.slug,
+        name: name.trim(),
+        email: email.trim().toLowerCase(),
+        source: attributionSource(),
+      };
+      const data = supabaseConfigured
+        ? await enrollWithSupabase(payload)
+        : await fetch("/api/academy/enroll", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          }).then(async (res) => {
+            const json = (await res.json()) as { ok: boolean; enrollment?: EnrollResult; error?: string };
+            return res.ok ? json : { ok: false, error: json?.error };
+          });
+      if (!data.ok || !data.enrollment) {
         setError(
           data.error === "event_full"
             ? fa

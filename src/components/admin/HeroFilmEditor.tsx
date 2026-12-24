@@ -20,6 +20,8 @@ import {
 import { Input } from "@/components/ui/Input";
 import { MediaUploadControl } from "@/components/admin/MediaUploadControl";
 import { isSafeFilmSource } from "@/lib/page-settings";
+import { supabaseConfigured } from "@/lib/supabase/client";
+import { uploadVideoFile } from "@/lib/supabase/media";
 import { cn } from "@/lib/utils";
 
 /**
@@ -201,16 +203,25 @@ export function UploadFilmButton({
     setUploading(true);
     setError("");
     try {
-      const form = new FormData();
-      form.append("file", file);
-      form.append("fileType", "video");
-      const response = await fetch("/api/admin/academy/upload-video", {
-        method: "POST",
-        credentials: "same-origin",
-        body: form,
-      });
-      const result = (await response.json()) as { ok?: boolean; url?: string; error?: string };
-      if (!response.ok || !result.ok || !result.url) {
+      let result: { ok?: boolean; url?: string; error?: string };
+      if (supabaseConfigured) {
+        const uploaded = await uploadVideoFile(file);
+        result = uploaded.ok && uploaded.video
+          ? { ok: true, url: uploaded.video.url }
+          : { ok: false, error: uploaded.error };
+      } else {
+        const form = new FormData();
+        form.append("file", file);
+        form.append("fileType", "video");
+        const response = await fetch("/api/admin/academy/upload-video", {
+          method: "POST",
+          credentials: "same-origin",
+          body: form,
+        });
+        const json = (await response.json().catch(() => null)) as { ok?: boolean; url?: string; error?: string } | null;
+        result = json && response.ok ? json : { ok: false, error: json?.error ?? "upload_failed" };
+      }
+      if (!result.ok || !result.url) {
         throw new Error(
           result.error === "unsupported_video_type"
             ? "فقط MP4 یا WebM پذیرفته می‌شود."
@@ -221,7 +232,7 @@ export function UploadFilmButton({
                 : "آپلود انجام نشد؛ دوباره تلاش کنید.",
         );
       }
-      onUploaded(result.url);
+      onUploaded(result.url as string);
     } catch (uploadError) {
       setError(uploadError instanceof Error ? uploadError.message : "آپلود انجام نشد.");
     } finally {

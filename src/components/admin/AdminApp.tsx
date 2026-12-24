@@ -35,6 +35,9 @@ import { Field, Input, Textarea } from "@/components/ui/Input";
 import { SESSION_FETCH } from "@/lib/http";
 import { mergeSeoEntries, SEO_ROUTE_DEFAULTS } from "@/lib/seo-pages";
 import { withCsrf } from "@/lib/security/csrf-client";
+import { supabaseConfigured } from "@/lib/supabase/client";
+import { seedContent } from "@/lib/data/seed";
+import { getAdminContent, resetAdminContent, saveAdminContent } from "@/lib/supabase/admin";
 import { cn } from "@/lib/utils";
 import type { SeoMeta, SiteContent } from "@/lib/types";
 import { formatInvalidContentWriteMessage } from "@/lib/admin-content-issues";
@@ -112,6 +115,54 @@ interface AdminContentResponse<T> {
 }
 
 async function adminFetch<T>(init?: RequestInit): Promise<AdminContentResponse<T>> {
+  if (supabaseConfigured) {
+    const method = (init?.method ?? "GET").toUpperCase();
+
+    if (method === "GET") {
+      const result = await getAdminContent<T>();
+      if (!result.ok) {
+        if (result.code === "unauthorized") throw new UnauthorizedError();
+        throw new Error(`admin/content → ${result.message ?? result.code}`);
+      }
+      return { data: result.data, etag: result.etag };
+    }
+
+    if (method === "PUT") {
+      const headers = (init?.headers ?? {}) as Record<string, string>;
+      const expected = (headers["If-Match"] ?? headers["if-match"] ?? "").replace(/^W\//, "").replace(/"/g, "");
+      let body: unknown;
+      try {
+        body = JSON.parse(String(init?.body ?? "{}"));
+      } catch {
+        throw new Error("admin/content → invalid_body");
+      }
+      const result = await saveAdminContent(body, expected || null);
+      if (!result.ok) {
+        if (result.code === "unauthorized") throw new UnauthorizedError();
+        if (result.code === "conflict") throw new ContentConflictError();
+        throw new Error(`admin/content → ${result.message ?? result.code}`);
+      }
+      return { data: result.data as T, etag: result.etag };
+    }
+
+    if (method === "DELETE") {
+      // بازگشت به دادهٔ اولیه: نوشتن seed با etag فعلی سند
+      const deleteHeaders = (init?.headers ?? {}) as Record<string, string>;
+      const deleteEtag = (deleteHeaders["If-Match"] ?? deleteHeaders["if-match"] ?? "")
+        .replace(/^W\//, "")
+        .replace(/"/g, "");
+      const result = await saveAdminContent(seedContent, deleteEtag || null);
+      if (!result.ok) {
+        if (result.code === "unauthorized") throw new UnauthorizedError();
+        if (result.code === "conflict") throw new ContentConflictError();
+        throw new Error(`admin/content → ${result.message ?? result.code}`);
+      }
+      return { data: { ok: true } as unknown as T, etag: result.etag };
+    }
+
+    throw new Error(`admin/content → unsupported_method ${method}`);
+  }
+
   const r = await fetch("/api/admin/content", { ...SESSION_FETCH, ...withCsrf(init ?? {}) });
   if (r.status === 401) throw new UnauthorizedError();
   const payload = await r.json().catch(() => null) as (T & {
