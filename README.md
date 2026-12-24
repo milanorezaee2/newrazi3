@@ -1,6 +1,6 @@
 # Rosie Atelier — Academy & Portfolio
 
-> **سازندهٔ جدید؟ اول [`HANDOFF-IR.md`](HANDOFF-IR.md) را بخوان.**
+> **سازندهٔ جدید؟ اول [`START-HERE-IR.md`](START-HERE-IR.md) را بخوان؛ جزئیات فنی در [`HANDOFF-IR.md`](HANDOFF-IR.md).**
 > خلاصه: بک‌اند اصلی Supabase است (بدون PHP)، کلید عمومی در `.env.example`،
 > مایگریشن‌ها در `supabase/migrations/`، و خروجی دیپلوی در `dist/`.
 > شروع سریع: `cp .env.example .env` → `npm install` → `npm run dev`.
