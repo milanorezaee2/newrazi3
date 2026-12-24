@@ -26,6 +26,7 @@ import {
   Clock,
   SlidersHorizontal,
   Layers,
+  Users,
 } from "lucide-react";
 import { PortfoliosManager } from "@/components/admin/PortfoliosManager";
 import { OverviewDashboard } from "@/components/admin/OverviewDashboard";
@@ -48,6 +49,7 @@ import { BannersManager } from "@/components/admin/BannersManager";
 import { SocialMediaManager } from "@/components/admin/SocialMediaManager";
 import { MobileAdminNav } from "@/components/admin/MobileAdminNav";
 import { IntakePanel } from "@/components/admin/IntakePanel";
+import { UsersManager } from "@/components/admin/UsersManager";
 import { HeaderManager } from "@/components/admin/HeaderManager";
 import { FooterManager } from "@/components/admin/FooterManager";
 import type { Localized } from "@/lib/i18n/types";
@@ -62,7 +64,8 @@ type Section =
   | "contact"
   | "header"
   | "footer"
-  | "seo";
+  | "seo"
+  | "users";
 
 const REDIRECT_GRACE_MS = 300;
 
@@ -287,6 +290,12 @@ const NAV_GROUPS: NavGroup[] = [
         label: "متادیتای SEO",
         icon: <SlidersHorizontal className="h-[18px] w-[18px]" />,
         description: "عنوان و توضیح صفحه‌ها",
+      },
+      {
+        id: "users",
+        label: "کاربران",
+        icon: <Users className="h-[18px] w-[18px]" />,
+        description: "حساب‌های ثبت‌شده و نقش‌ها",
       },
     ],
   },
@@ -908,6 +917,7 @@ export function AdminApp({ loginDisabled = false }: { loginDisabled?: boolean } 
               {section === "seo" && (
                 <SeoEditor seo={data.seo} onChange={(seo) => update({ seo })} />
               )}
+              {section === "users" && <UsersManager currentUserId={user?.id} />}
             </div>
           )}
         </main>
